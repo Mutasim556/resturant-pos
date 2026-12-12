@@ -151,7 +151,7 @@
                       "title":  "Authentication",
                       "phase":  2,
                       "optional":  false,
-                      "status":  "READY FOR REVIEW",
+                      "status":  "APPROVED",
                       "acceptance":  "Existing Laravel auth login/logout/reset/verification and admin MFA; rate limits and session rotation tested.",
                       "evidence":  [
                                        "docs/tasks/R011_VERIFICATION_REPORT.md"
@@ -162,10 +162,10 @@
                       "title":  "Business memberships",
                       "phase":  2,
                       "optional":  false,
-                      "status":  "NOT STARTED",
+                      "status":  "READY FOR REVIEW",
                       "acceptance":  "Businesses and users/memberships, owner and invite lifecycle; membership checked per request.",
                       "evidence":  [
-
+                                       "docs/tasks/R012_VERIFICATION_REPORT.md"
                                    ]
                   },
                   {

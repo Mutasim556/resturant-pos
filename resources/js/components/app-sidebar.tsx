@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { LayoutGrid, Sparkles, Store, UtensilsCrossed } from 'lucide-react';
+import { LayoutGrid, MapPin, Sparkles, Store, UtensilsCrossed } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -30,6 +30,11 @@ const mainNavItems: NavItem[] = [
         title: 'Business Profile',
         href: '/restaurant/settings/business',
         icon: Store,
+    },
+    {
+        title: 'Branches',
+        href: '/restaurant/branches',
+        icon: MapPin,
     },
     {
         title: 'Theme Preview',

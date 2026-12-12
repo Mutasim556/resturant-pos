@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { Bell, CheckCircle2, Moon, Plus, Search, Sun } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Breadcrumbs } from '@/components/breadcrumbs';
@@ -13,7 +13,17 @@ export function AppSidebarHeader({
     breadcrumbs?: BreadcrumbItemType[];
 }) {
     const { appearance, updateAppearance } = useAppearance();
+    const { url } = usePage();
     const isDark = appearance === 'dark';
+
+    const dynamicBreadcrumb = (() => {
+        const path = url.split('?')[0];
+        if (path.startsWith('/restaurant/branches/')) return 'Restaurant > Branches > Details';
+        if (path === '/restaurant/branches') return 'Restaurant > Administration > Branches';
+        if (path === '/restaurant/settings/business') return 'Restaurant > Administration > Business Profile';
+        if (path === '/theme-preview') return 'Restaurant > Theme Preview';
+        return 'Restaurant > Dashboard';
+    })();
 
     return (
         <header className="flex h-16 shrink-0 items-center justify-between gap-3 bg-[#FAF8F3] px-6 transition-[width,height] ease-linear dark:bg-[#0D120E]">
@@ -23,7 +33,7 @@ export function AppSidebarHeader({
                     <Breadcrumbs breadcrumbs={breadcrumbs} />
                 ) : (
                     <span className="text-xs font-medium text-[#73776C] dark:text-[#9FA99B]">
-                        Restaurant &gt; Dashboard
+                        {dynamicBreadcrumb}
                     </span>
                 )}
             </div>
