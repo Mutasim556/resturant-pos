@@ -1,8 +1,8 @@
 # Restaurant POS — development progress
 
-Active baseline: 170 tasks (R165–R173 REMOVED_FROM_SCOPE per R008.1). R001–R011, R008.1, R010.1, R010.2, R011.1, R011.2 APPROVED; R011.3 READY FOR REVIEW.
+Active baseline: 170 tasks (R165–R173 REMOVED_FROM_SCOPE per R008.1). R001–R011, R008.1, R010.1, R010.2, R011.1, R011.2, R011.3 APPROVED; R012 (with R012-FIX) READY FOR REVIEW.
 
-Next task: R012 — Business memberships / Branches (after R011.3 approval).
+Next task: R013 — Roles and permissions / Business memberships (after R012 approval).
 
 Use the progress template in docs/RESTAURANT_PROJECT_DOCUMENTATION.md after each approved task.
 
@@ -21,3 +21,6 @@ Security / offline / reconciliation checks: No secrets exposed; existing files p
 Evidence paths: `docs/tasks/R001_VERIFICATION_REPORT.md`, `docs/ENVIRONMENT_REQUIREMENTS.md`
 Decisions / known gaps: `npm.ps1` blocked by PowerShell ExecutionPolicy (use `npm.cmd`); `mysql` not in `PATH`; `.git` not initialized.
 Review / commit: READY FOR REVIEW
+
+- **R012-UI-CARD-FIX (READY FOR REVIEW)**: Created reusable `ColorfulMetricCard` (`resources/js/components/shared/colorful-metric-card.tsx`) with 9 semantic gradient variants (light & dark), decorative translucent shapes, `AnimatedNumber`, entrance stagger, and hover lift. Updated `Modules/Business/resources/js/pages/Branches/Index.tsx` summary cards.
+- **R012-UI-BRANCH-CARD (READY FOR REVIEW)**: Created reusable entity card primitives (`animated-entity-card.tsx`, `entity-card-header.tsx`, `entity-status-switch.tsx`, `entity-card-actions.tsx`, `animated-status-indicator.tsx`) and `Modules/Business/resources/js/components/BranchCard.tsx` with 3-section layout, 8 light/dark palettes, Motion entrance/hover/layout animations, and integrated into `Branches/Index.tsx`.
