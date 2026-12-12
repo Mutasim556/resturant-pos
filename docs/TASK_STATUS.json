@@ -1,0 +1,2011 @@
+﻿{
+    "baseline_total":  179,
+    "approved":  0,
+    "optional_total":  6,
+    "tasks":  [
+                  {
+                      "id":  "R001",
+                      "title":  "Workspace discovery",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Inspect existing app, PHP/Composer/Node/npm/Git, DB and docs; record versions and safe setup plan; no installation or domain code.",
+                      "evidence":  [
+                                       "docs/tasks/R001_VERIFICATION_REPORT.md",
+                                       "docs/ENVIRONMENT_REQUIREMENTS.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R002",
+                      "title":  "Menu reference audit",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Extract both pages visually and textually into catalogue staging with source page, price, variants, modifiers and unresolved fields; no invented data.",
+                      "evidence":  [
+                                       "docs/menu/MENU_REFERENCE_AUDIT.md",
+                                       "docs/menu/MENU_CATALOGUE.json",
+                                       "docs/menu/PRODUCT_CATALOGUE.csv",
+                                       "docs/menu/ALLERGEN_VERIFICATION_MATRIX.csv",
+                                       "docs/tasks/R002_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R003",
+                      "title":  "SRS and business rules",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Document actors, channels, scope, user stories, state machines, MVP/non-goals and approval questions; approve restaurant workflow.",
+                      "evidence":  [
+                                       "docs/SRS.md",
+                                       "docs/FUNCTIONAL_REQUIREMENTS.md",
+                                       "docs/REQUIREMENTS_TRACEABILITY_MATRIX.csv",
+                                       "docs/tasks/R003_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R004",
+                      "title":  "Architecture and ADRs",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Draw cloud/edge/terminal ownership, sync and ERD drafts; select DB, module convention, failure modes, trust boundaries and recovery strategy.",
+                      "evidence":  [
+                                       "docs/ARCHITECTURE.md",
+                                       "docs/DATABASE.md",
+                                       "docs/DECISIONS.md",
+                                       "docs/DATA_OWNERSHIP_MATRIX.csv",
+                                       "docs/diagrams/ERDS.md",
+                                       "docs/tasks/R004_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R005",
+                      "title":  "UK applicability matrix",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Map HMRC/FSA/ICO/CMA and local licensing requirements to tasks, jurisdiction, evidence and owner; distinguish law, guidance and proposed features; require signoff before live sales.",
+                      "evidence":  [
+                                       "docs/UK_COMPLIANCE.md",
+                                       "docs/compliance/REGULATORY_APPLICABILITY_MATRIX.csv",
+                                       "docs/compliance/REGULATORY_SOURCE_REGISTER.md",
+                                       "docs/compliance/COMPLIANCE_TEST_SCENARIOS.md",
+                                       "docs/tasks/R005_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R006",
+                      "title":  "Initialize application",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Install compatible Laravel React starter only in approved safe workspace; preserve existing auth, docs and APP_KEY; starter page, build and baseline tests pass.",
+                      "evidence":  [
+                                       "docs/APPLICATION_BASELINE.md",
+                                       "docs/INSTALLED_DEPENDENCIES.md",
+                                       "docs/tasks/R006_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R007",
+                      "title":  "Configure databases",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Dedicated local and isolated MySQL test databases, safe migrations and secret handling; prove test isolation and connection.",
+                      "evidence":  [
+                                       "docs/DATABASE_CONFIGURATION.md",
+                                       "docs/DATABASE_SECURITY.md",
+                                       "docs/TEST_DATABASE_STRATEGY.md",
+                                       "docs/DATABASE_MIGRATION_POLICY.md",
+                                       "docs/DATABASE_BACKUP_STRATEGY.md",
+                                       "docs/tasks/R007_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R008",
+                      "title":  "Module architecture",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Configure module discovery, namespaced Inertia resolution, migrations, assets and tests; no later module scaffolding.",
+                      "evidence":  [
+                                       "docs/MODULE_REGISTRATION.md",
+                                       "docs/INERTIA_PAGE_RESOLUTION.md",
+                                       "docs/MODULE_TESTING_CONVENTIONS.md",
+                                       "docs/tasks/R008_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R009",
+                      "title":  "Shared UI design system",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "Approve admin/POS/KDS/customer/web wireframes, semantic tokens, responsive grid, accessible keyboard/touch patterns; no production logic.",
+                      "evidence":  [
+                                       "docs/RESTAURANT_MODULE_ARCHITECTURE.md",
+                                       "docs/RESTAURANT_NAVIGATION_STRUCTURE.md",
+                                       "docs/RESTAURANT_FRONTEND_ARCHITECTURE.md",
+                                       "docs/RESTAURANT_ROUTE_REGISTER.md",
+                                       "docs/tasks/R009_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R010",
+                      "title":  "Restaurant module shell",
+                      "phase":  1,
+                      "optional":  false,
+                      "status":  "APPROVED",
+                      "acceptance":  "One authenticated module page and navigation shell; only working routes enabled; no fabricated metrics.",
+                      "evidence":  [
+                                       "docs/UI_DESIGN_SYSTEM.md",
+                                       "docs/tasks/R010_VERIFICATION_REPORT.md",
+                                       "docs/phases/PHASE_01_COMPLETION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R011",
+                      "title":  "Authentication",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "READY FOR REVIEW",
+                      "acceptance":  "Existing Laravel auth login/logout/reset/verification and admin MFA; rate limits and session rotation tested.",
+                      "evidence":  [
+                                       "docs/tasks/R011_VERIFICATION_REPORT.md"
+                                   ]
+                  },
+                  {
+                      "id":  "R012",
+                      "title":  "Business memberships",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Businesses and users/memberships, owner and invite lifecycle; membership checked per request.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R013",
+                      "title":  "Branches",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Branch CRUD, GBP, timezone, address, business day, archive safeguards and branch switching; foreign IDs rejected.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R014",
+                      "title":  "Roles and permissions",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Owner/manager/supervisor/cashier/kitchen/accountant/inventory/delivery roles and granular capabilities; deny by default.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R015",
+                      "title":  "Tenant isolation",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Trusted context for routes, jobs, cache, broadcasts, exports and storage; two-tenant negative tests; no data endpoints before gate.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R016",
+                      "title":  "Counter registry",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Unique device/terminal IDs, assigned branch, printer/payment mappings and activation/revocation audit.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R017",
+                      "title":  "Cashier unlock",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Individual PIN on authorised device, bounded offline grants, throttling, supervisor escalation and expiry; no shared staff identity.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R018",
+                      "title":  "Branch settings",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Trading and holiday hours, licensed cutoffs, currencies, channels, receipt details and versioned settings; separate verified legal identity.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R019",
+                      "title":  "Admin layout",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Responsive navigation, selectors, shared server-paginated data table, dialog and empty/loading/error states; preserve context and filters.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R020",
+                      "title":  "Audit foundation",
+                      "phase":  2,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Append-only audit events, actor/device/business context, reason and before/after where safe; redact secrets and minimise personal data.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R021",
+                      "title":  "Edge deployment proof",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Local HTTPS branch Laravel/MySQL, LAN routing and PWA scope; two counters reach edge with WAN blocked; document certificate renewal.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R022",
+                      "title":  "Device trust and time",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Device credentials, key rotation, expiry, monotonic sequence, clock skew detection and trusted schedule time policy; revoked devices cannot replay.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R023",
+                      "title":  "Sync contracts",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Define entity ownership, event envelope, schema versions, cursors, dependency ordering, retry and conflict policies; approve sequence diagrams.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R024",
+                      "title":  "Transactional outbox",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Commit entity and event atomically, ULID/UUID uniqueness and crash recovery; failed transaction leaves no orphan event.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R025",
+                      "title":  "Inbox and deduplication",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Validate source, tenant, schema and ordering; apply exactly-once effects under repeated delivery, not exactly-once transport.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R026",
+                      "title":  "Sync transport",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Authenticated push/pull, bounded batches, backoff, acknowledgement, resumption and durable cursor; no lost event on restart.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R027",
+                      "title":  "Configuration snapshots",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Versioned menu/price/tax/promotion/allergen/settings bundles, atomic activation, stale and revocation policies; no mixed versions.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R028",
+                      "title":  "PWA shell",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Cache app assets, navigation fallback and update strategy; no public caching of private pages or stale financial writes.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R029",
+                      "title":  "IndexedDB fallback",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Schema migration, durable-draft/outbox, storage quota and persistence checks, minimise sensitive data; recover after refresh and restart.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R030",
+                      "title":  "Connectivity and conflict UI",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Distinguish WAN down, edge down, degraded/stale and healthy; show pending events, conflict queue, operator actions and health metrics.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R031",
+                      "title":  "Offline policy tests",
+                      "phase":  3,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Device disconnection, duplicate replay, out-of-order events, key revocation, lost ack, clock drift and storage failures; no silent data loss.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R032",
+                      "title":  "Categories",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Tenant-scoped hierarchy, ordering, visibility and cycle prevention.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R033",
+                      "title":  "Products",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Names, descriptions, images, dietary claims, SKU, barcode, status and category; no false halal or dietary assertions.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R034",
+                      "title":  "Variants",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Size, weight and piece-count identity, per-variant availability and prices; no duplicate SKU.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R035",
+                      "title":  "Modifier groups",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Required/optional single/multi-select, minimum/maximum, default and repeatability constraints.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R036",
+                      "title":  "Modifier options",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Flavours, heat, sides, removals, extras, prices, quantity and exclusion rules; validate on server.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R037",
+                      "title":  "Combo meals",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Required component groups, substitutions and quantities; platter sides, kids meal, meal upgrade and two-flavour shake fixtures.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R038",
+                      "title":  "Branch pricing",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Effective dates, channel overrides and deterministic fallback; retain immutable published price versions.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R039",
+                      "title":  "Availability",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Branch/channel schedule, sold-out toggles, bulk updates and cache invalidation; no unverified availability on stale web menu.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R040",
+                      "title":  "Ingredient master",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Units, dimensions, supplier specifications and recipe version identity; exact quantities, no invented weights.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R041",
+                      "title":  "Allergen catalogue",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "All 14 regulated groups, contains/cross-contact/unknown/verified absence distinctions and source evidence.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R042",
+                      "title":  "Recipe allergen propagation",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Versioned ingredient and modifier relationships, component aggregation, substitution re-evaluation; never infer safety from removal.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R043",
+                      "title":  "Allergen approval and presentation",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Manager review, unknown-state publication block where accuracy cannot be established, customer/kitchen views, change alerts and distance-sale handover information.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R044",
+                      "title":  "Menu import and publish",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Staged PDF/CSV import, missing taco prices flagged, row validation, preview and approved atomic publication; rollback to prior valid snapshot.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R045",
+                      "title":  "Nutrition and PPDS classification",
+                      "phase":  4,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Verify applicability, maintain evidence-based kcal and ingredient lists with emphasised allergens, no fabricated nutrition or labels.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R046",
+                      "title":  "Pricing contract",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Integer pence, quantities, inclusive subtotal and line snapshots; define rounding and shared Laravel/TypeScript test vectors.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R047",
+                      "title":  "Tax policy",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Effective-dated VAT rules, registration status, eat-in/takeaway, item classification and supplies; accountant review before real sale.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R048",
+                      "title":  "VAT calculation",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Exact gross/net/VAT reconciliation, mixed rates, charges and refunds; zero vs exempt vs outside scope distinct.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R049",
+                      "title":  "Promotion schema",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Versioned campaigns, conditions, targets, rewards, schedules, priority and state; validated declarative rules, no eval.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R050",
+                      "title":  "Product discounts",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Product/variant targets, percent/fixed amount, exclusions and eligible modifier policy; no negative line totals.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R051",
+                      "title":  "Category discounts",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Single/multiple categories and descendants policy; ensure same line never receives duplicate category reward.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R052",
+                      "title":  "Order discounts and thresholds",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Order or eligible subtotal basis, minimum/maximum qualifying spend/quantity, exclusions and exact boundary tests.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R053",
+                      "title":  "Discount caps",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Maximum percent, monetary cap, quantity cap, zero/null semantics and validation; test 20% capped Â£10.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R054",
+                      "title":  "Scheduled offers",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "One-time local dates/times, start inclusive/end exclusive, 4 Oct 10:00 to 5 Oct 00:00, DST repeated/missing time policy.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R055",
+                      "title":  "Recurring offers",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Weekdays, daily happy hour, overnight recurrence, holidays and schedule precedence; test midnight and BST/GMT.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R056",
+                      "title":  "Coupons and redemption",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Normalised codes, total/per-customer limits, atomic reservations and release; verified identity for first-order rules.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R057",
+                      "title":  "BXGY and bundles",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Buy X Get Y, cheapest eligible rule, free items and meal deals; deterministic allocation and no double-counting qualifying units.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R058",
+                      "title":  "Channel and customer conditions",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Branch, terminal, order type, channel, customer group, verified first-order and delivery eligibility; unknown offline identity denied.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R059",
+                      "title":  "Stacking and precedence",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Default non-stackable, explicit combination rules, deterministic best benefit/priority tie-break, discount basis and no loops.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R060",
+                      "title":  "Manual discounts",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Cashier percent/amount limits, supervisor approval, reason and immutable audit; enforce server-side and offline grant bounds.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R061",
+                      "title":  "Offline promotion policy",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Versioned rules and expiry, preallocated quotas for global caps or deny; no global redemption guarantees without coordination.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R062",
+                      "title":  "Discount allocation and refund basis",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Allocate pence across eligible lines/tax buckets deterministically, preserve original discount snapshots and residuals; refunds never exceed paid amount.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R063",
+                      "title":  "Promotion admin wizard",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Scope/condition/reward/schedule builder, preview, eligible/ineligible explanation, pause/publish, usage and audit; no active edit without new version.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R064",
+                      "title":  "Pricing parity gate",
+                      "phase":  5,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Run identical Laravel and TS fixtures including rounding, mixed VAT, expired holds, DST, stacking and race-limited coupons; reject mismatches.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R065",
+                      "title":  "POS workspace",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Three-panel touchscreen layout, independent cart/catalog scroll, fixed action footer, responsive fallback, keyboard shortcuts and offline status.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R066",
+                      "title":  "Search and quick actions",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Product/variant search, barcode, favourites, category tabs, sold-out and allergen indicators; fast keyboard/touch flow.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R067",
+                      "title":  "Cart and modifiers",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Add/edit/remove, quantity, separate identical products with different modifiers, notes and validation; persisted draft recovery.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R068",
+                      "title":  "Order context",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Dine-in/takeaway/collection/telephone/delivery, guest/customer reference and branch; no unnecessary personal data.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R069",
+                      "title":  "Pricing preview",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Live authoritative price/tax/discount breakdown with offline parity; show applicable offers and why excluded.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R070",
+                      "title":  "Hold cart",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Persist complete unpaid draft, reference, actor and terminal; no financial posting, coupon consumption or kitchen work.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R071",
+                      "title":  "Resume and transfer hold",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Shared branch list, lock/lease with fencing/version, authorised cross-counter transfer and conflict handling; no simultaneous checkout.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R072",
+                      "title":  "Hold recovery and expiry",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Refresh/restart, isolated device recovery, discard/restore policy, expiry and audit; no silent overwrite or double resume.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R073",
+                      "title":  "Reprice held carts",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Revalidate changed menu, tax, allergens, promotion expiration and availability; cashier confirms changes before payment.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R074",
+                      "title":  "Order state machine",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Separate draft/accepted/preparing/ready/completed/cancelled and payment/fulfilment/sync states; valid transitions only.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R075",
+                      "title":  "Order numbering",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Internal ULID and customer-readable branch/device-safe sequence, local business date and collision recovery; receipts keep original number.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R076",
+                      "title":  "Order acceptance service",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Atomic snapshot, unique request key, validation and event contracts; no live checkout until payment and kitchen gates pass.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R077",
+                      "title":  "Order changes and voids",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Draft edit vs accepted amendment vs posted reversal; permission, reason, kitchen delta and immutable audit trail.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R078",
+                      "title":  "POS accessibility and recovery",
+                      "phase":  6,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Keyboard, focus, touch, 1024x768 and 1366x768 plus tablet/360px fallback; no lost draft on interrupted navigation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R079",
+                      "title":  "Tender model",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Cash/card/online/voucher/store credit adapter contracts, payment attempts and independent state; separate from SaaS billing.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R080",
+                      "title":  "Cash shifts",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Opening float, assigned cashier/register, lock/close/count and permission checks; prevent duplicate active shift.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R081",
+                      "title":  "Cash checkout",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Atomic accepted order, cash tender/change, drawer event and outbox; reconcile totals and duplicate key replay.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R082",
+                      "title":  "Card provider discovery",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Verify UK merchant account, certified terminal, SDK, offline capabilities, refunds, PCI scope and sandbox; no real charge.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R083",
+                      "title":  "Card integration",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Authorise/capture/decline/timeout/unknown outcome, idempotency, verified provider refs and webhook signature; never capture twice.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R084",
+                      "title":  "Offline cash fallback",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Approved terminal allowance, local durable journal, receipt reference, manual kitchen handoff and reconciliation; if persistence unsafe disable sale.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R085",
+                      "title":  "Offline card policy",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Provider-managed deferred payment only where permitted, pending status, later decline/settlement and manual recovery; no stored raw card data.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R086",
+                      "title":  "Split tenders",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Cash plus card, partial payment, failure/retry and change; require sum equals payable for paid state.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R087",
+                      "title":  "Refund and cancellation",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Original-order allocation, partial/full refund, provider reconciliation, void/chargeback and supervisor reason; no refund above remaining paid value.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R088",
+                      "title":  "Drawer operations",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Paid-in/out, no-sale drawer opening, cash refunds, change, variance and audit; card excluded from cash.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R089",
+                      "title":  "Shift close and Z report",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Expected vs counted, independent variance approval, locked closing snapshot, cash/card/online totals and daily reconciliation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R090",
+                      "title":  "Receipt layouts",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "58/80mm and A4, verified trader/VAT fields as applicable, net/tax/gross, discounts, tender, order ref and ETA placeholder; reprints no posting.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R091",
+                      "title":  "Local print bridge",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "ESC/POS adapter, printer assignments, durable jobs, retry/unknown outcome/reprint distinction, drawer control; test physical hardware before pilot.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R092",
+                      "title":  "Payment reconciliation tests",
+                      "phase":  7,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Simulated crash between provider and DB, duplicate webhooks, competing checkout, partial tender/refund and shift reconciliation; no double revenue.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R093",
+                      "title":  "Station configuration",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Branch stations, product/modifier routing, resources/capacity and opening hours; initial timings clearly illustrative until calibrated.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R094",
+                      "title":  "Kitchen task generation",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Accepted orders create station tasks atomically/idempotently; held carts excluded; quantity and dependency snapshots.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R095",
+                      "title":  "Kitchen workflow",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "New/accepted/preparing/blocked/done/ready, item completion, recall and packing; no illegal transitions.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R096",
+                      "title":  "KDS interface",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Station/expeditor boards, channels, timers, notes, allergy alerts and accessible status; no public personal data.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R097",
+                      "title":  "Kitchen printing",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Station KOT tickets and amendment/cancellation deltas, unique jobs, retry and manual fallback; no duplicate prep on reprint.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R098",
+                      "title":  "Live updates",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Authorised branch Reverb/Echo or compatible transport, reconnect and pull fallback; LAN continues on WAN loss.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R099",
+                      "title":  "ETA scheduling contract",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Resource calendars, remaining workload, batch capacity, parallel vs dependent tasks, packing buffer, scheduled orders and queue fairness.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R100",
+                      "title":  "ETA engine",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Calculate station finish times from earliest available resources and task dependencies; return range, bottleneck, freshness and confidence; no fake exactness.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R101",
+                      "title":  "ETA lifecycle",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Quote before payment, snapshot promised/estimated time at acceptance, recalc on delay/task change; preserve original promise and history.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R102",
+                      "title":  "Overload and availability",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Capacity throttling, manual authorised delay, pause online orders, max acceptable backlog and scheduled slot reservation; do not shorten food-safety durations.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R103",
+                      "title":  "Customer checkout display",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Cart/discount/total and estimated range; no payment credentials, no personal information on public collection board.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R104",
+                      "title":  "Collection board",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Order number only, preparing/ready, stale/offline indicators, auto refresh, safe completion and optional sound.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R105",
+                      "title":  "Tracking and metrics",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Unguessable expiring tracking token, ETA error/actual lead times, lateness and bottleneck reports; no PII leak.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R106",
+                      "title":  "Kitchen outage tests",
+                      "phase":  8,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Parallel orders, dependency chain, batch limit, held cart exclusion, station outage, printer failover and WAN isolation; no duplicate or missing task.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R107",
+                      "title":  "Floor plan",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Branch rooms/tables, seats and occupancy; accessible responsive layout, no cross-branch references.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R108",
+                      "title":  "Open bills",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Unpaid accepted table order sends to kitchen, separate from held draft; server attribution and outstanding balance.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R109",
+                      "title":  "Courses and amendments",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Fire/hold courses, additions, voided items and kitchen deltas; no duplicate cooking tickets.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R110",
+                      "title":  "Transfer and merge",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Move table/bill with locks, merge only permitted open balances; retain original audit and payments.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R111",
+                      "title":  "Split bills",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Split by item/quantity/seat or amount with exact pence allocation and refund attribution; avoid duplicated tax/discount.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R112",
+                      "title":  "Table checkout",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Tips/service charges distinct, optional payments and correct partial settlement; close only once fully resolved.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R113",
+                      "title":  "QR table ordering",
+                      "phase":  9,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Signed table/session token, abuse controls and staff acceptance; no trusting arbitrary client table ID.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R114",
+                      "title":  "Public storefront",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Responsive branch catalogue, verified allergens, product options, accurate total pricing and availability; accessible guest browsing.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R115",
+                      "title":  "Guest checkout",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Contact minimisation, postcode/address validation, consent and privacy notice; no forced account.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R116",
+                      "title":  "Collection slots",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Branch hours, capacity and scheduled slot holds; authoritative availability, expire abandoned slots.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R117",
+                      "title":  "Delivery zones",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "UK postcodes, configured radius/zones, minimum spend, fees and service hours; no unadvertised mandatory charges.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R118",
+                      "title":  "Online checkout intent",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Versioned pricing, promotion/coupon reservation, signed intent, expiry and acknowledgement; no promise before branch acceptance.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R119",
+                      "title":  "Online payment orchestration",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Sandbox authorise/accept/capture or documented equivalent, compensating void/refund, duplicate webhook safety and unknown-outcome review.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R120",
+                      "title":  "Branch-offline admission",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Heartbeat freshness, stale menu and unavailable capacity stop immediate checkout; handle already paid orders explicitly.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R121",
+                      "title":  "Order tracking",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Confirmation, secure link, collection range, delivery state, cancellation/refund contact; separate delivery estimate from cooking ETA.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R122",
+                      "title":  "Notifications",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Consent-aware transactional email/SMS, outbox retries, opt-out for marketing; no real messages in tests.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R123",
+                      "title":  "Delivery dispatch",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Driver assignment, ready/picked up/delivered, minimal address access and failed delivery resolution.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R124",
+                      "title":  "Online ordering acceptance",
+                      "phase":  10,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Browser checkout, slot race, coupon race, lost ack, payment succeeds/branch unavailable, refund and allergen handover evidence.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R125",
+                      "title":  "Units and conversions",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Exact decimal mass/volume/count with product-specific conversions, incompatible units rejected.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R126",
+                      "title":  "Recipe/BOM",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Product/variant/modifier quantities, packaging, yield and approved version; no retroactive cost changes.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R127",
+                      "title":  "Inventory movement ledger",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Immutable signed ingredient movements with location, batch, source and idempotency; derived balances and reservations.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R128",
+                      "title":  "Costing and opening stock",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Accountant-approved FIFO/weighted average, initial cost layers, no duplicate opening balance; reconcile valuation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R129",
+                      "title":  "Suppliers and purchasing",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Supplier records, purchase drafts and lines, approved receipt and invoice matching; no duplicate stock posting.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R130",
+                      "title":  "Batch and expiry",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Lot tracking, FEFO operational allocation distinct from valuation, expiry/quarantine and recall traceability.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R131",
+                      "title":  "Ingredient consumption",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Deduct at documented preparation/acceptance stage once; modifiers affect usage, cancelled prepared food goes to waste not automatic restock.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R132",
+                      "title":  "Availability and reservations",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Stock-based availability, reservations/expiry and race handling; isolated device restrictions and oversell reconciliation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R133",
+                      "title":  "Transfers and counts",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "In-transit transfers, partial receive, cycle counts, approved adjustments and valuation conservation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R134",
+                      "title":  "Wastage and returns",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Reason, cost, disposal/quarantine, supplier returns and reversal; no unsafe stock return.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R135",
+                      "title":  "Reorder and costs",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Low stock, supplier costs, recipe food cost, margin estimate, actual vs theoretical consumption; approved replenishment.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R136",
+                      "title":  "Inventory verification",
+                      "phase":  11,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Simultaneous consumption, waste after cancellation, purchase/return, transfer, batch recall and ledger/value reconciliation on MySQL.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R137",
+                      "title":  "Customer profiles",
+                      "phase":  12,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Optional guest, minimal fields, tenant scope, duplicate policy and consent history.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R138",
+                      "title":  "Customer groups",
+                      "phase":  12,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Staff/VIP/student eligibility verification and branch policy; no client-asserted eligibility.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R139",
+                      "title":  "Loyalty ledger",
+                      "phase":  12,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Earn/redeem/reverse/expire points with rule versions, idempotency and concurrent redemption protection.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R140",
+                      "title":  "Gift cards and store credit",
+                      "phase":  12,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Separate liability ledger, secure codes, voucher tax treatment reviewed, balance and partial redemption; no negative balances.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R141",
+                      "title":  "Marketing preferences",
+                      "phase":  12,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Separate consent and lawful-basis evidence, suppression/unsubscribe, export permissions and no marketing without approved basis.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R142",
+                      "title":  "Campaign reporting",
+                      "phase":  12,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Discount cost, usage, redemptions and net revenue; avoid false savings claims; customer deletion/retention handled.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R143",
+                      "title":  "Dashboard",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Actual scoped KPIs, active counters, order queue, wait range, sales and outages; no invented production metrics.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R144",
+                      "title":  "Sales and product reports",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Gross/net/VAT, discounts, refunds, channels, item/category totals and historical snapshots.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R145",
+                      "title":  "Promotion analytics",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Campaign usage, eligible discounts, cap/limit utilisation, redemption failures and gross-to-net reconciliation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R146",
+                      "title":  "Counter and cash reports",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Per-shift/register/operator totals, cash movements, variance and digital tenders; drill down to source.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R147",
+                      "title":  "VAT records and exports",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Rate buckets, daily gross takings where applicable, adjustments, required retention and accountant-reviewed digital links/MTD adapter; no false HMRC compatibility claim.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R148",
+                      "title":  "Expenses and supplier ledger",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Draft/post/reverse, approved attachment, payable/settlement and cost categorisation; no float arithmetic.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R149",
+                      "title":  "COGS and profit",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Historical cost snapshots, returns/waste and net sales; label operational P\u0026L estimates, not full accounting unless balanced journal system approved.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R150",
+                      "title":  "Tips and service charges",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Optional vs mandatory classification, qualifying tip allocation records and worker access/reporting where required; accountant/legal review.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R151",
+                      "title":  "Food safety tools",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Temperature/cleaning/checklist logs, ingredient recall, PPDS labels if applicable, evidence and escalation; not substitute for actual safety procedures.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R152",
+                      "title":  "Privacy operations",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Retention matrix, access/export/erasure with legal holds, allergy special-category assessment, access logging and international transfer safeguards.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R153",
+                      "title":  "Export and print reports",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Private tenant-scoped CSV/XLSX/PDF, queue limits, formula injection prevention, recheck permissions at download.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R154",
+                      "title":  "Consolidated reports",
+                      "phase":  13,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Authorised multi-branch totals, no double counting internal movements; separate provisional unsynced data from final totals.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R155",
+                      "title":  "Security audit",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "IDOR, cross-tenant/branch access, auth, CSRF/XSS, injection, file and webhook trust, role/device revocation and audit; independent review.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R156",
+                      "title":  "Offline chaos and disaster recovery",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "WAN/LAN/edge/storage/power failures, simultaneous terminals, duplicate replay, stale prices/allergens and restored DB; no double posting.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R157",
+                      "title":  "UI acceptance audit",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Complete create/edit/save/refresh workflows, responsive 360px/768px/1366px, accessibility keyboard, dark/light and real touch/printer checks.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R158",
+                      "title":  "Performance",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Measured POS response, query plans, concurrent workload and sync backlog; agreed targets and no unexplained regressions.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R159",
+                      "title":  "Backup and recovery",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Encrypted branch/cloud backups, restore drill, reconciliation, key rotation, migration forward/rollback plan and documented RPO/RTO.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R160",
+                      "title":  "UK compliance release review",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Current tax, allergen, PPDS, consumer pricing, data protection, licences, tips, calorie scope, promotion restrictions and accessibility applicability signed by responsible reviewers.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R161",
+                      "title":  "Hardware pilot",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Actual terminal, printer, till, kitchen screen, router/UPS and backup link; offline card capability confirmed with merchant/provider.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R162",
+                      "title":  "Integrated pilot tests",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Full order -\u003e discount -\u003e hold -\u003e cash/card -\u003e kitchen -\u003e collection -\u003e refund -\u003e shift close -\u003e reports plus outage replay.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R163",
+                      "title":  "Deployment pipeline",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Staging, CI/CD, migrations, secret management, monitoring, health checks and incident response; preserve branch operation on cloud deployment failure.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R164",
+                      "title":  "Controlled restaurant pilot",
+                      "phase":  14,
+                      "optional":  false,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Operator signs real menu, prep ranges, tax registration, permissions and workflows; limited rollout, support and rollback; no public SaaS yet.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R165",
+                      "title":  "Super admin",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Audited platform role, support access with explicit scope/expiry and no silent tenant bypass.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R166",
+                      "title":  "Module registry and entitlements",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Separate installed module vs business access; central entitlement service, fail closed for new resources and preserve operational data.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R167",
+                      "title":  "Plan versions",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "GBP monthly/yearly pricing, feature flags, quotas, periods and immutable agreed terms; merchant tax review.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R168",
+                      "title":  "Quota enforcement",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Atomic branch/counter/staff limits, active/archive semantics and grace policy; concurrent creation tests.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R169",
+                      "title":  "Subscription lifecycle",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Trial, active, grace, expired and cancelled, read-only/export/billing access; branch continuity policy for outage and expiry.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R170",
+                      "title":  "Subscription checkout",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Separate UK SaaS gateway sandbox, verified invoice/amount/currency and webhook, exactly-once entitlement; no POS tender coupling.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R171",
+                      "title":  "Renewal and changes",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Idempotent extensions, upgrade/downgrade/proration, notices and history; no deletion on expiry.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R172",
+                      "title":  "Subscriber admin",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Plan, usage, invoices, billing details, upgrade and export with owner permissions.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R173",
+                      "title":  "Onboarding and commercial launch",
+                      "phase":  15,
+                      "optional":  false,
+                      "status":  "REMOVED_FROM_SCOPE",
+                      "acceptance":  "Independent billing/tenancy review, terms/privacy/refund policies, monitoring, support and staged release.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R174",
+                      "title":  "Self-service kiosk",
+                      "phase":  16,
+                      "optional":  true,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Approved accessible device shell, payment/branch acceptance, allergen and queue capacity; no direct privileged endpoints.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R175",
+                      "title":  "Digital menu board",
+                      "phase":  16,
+                      "optional":  true,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Scheduled verified menu/price/availability snapshots and offline cache with freshness warning.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R176",
+                      "title":  "Delivery aggregators",
+                      "phase":  16,
+                      "optional":  true,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Verify official access for Just Eat/Deliveroo/Uber Eats, map IDs, duplicates, menu sync, commissions and cancellation reconciliation.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R177",
+                      "title":  "Accounting integration",
+                      "phase":  16,
+                      "optional":  true,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Verify accounting provider APIs and MTD digital-link approach; idempotent export and reconciliation; no unsupported direct HMRC claim.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R178",
+                      "title":  "Advanced ETA analytics",
+                      "phase":  16,
+                      "optional":  true,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Calibrate historical estimates, peak-hour prediction and confidence; compare errors against baseline, never compromise safe cooking.",
+                      "evidence":  [
+
+                                   ]
+                  },
+                  {
+                      "id":  "R179",
+                      "title":  "Additional jurisdictions",
+                      "phase":  16,
+                      "optional":  true,
+                      "status":  "NOT STARTED",
+                      "acceptance":  "Separate Scotland/Wales/Northern Ireland regulatory and operational review; enable only approved policy packs.",
+                      "evidence":  [
+
+                                   ]
+                  }
+              ],
+    "active_baseline_total":  170,
+    "removed_from_scope":  9
+}

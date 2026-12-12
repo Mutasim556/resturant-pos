@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../Modules/*/resources/js/**/*.tsx';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: #FAF8F3;
+    --foreground: #20251F;
+    --card: #F8F5F0;
+    --card-foreground: #20251F;
+    --popover: #F8F5F0;
+    --popover-foreground: #20251F;
+    --primary: #24432B;
+    --primary-foreground: #F8F5EB;
+    --secondary: #F1EEE5;
+    --secondary-foreground: #20251F;
+    --muted: #F1EEE5;
+    --muted-foreground: #73776C;
+    --accent: #C5D9A5;
+    --accent-foreground: #203324;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #E8E4DA;
+    --input: #E8E4DA;
+    --ring: #536B43;
+    --chart-1: #536B43;
+    --chart-2: #C5D9A5;
+    --chart-3: #F2D0BA;
+    --chart-4: #EADAA6;
+    --chart-5: #D1E2E9;
+    --radius: 0.75rem;
+    --sidebar: #1C3523;
+    --sidebar-foreground: #DDE8DB;
+    --sidebar-primary: #F8F5EB;
+    --sidebar-primary-foreground: #203324;
+    --sidebar-accent: #294732;
+    --sidebar-accent-foreground: #F8F5EB;
+    --sidebar-border: #294732;
+    --sidebar-ring: #C5D9A5;
+}
+
+.dark {
+    --background: #0D120E;
+    --foreground: #EFF3E9;
+    --card: #171F16;
+    --card-foreground: #EFF3E9;
+    --popover: #171F16;
+    --popover-foreground: #EFF3E9;
+    --primary: #CADFA4;
+    --primary-foreground: #20301D;
+    --secondary: #20291D;
+    --secondary-foreground: #EFF3E9;
+    --muted: #20291D;
+    --muted-foreground: #9FA99B;
+    --accent: #294732;
+    --accent-foreground: #EFF3E9;
+    --destructive: #EF4444;
+    --destructive-foreground: #FFFFFF;
+    --border: #293326;
+    --input: #293326;
+    --ring: #BDD594;
+    --chart-1: #BDD594;
+    --chart-2: #536B43;
+    --chart-3: #F2D0BA;
+    --chart-4: #EADAA6;
+    --chart-5: #D1E2E9;
+    --sidebar: #10271B;
+    --sidebar-foreground: #DDE8DB;
+    --sidebar-primary: #CADFA4;
+    --sidebar-primary-foreground: #20301D;
+    --sidebar-accent: #1C3523;
+    --sidebar-accent-foreground: #EFF3E9;
+    --sidebar-border: #1C3523;
+    --sidebar-ring: #BDD594;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+html[data-theme-transition]::view-transition-old(root),
+html[data-theme-transition]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html[data-theme-transition]::view-transition-old(root) {
+    z-index: 1;
+}
+
+html[data-theme-transition]::view-transition-new(root) {
+    z-index: 2;
+}

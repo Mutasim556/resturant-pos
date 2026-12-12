@@ -1,0 +1,321 @@
+UK RESTAURANT POS / ERP SAAS — DEVELOPMENT ROADMAP v1.0
+England-first | Laravel + Inertia.js + React + TypeScript | Google Antigravity
+Complete ONE task at a time, not an entire phase. All tasks start NOT STARTED.
+========================================================================
+
+1. PRODUCT VISION AND ARCHITECTURE
+Build a new independent restaurant platform, pilot at one England takeaway, then expand to dine-in, multi-branch and commercial SaaS. Support walk-in, telephone, collection, delivery and online orders. Local internet outages must not stop shared counter, kitchen, cash or printing operations where the branch LAN/server remains available. A completely disconnected terminal has narrower capabilities. No production sales or public onboarding until the appropriate release gates pass.
+
+Stack: Laravel, supported PHP, MySQL (chosen to match the supplied Grocery roadmap; use a supported release on both branch and cloud), Inertia.js, React, TypeScript, Tailwind CSS, Vite, shadcn/ui, Lucide, Composer, npm, Git, Pest/PHPUnit, Vitest, Playwright. Select compatible supported stable versions after inspecting the environment; record exact versions and lockfiles. Prefer the official compatible Laravel React starter kit, not a second authentication stack. Use Nwidart or explicit service-provider modules after compatibility review. Redis, Reverb/Echo, Dexie/IndexedDB, Workbox and Docker where required; document alternatives and compatibility. Do not mix frontend frameworks.
+
+Target structure (create incrementally):
+  app/                              Laravel bootstrap, authentication and shared integration
+  Modules/Core/                     platform contracts and shared services
+  Modules/Business/                 businesses, memberships, branches, devices
+  Modules/Restaurant/               menu, pricing, promotions, POS, kitchen, inventory, reports
+  Modules/OnlineOrdering/           future public ordering and fulfilment adapters
+  Modules/Subscription/             future plans, entitlements, billing periods
+  Modules/Payment/                  future SaaS billing; POS tender integration stays separate
+  Modules/SuperAdmin/               future audited platform administration
+  resources/js/                     shared React UI and Inertia entry point
+  docs/                             roadmap, progress, architecture, tests and decisions
+  AGENTS.md                         persistent development rules
+Use one explicit Inertia page convention (e.g. Restaurant::Pos/Index resolved from module resources/js/pages). Shared UI and Core must not depend on Restaurant. Thin controllers, Form Requests, policies, domain services/actions, DB transactions, named routes. Use JSON endpoints for device bootstrap, sync, pricing previews and integrations; Inertia alone is not an offline transport.
+
+Tenant model: users are identities; businesses own subscriptions; business_users are memberships; branches are outlets; terminals are registered POS devices; kitchen stations are branch resources. Verify trusted business/branch/device context on every route, job, broadcast, cache, export and file. Never trust client IDs as proof of authority. Use tenant-safe references, unique constraints and indexes. Test two businesses with multiple branches before exposing transactions.
+
+Offline architecture: same application/domain code deployed to cloud and branch edge. Cloud owns published configuration and public checkout intent; branch owns accepted operational orders, station queues, shifts and local cash. Ownership, versioning, conflict resolution and handover are explicit. No bidirectional raw database replication or last-write-wins finance. Transactional outbox/inbox, unique event IDs, stable entity IDs, per-source sequence/cursor, acknowledgements, replay, schema version and reconciliation. Cloud immediate ordering pauses when branch acknowledgement/heartbeat is stale; do not promise unaccepted orders. Online payment authorisation/capture/refund must reconcile with branch acceptance. Terminal fallback stores restricted drafts or explicitly authorised cash transactions in IndexedDB; no shared live ETA, global coupon checks or cross-counter hold transfer without connectivity. No claim that browsers guarantee durable storage; persistent storage request, recovery and operational fallback required. Local HTTPS, secure device identity, UPS, backup and tested restore. No raw card data, PIN or CVV in application storage. Card offline availability depends on provider and merchant settings; never mark deferred transactions paid before verified outcome.
+
+Money/time: GBP integer pence, exact decimal quantities for recipes, explicit tax/discount rounding, immutable price/recipe/allergen/promotion snapshots. UTC event timestamps, Europe/London business schedules with daylight-saving handling; explicit business-day cutoff. Separate order, payment, fulfilment, print and sync states. Held unpaid carts create no revenue, payment or kitchen work. Accepted dine-in orders are separate open bills. Refunds/voids/reversals preserve originals; no direct edits to posted ledgers. No real orders until tax, allergy, security, payment and outage acceptance gates pass.
+
+Reference menu: docs/references/spice-n-grill-menu-SOTON.pdf. Page 1: straight-cut/grilled/signature kebabs, shish, grill platter, fried chicken, wings, lamb chops, burgers, wraps, tacos, chicken meals, heat scale and meal upgrade. Page 2: kids meals, sides, dips, breads, shakes, drinks, desserts, listed opening hours 15:00–23:00 daily. Preserve the lamb donner disclosure (contains chicken), and distinguish general allergen warning from verified recipe-level declarations. Some taco prices absent; flag rather than guess. Prices, recipes, halal claims, suppliers, prep durations, kitchen capacity and tax registration require merchant approval before publication. Do not treat menu telephone or trading details as verified identity. Test examples are not real operational data.
+
+2. WORKFLOW FOR ANTIGRAVITY (EVERY TASK)
+- Copy this file to docs/RESTAURANT_ROADMAP.txt; copy AGENTS.md into project root and RESTAURANT_PROJECT_DOCUMENTATION.md into docs/. Keep references read-only.
+- Read AGENTS.md, this roadmap, DEVELOPMENT_PROGRESS.md, relevant architecture, decisions, task status and existing Git diff. Select only the next approved task ID.
+- Before coding, propose files, dependencies, data changes, UX states, permissions, offline impacts, tests and rollback/forward-fix plan. Stop for human approval. Missing prerequisite = BLOCKED, not bypassed.
+- Implement only the approved scope. Reuse shared UI and services; do not create later modules or dead functionality. Corrective work gets a suffix (R042.1 etc.), never renumber baseline tasks.
+- Run targeted tests and relevant regressions, actual frontend build/typecheck/lint and authenticated browser flow where applicable. Real MySQL and separate processes required for concurrency gates; SQLite alone is insufficient. Record actual commands and exit codes; NOT RUN is not PASS.
+- Record task status, files, commands, results, screenshots/evidence, unresolved risks and decisions in docs/DEVELOPMENT_PROGRESS.md and docs/tasks/Rxxx_VERIFICATION_REPORT.md. Review diff and commit only after approval. Update task tracker from evidence, not optimistic counts.
+- Never overwrite an existing application, run destructive commands, reset a shared database, expose secrets, access production, send real messages or make real charges without explicit approval. Never commit .env or customer data.
+- Completion: acceptance criterion + passing applicable checks + no unresolved blocking defect + human approval. Then and only then proceed. A failed task stays IN PROGRESS or BLOCKED.
+
+3. TASK-BY-TASK ROADMAP
+Earlier tasks are prerequisites unless explicitly optional. Each line is a task and its minimum acceptance criterion. Schema and components are proposed, not final migrations. Each phase gate applies in addition to each task's checks.
+PHASE 01 — DISCOVERY, DESIGN AND FOUNDATION
+R001 | Workspace discovery | Inspect existing app, PHP/Composer/Node/npm/Git, DB and docs; record versions and safe setup plan; no installation or domain code.
+R002 | Menu reference audit | Extract both pages visually and textually into catalogue staging with source page, price, variants, modifiers and unresolved fields; no invented data.
+R003 | SRS and business rules | Document actors, channels, scope, user stories, state machines, MVP/non-goals and approval questions; approve restaurant workflow.
+R004 | Architecture and ADRs | Draw cloud/edge/terminal ownership, sync and ERD drafts; select DB, module convention, failure modes, trust boundaries and recovery strategy.
+R005 | UK applicability matrix | Map HMRC/FSA/ICO/CMA and local licensing requirements to tasks, jurisdiction, evidence and owner; distinguish law, guidance and proposed features; require signoff before live sales.
+R006 | Initialize application | Install compatible Laravel React starter only in approved safe workspace; preserve existing auth, docs and APP_KEY; starter page, build and baseline tests pass.
+R007 | Configure databases | Dedicated local and isolated MySQL test databases, safe migrations and secret handling; prove test isolation and connection.
+R008 | Module architecture | Configure module discovery, namespaced Inertia resolution, migrations, assets and tests; no later module scaffolding.
+R009 | Shared UI design system | Approve admin/POS/KDS/customer/web wireframes, semantic tokens, responsive grid, accessible keyboard/touch patterns; no production logic.
+R010 | Restaurant module shell | One authenticated module page and navigation shell; only working routes enabled; no fabricated metrics.
+Gate: Approved SRS, menu staging, architecture, compliance matrix, working starter and design system.
+
+PHASE 02 — TENANCY, ADMIN AND DEVICES
+R011 | Authentication | Existing Laravel auth login/logout/reset/verification and admin MFA; rate limits and session rotation tested.
+R012 | Business memberships | Businesses and users/memberships, owner and invite lifecycle; membership checked per request.
+R013 | Branches | Branch CRUD, GBP, timezone, address, business day, archive safeguards and branch switching; foreign IDs rejected.
+R014 | Roles and permissions | Owner/manager/supervisor/cashier/kitchen/accountant/inventory/delivery roles and granular capabilities; deny by default.
+R015 | Tenant isolation | Trusted context for routes, jobs, cache, broadcasts, exports and storage; two-tenant negative tests; no data endpoints before gate.
+R016 | Counter registry | Unique device/terminal IDs, assigned branch, printer/payment mappings and activation/revocation audit.
+R017 | Cashier unlock | Individual PIN on authorised device, bounded offline grants, throttling, supervisor escalation and expiry; no shared staff identity.
+R018 | Branch settings | Trading and holiday hours, licensed cutoffs, currencies, channels, receipt details and versioned settings; separate verified legal identity.
+R019 | Admin layout | Responsive navigation, selectors, shared server-paginated data table, dialog and empty/loading/error states; preserve context and filters.
+R020 | Audit foundation | Append-only audit events, actor/device/business context, reason and before/after where safe; redact secrets and minimise personal data.
+Gate: Secure two-business test, multi-branch shell, role/device isolation and audit trail.
+
+PHASE 03 — OFFLINE AND SYNCHRONISATION FOUNDATION
+R021 | Edge deployment proof | Local HTTPS branch Laravel/MySQL, LAN routing and PWA scope; two counters reach edge with WAN blocked; document certificate renewal.
+R022 | Device trust and time | Device credentials, key rotation, expiry, monotonic sequence, clock skew detection and trusted schedule time policy; revoked devices cannot replay.
+R023 | Sync contracts | Define entity ownership, event envelope, schema versions, cursors, dependency ordering, retry and conflict policies; approve sequence diagrams.
+R024 | Transactional outbox | Commit entity and event atomically, ULID/UUID uniqueness and crash recovery; failed transaction leaves no orphan event.
+R025 | Inbox and deduplication | Validate source, tenant, schema and ordering; apply exactly-once effects under repeated delivery, not exactly-once transport.
+R026 | Sync transport | Authenticated push/pull, bounded batches, backoff, acknowledgement, resumption and durable cursor; no lost event on restart.
+R027 | Configuration snapshots | Versioned menu/price/tax/promotion/allergen/settings bundles, atomic activation, stale and revocation policies; no mixed versions.
+R028 | PWA shell | Cache app assets, navigation fallback and update strategy; no public caching of private pages or stale financial writes.
+R029 | IndexedDB fallback | Schema migration, durable-draft/outbox, storage quota and persistence checks, minimise sensitive data; recover after refresh and restart.
+R030 | Connectivity and conflict UI | Distinguish WAN down, edge down, degraded/stale and healthy; show pending events, conflict queue, operator actions and health metrics.
+R031 | Offline policy tests | Device disconnection, duplicate replay, out-of-order events, key revocation, lost ack, clock drift and storage failures; no silent data loss.
+Gate: Real two-counter WAN-outage proof, approved reduced-capability policy and successful replay; no live transactions yet.
+
+PHASE 04 — MENU, MODIFIERS AND FOOD SAFETY DATA
+R032 | Categories | Tenant-scoped hierarchy, ordering, visibility and cycle prevention.
+R033 | Products | Names, descriptions, images, dietary claims, SKU, barcode, status and category; no false halal or dietary assertions.
+R034 | Variants | Size, weight and piece-count identity, per-variant availability and prices; no duplicate SKU.
+R035 | Modifier groups | Required/optional single/multi-select, minimum/maximum, default and repeatability constraints.
+R036 | Modifier options | Flavours, heat, sides, removals, extras, prices, quantity and exclusion rules; validate on server.
+R037 | Combo meals | Required component groups, substitutions and quantities; platter sides, kids meal, meal upgrade and two-flavour shake fixtures.
+R038 | Branch pricing | Effective dates, channel overrides and deterministic fallback; retain immutable published price versions.
+R039 | Availability | Branch/channel schedule, sold-out toggles, bulk updates and cache invalidation; no unverified availability on stale web menu.
+R040 | Ingredient master | Units, dimensions, supplier specifications and recipe version identity; exact quantities, no invented weights.
+R041 | Allergen catalogue | All 14 regulated groups, contains/cross-contact/unknown/verified absence distinctions and source evidence.
+R042 | Recipe allergen propagation | Versioned ingredient and modifier relationships, component aggregation, substitution re-evaluation; never infer safety from removal.
+R043 | Allergen approval and presentation | Manager review, unknown-state publication block where accuracy cannot be established, customer/kitchen views, change alerts and distance-sale handover information.
+R044 | Menu import and publish | Staged PDF/CSV import, missing taco prices flagged, row validation, preview and approved atomic publication; rollback to prior valid snapshot.
+R045 | Nutrition and PPDS classification | Verify applicability, maintain evidence-based kcal and ingredient lists with emphasised allergens, no fabricated nutrition or labels.
+Gate: Approved menu with required options, source-verified prices and accurate allergen information; unknown recipes not sellable online.
+
+PHASE 05 — PRICING, VAT AND PROMOTIONS
+R046 | Pricing contract | Integer pence, quantities, inclusive subtotal and line snapshots; define rounding and shared Laravel/TypeScript test vectors.
+R047 | Tax policy | Effective-dated VAT rules, registration status, eat-in/takeaway, item classification and supplies; accountant review before real sale.
+R048 | VAT calculation | Exact gross/net/VAT reconciliation, mixed rates, charges and refunds; zero vs exempt vs outside scope distinct.
+R049 | Promotion schema | Versioned campaigns, conditions, targets, rewards, schedules, priority and state; validated declarative rules, no eval.
+R050 | Product discounts | Product/variant targets, percent/fixed amount, exclusions and eligible modifier policy; no negative line totals.
+R051 | Category discounts | Single/multiple categories and descendants policy; ensure same line never receives duplicate category reward.
+R052 | Order discounts and thresholds | Order or eligible subtotal basis, minimum/maximum qualifying spend/quantity, exclusions and exact boundary tests.
+R053 | Discount caps | Maximum percent, monetary cap, quantity cap, zero/null semantics and validation; test 20% capped £10.
+R054 | Scheduled offers | One-time local dates/times, start inclusive/end exclusive, 4 Oct 10:00 to 5 Oct 00:00, DST repeated/missing time policy.
+R055 | Recurring offers | Weekdays, daily happy hour, overnight recurrence, holidays and schedule precedence; test midnight and BST/GMT.
+R056 | Coupons and redemption | Normalised codes, total/per-customer limits, atomic reservations and release; verified identity for first-order rules.
+R057 | BXGY and bundles | Buy X Get Y, cheapest eligible rule, free items and meal deals; deterministic allocation and no double-counting qualifying units.
+R058 | Channel and customer conditions | Branch, terminal, order type, channel, customer group, verified first-order and delivery eligibility; unknown offline identity denied.
+R059 | Stacking and precedence | Default non-stackable, explicit combination rules, deterministic best benefit/priority tie-break, discount basis and no loops.
+R060 | Manual discounts | Cashier percent/amount limits, supervisor approval, reason and immutable audit; enforce server-side and offline grant bounds.
+R061 | Offline promotion policy | Versioned rules and expiry, preallocated quotas for global caps or deny; no global redemption guarantees without coordination.
+R062 | Discount allocation and refund basis | Allocate pence across eligible lines/tax buckets deterministically, preserve original discount snapshots and residuals; refunds never exceed paid amount.
+R063 | Promotion admin wizard | Scope/condition/reward/schedule builder, preview, eligible/ineligible explanation, pause/publish, usage and audit; no active edit without new version.
+R064 | Pricing parity gate | Run identical Laravel and TS fixtures including rounding, mixed VAT, expired holds, DST, stacking and race-limited coupons; reject mismatches.
+Gate: Pricing/tax/promotion fixtures pass in both implementations; accountant-approved policies; promotion limits verified on real DB.
+
+PHASE 06 — POS CART, HOLD AND ORDER LIFECYCLE
+R065 | POS workspace | Three-panel touchscreen layout, independent cart/catalog scroll, fixed action footer, responsive fallback, keyboard shortcuts and offline status.
+R066 | Search and quick actions | Product/variant search, barcode, favourites, category tabs, sold-out and allergen indicators; fast keyboard/touch flow.
+R067 | Cart and modifiers | Add/edit/remove, quantity, separate identical products with different modifiers, notes and validation; persisted draft recovery.
+R068 | Order context | Dine-in/takeaway/collection/telephone/delivery, guest/customer reference and branch; no unnecessary personal data.
+R069 | Pricing preview | Live authoritative price/tax/discount breakdown with offline parity; show applicable offers and why excluded.
+R070 | Hold cart | Persist complete unpaid draft, reference, actor and terminal; no financial posting, coupon consumption or kitchen work.
+R071 | Resume and transfer hold | Shared branch list, lock/lease with fencing/version, authorised cross-counter transfer and conflict handling; no simultaneous checkout.
+R072 | Hold recovery and expiry | Refresh/restart, isolated device recovery, discard/restore policy, expiry and audit; no silent overwrite or double resume.
+R073 | Reprice held carts | Revalidate changed menu, tax, allergens, promotion expiration and availability; cashier confirms changes before payment.
+R074 | Order state machine | Separate draft/accepted/preparing/ready/completed/cancelled and payment/fulfilment/sync states; valid transitions only.
+R075 | Order numbering | Internal ULID and customer-readable branch/device-safe sequence, local business date and collision recovery; receipts keep original number.
+R076 | Order acceptance service | Atomic snapshot, unique request key, validation and event contracts; no live checkout until payment and kitchen gates pass.
+R077 | Order changes and voids | Draft edit vs accepted amendment vs posted reversal; permission, reason, kitchen delta and immutable audit trail.
+R078 | POS accessibility and recovery | Keyboard, focus, touch, 1024x768 and 1366x768 plus tablet/360px fallback; no lost draft on interrupted navigation.
+Gate: Two counters hold/transfer/resume safely, expired offers reprice, no kitchen/financial side effects for draft carts.
+
+PHASE 07 — PAYMENTS, CASH AND RECEIPTS
+R079 | Tender model | Cash/card/online/voucher/store credit adapter contracts, payment attempts and independent state; separate from SaaS billing.
+R080 | Cash shifts | Opening float, assigned cashier/register, lock/close/count and permission checks; prevent duplicate active shift.
+R081 | Cash checkout | Atomic accepted order, cash tender/change, drawer event and outbox; reconcile totals and duplicate key replay.
+R082 | Card provider discovery | Verify UK merchant account, certified terminal, SDK, offline capabilities, refunds, PCI scope and sandbox; no real charge.
+R083 | Card integration | Authorise/capture/decline/timeout/unknown outcome, idempotency, verified provider refs and webhook signature; never capture twice.
+R084 | Offline cash fallback | Approved terminal allowance, local durable journal, receipt reference, manual kitchen handoff and reconciliation; if persistence unsafe disable sale.
+R085 | Offline card policy | Provider-managed deferred payment only where permitted, pending status, later decline/settlement and manual recovery; no stored raw card data.
+R086 | Split tenders | Cash plus card, partial payment, failure/retry and change; require sum equals payable for paid state.
+R087 | Refund and cancellation | Original-order allocation, partial/full refund, provider reconciliation, void/chargeback and supervisor reason; no refund above remaining paid value.
+R088 | Drawer operations | Paid-in/out, no-sale drawer opening, cash refunds, change, variance and audit; card excluded from cash.
+R089 | Shift close and Z report | Expected vs counted, independent variance approval, locked closing snapshot, cash/card/online totals and daily reconciliation.
+R090 | Receipt layouts | 58/80mm and A4, verified trader/VAT fields as applicable, net/tax/gross, discounts, tender, order ref and ETA placeholder; reprints no posting.
+R091 | Local print bridge | ESC/POS adapter, printer assignments, durable jobs, retry/unknown outcome/reprint distinction, drawer control; test physical hardware before pilot.
+R092 | Payment reconciliation tests | Simulated crash between provider and DB, duplicate webhooks, competing checkout, partial tender/refund and shift reconciliation; no double revenue.
+Gate: Sandbox payments, cash ledger and receipt arithmetic reconcile; real payment credentials remain disabled.
+
+PHASE 08 — KITCHEN DISPLAY AND WAITING TIME
+R093 | Station configuration | Branch stations, product/modifier routing, resources/capacity and opening hours; initial timings clearly illustrative until calibrated.
+R094 | Kitchen task generation | Accepted orders create station tasks atomically/idempotently; held carts excluded; quantity and dependency snapshots.
+R095 | Kitchen workflow | New/accepted/preparing/blocked/done/ready, item completion, recall and packing; no illegal transitions.
+R096 | KDS interface | Station/expeditor boards, channels, timers, notes, allergy alerts and accessible status; no public personal data.
+R097 | Kitchen printing | Station KOT tickets and amendment/cancellation deltas, unique jobs, retry and manual fallback; no duplicate prep on reprint.
+R098 | Live updates | Authorised branch Reverb/Echo or compatible transport, reconnect and pull fallback; LAN continues on WAN loss.
+R099 | ETA scheduling contract | Resource calendars, remaining workload, batch capacity, parallel vs dependent tasks, packing buffer, scheduled orders and queue fairness.
+R100 | ETA engine | Calculate station finish times from earliest available resources and task dependencies; return range, bottleneck, freshness and confidence; no fake exactness.
+R101 | ETA lifecycle | Quote before payment, snapshot promised/estimated time at acceptance, recalc on delay/task change; preserve original promise and history.
+R102 | Overload and availability | Capacity throttling, manual authorised delay, pause online orders, max acceptable backlog and scheduled slot reservation; do not shorten food-safety durations.
+R103 | Customer checkout display | Cart/discount/total and estimated range; no payment credentials, no personal information on public collection board.
+R104 | Collection board | Order number only, preparing/ready, stale/offline indicators, auto refresh, safe completion and optional sound.
+R105 | Tracking and metrics | Unguessable expiring tracking token, ETA error/actual lead times, lateness and bottleneck reports; no PII leak.
+R106 | Kitchen outage tests | Parallel orders, dependency chain, batch limit, held cart exclusion, station outage, printer failover and WAN isolation; no duplicate or missing task.
+Gate: Shared queue across counters, measured ETA calibration and kitchen handoff; real cooking safety procedures approved by operator.
+
+PHASE 09 — TABLES AND DINE-IN
+R107 | Floor plan | Branch rooms/tables, seats and occupancy; accessible responsive layout, no cross-branch references.
+R108 | Open bills | Unpaid accepted table order sends to kitchen, separate from held draft; server attribution and outstanding balance.
+R109 | Courses and amendments | Fire/hold courses, additions, voided items and kitchen deltas; no duplicate cooking tickets.
+R110 | Transfer and merge | Move table/bill with locks, merge only permitted open balances; retain original audit and payments.
+R111 | Split bills | Split by item/quantity/seat or amount with exact pence allocation and refund attribution; avoid duplicated tax/discount.
+R112 | Table checkout | Tips/service charges distinct, optional payments and correct partial settlement; close only once fully resolved.
+R113 | QR table ordering | Signed table/session token, abuse controls and staff acceptance; no trusting arbitrary client table ID.
+Gate: Dine-in orders, table moves, split payments and kitchen state reconcile.
+
+PHASE 10 — ONLINE ORDERING AND DELIVERY
+R114 | Public storefront | Responsive branch catalogue, verified allergens, product options, accurate total pricing and availability; accessible guest browsing.
+R115 | Guest checkout | Contact minimisation, postcode/address validation, consent and privacy notice; no forced account.
+R116 | Collection slots | Branch hours, capacity and scheduled slot holds; authoritative availability, expire abandoned slots.
+R117 | Delivery zones | UK postcodes, configured radius/zones, minimum spend, fees and service hours; no unadvertised mandatory charges.
+R118 | Online checkout intent | Versioned pricing, promotion/coupon reservation, signed intent, expiry and acknowledgement; no promise before branch acceptance.
+R119 | Online payment orchestration | Sandbox authorise/accept/capture or documented equivalent, compensating void/refund, duplicate webhook safety and unknown-outcome review.
+R120 | Branch-offline admission | Heartbeat freshness, stale menu and unavailable capacity stop immediate checkout; handle already paid orders explicitly.
+R121 | Order tracking | Confirmation, secure link, collection range, delivery state, cancellation/refund contact; separate delivery estimate from cooking ETA.
+R122 | Notifications | Consent-aware transactional email/SMS, outbox retries, opt-out for marketing; no real messages in tests.
+R123 | Delivery dispatch | Driver assignment, ready/picked up/delivered, minimal address access and failed delivery resolution.
+R124 | Online ordering acceptance | Browser checkout, slot race, coupon race, lost ack, payment succeeds/branch unavailable, refund and allergen handover evidence.
+Gate: End-to-end online order reconciles with shared kitchen and payments; no sale accepted by an unavailable branch.
+
+PHASE 11 — INGREDIENT INVENTORY AND PURCHASING
+R125 | Units and conversions | Exact decimal mass/volume/count with product-specific conversions, incompatible units rejected.
+R126 | Recipe/BOM | Product/variant/modifier quantities, packaging, yield and approved version; no retroactive cost changes.
+R127 | Inventory movement ledger | Immutable signed ingredient movements with location, batch, source and idempotency; derived balances and reservations.
+R128 | Costing and opening stock | Accountant-approved FIFO/weighted average, initial cost layers, no duplicate opening balance; reconcile valuation.
+R129 | Suppliers and purchasing | Supplier records, purchase drafts and lines, approved receipt and invoice matching; no duplicate stock posting.
+R130 | Batch and expiry | Lot tracking, FEFO operational allocation distinct from valuation, expiry/quarantine and recall traceability.
+R131 | Ingredient consumption | Deduct at documented preparation/acceptance stage once; modifiers affect usage, cancelled prepared food goes to waste not automatic restock.
+R132 | Availability and reservations | Stock-based availability, reservations/expiry and race handling; isolated device restrictions and oversell reconciliation.
+R133 | Transfers and counts | In-transit transfers, partial receive, cycle counts, approved adjustments and valuation conservation.
+R134 | Wastage and returns | Reason, cost, disposal/quarantine, supplier returns and reversal; no unsafe stock return.
+R135 | Reorder and costs | Low stock, supplier costs, recipe food cost, margin estimate, actual vs theoretical consumption; approved replenishment.
+R136 | Inventory verification | Simultaneous consumption, waste after cancellation, purchase/return, transfer, batch recall and ledger/value reconciliation on MySQL.
+Gate: Recipe-level stock and value reconcile; food safety traceability and no negative sellable stock unless explicit reviewed exception.
+
+PHASE 12 — CUSTOMERS, LOYALTY AND MARKETING
+R137 | Customer profiles | Optional guest, minimal fields, tenant scope, duplicate policy and consent history.
+R138 | Customer groups | Staff/VIP/student eligibility verification and branch policy; no client-asserted eligibility.
+R139 | Loyalty ledger | Earn/redeem/reverse/expire points with rule versions, idempotency and concurrent redemption protection.
+R140 | Gift cards and store credit | Separate liability ledger, secure codes, voucher tax treatment reviewed, balance and partial redemption; no negative balances.
+R141 | Marketing preferences | Separate consent and lawful-basis evidence, suppression/unsubscribe, export permissions and no marketing without approved basis.
+R142 | Campaign reporting | Discount cost, usage, redemptions and net revenue; avoid false savings claims; customer deletion/retention handled.
+Gate: Points, gift balances and discount usage reconcile; privacy and messaging controls verified.
+
+PHASE 13 — REPORTING, FINANCE AND COMPLIANCE TOOLS
+R143 | Dashboard | Actual scoped KPIs, active counters, order queue, wait range, sales and outages; no invented production metrics.
+R144 | Sales and product reports | Gross/net/VAT, discounts, refunds, channels, item/category totals and historical snapshots.
+R145 | Promotion analytics | Campaign usage, eligible discounts, cap/limit utilisation, redemption failures and gross-to-net reconciliation.
+R146 | Counter and cash reports | Per-shift/register/operator totals, cash movements, variance and digital tenders; drill down to source.
+R147 | VAT records and exports | Rate buckets, daily gross takings where applicable, adjustments, required retention and accountant-reviewed digital links/MTD adapter; no false HMRC compatibility claim.
+R148 | Expenses and supplier ledger | Draft/post/reverse, approved attachment, payable/settlement and cost categorisation; no float arithmetic.
+R149 | COGS and profit | Historical cost snapshots, returns/waste and net sales; label operational P&L estimates, not full accounting unless balanced journal system approved.
+R150 | Tips and service charges | Optional vs mandatory classification, qualifying tip allocation records and worker access/reporting where required; accountant/legal review.
+R151 | Food safety tools | Temperature/cleaning/checklist logs, ingredient recall, PPDS labels if applicable, evidence and escalation; not substitute for actual safety procedures.
+R152 | Privacy operations | Retention matrix, access/export/erasure with legal holds, allergy special-category assessment, access logging and international transfer safeguards.
+R153 | Export and print reports | Private tenant-scoped CSV/XLSX/PDF, queue limits, formula injection prevention, recheck permissions at download.
+R154 | Consolidated reports | Authorised multi-branch totals, no double counting internal movements; separate provisional unsynced data from final totals.
+Gate: Sales, discounts, VAT, cash, stock and cost reports reconcile with immutable source records; compliance evidence reviewed.
+
+PHASE 14 — PILOT, SECURITY AND PRODUCTION READINESS
+R155 | Security audit | IDOR, cross-tenant/branch access, auth, CSRF/XSS, injection, file and webhook trust, role/device revocation and audit; independent review.
+R156 | Offline chaos and disaster recovery | WAN/LAN/edge/storage/power failures, simultaneous terminals, duplicate replay, stale prices/allergens and restored DB; no double posting.
+R157 | UI acceptance audit | Complete create/edit/save/refresh workflows, responsive 360px/768px/1366px, accessibility keyboard, dark/light and real touch/printer checks.
+R158 | Performance | Measured POS response, query plans, concurrent workload and sync backlog; agreed targets and no unexplained regressions.
+R159 | Backup and recovery | Encrypted branch/cloud backups, restore drill, reconciliation, key rotation, migration forward/rollback plan and documented RPO/RTO.
+R160 | UK compliance release review | Current tax, allergen, PPDS, consumer pricing, data protection, licences, tips, calorie scope, promotion restrictions and accessibility applicability signed by responsible reviewers.
+R161 | Hardware pilot | Actual terminal, printer, till, kitchen screen, router/UPS and backup link; offline card capability confirmed with merchant/provider.
+R162 | Integrated pilot tests | Full order -> discount -> hold -> cash/card -> kitchen -> collection -> refund -> shift close -> reports plus outage replay.
+R163 | Deployment pipeline | Staging, CI/CD, migrations, secret management, monitoring, health checks and incident response; preserve branch operation on cloud deployment failure.
+R164 | Controlled restaurant pilot | Operator signs real menu, prep ranges, tax registration, permissions and workflows; limited rollout, support and rollback; no public SaaS yet.
+Gate: Pilot signoff, no critical/high unresolved release blocker, restoration and financial reconciliation proven, legal/merchant approvals documented.
+
+PHASE 15 — COMMERCIAL SAAS (AFTER PILOT)
+R165 | Super admin | Audited platform role, support access with explicit scope/expiry and no silent tenant bypass.
+R166 | Module registry and entitlements | Separate installed module vs business access; central entitlement service, fail closed for new resources and preserve operational data.
+R167 | Plan versions | GBP monthly/yearly pricing, feature flags, quotas, periods and immutable agreed terms; merchant tax review.
+R168 | Quota enforcement | Atomic branch/counter/staff limits, active/archive semantics and grace policy; concurrent creation tests.
+R169 | Subscription lifecycle | Trial, active, grace, expired and cancelled, read-only/export/billing access; branch continuity policy for outage and expiry.
+R170 | Subscription checkout | Separate UK SaaS gateway sandbox, verified invoice/amount/currency and webhook, exactly-once entitlement; no POS tender coupling.
+R171 | Renewal and changes | Idempotent extensions, upgrade/downgrade/proration, notices and history; no deletion on expiry.
+R172 | Subscriber admin | Plan, usage, invoices, billing details, upgrade and export with owner permissions.
+R173 | Onboarding and commercial launch | Independent billing/tenancy review, terms/privacy/refund policies, monitoring, support and staged release.
+Gate: Commercial billing and tenant isolation independently verified; controlled public launch approval.
+
+PHASE 16 — OPTIONAL MODERN EXPANSION (NOT PILOT PREREQUISITES)
+R174 | Self-service kiosk | Approved accessible device shell, payment/branch acceptance, allergen and queue capacity; no direct privileged endpoints.
+R175 | Digital menu board | Scheduled verified menu/price/availability snapshots and offline cache with freshness warning.
+R176 | Delivery aggregators | Verify official access for Just Eat/Deliveroo/Uber Eats, map IDs, duplicates, menu sync, commissions and cancellation reconciliation.
+R177 | Accounting integration | Verify accounting provider APIs and MTD digital-link approach; idempotent export and reconciliation; no unsupported direct HMRC claim.
+R178 | Advanced ETA analytics | Calibrate historical estimates, peak-hour prediction and confidence; compare errors against baseline, never compromise safe cooking.
+R179 | Additional jurisdictions | Separate Scotland/Wales/Northern Ireland regulatory and operational review; enable only approved policy packs.
+Gate: Each optional feature independently approved, tested and deployed; no implied access to third-party APIs.
+
+4. MINIMUM ACCEPTANCE FIXTURES (SYNTHETIC, NOT RESTAURANT DATA)
+- Business A branches A1/A2, Business B branch B1. A1 counters C1/C2/C3, separate cashier and manager. Owner B cannot read A records, including via exports, cached data, sync or sockets.
+- Signature Mixed Donner £10.99, cheese +£1.50, chillies +£0.99 = £13.48. Required side/flavour selections validated. Meal upgrade £2.99 only on approved eligible products. Combo shake £4.99 +£1.00 = £5.99. Verify source menu and eligibility before publication.
+- Test 20% burger promotion, minimum whole eligible basket threshold £30 (define basis), maximum discount £10. All-eligible £29.99 -> no discount; £30 -> £6; £50 -> £10; £100 -> £10. £20 burgers + £20 drinks -> £4 if whole basket minimum and burger-only reward. Repeat with eligible-only threshold -> no discount. Test max qualifying basket separately from discount cap.
+- One-time schedule 4 Oct 2027 10:00 to 5 Oct 2027 00:00 Europe/London (example year; midnight interpretation). Start inclusive, end exclusive. Check 09:59:59, 10:00:00, 23:59:59 and 00:00:00; repeat for UK spring/fall DST and Friday overnight recurrence.
+- Hypothetical standard-rated VAT £10.99 gross -> £9.16 net and £1.83 VAT with approved rounding; verify discounted mixed-rate allocation and partial refunds against accountant-approved vectors. Non-registered seller does not charge VAT.
+- Hold a cart at C1, resume at C2, attempt same at C3 -> only one editor; expired promo removed on resume, customer sees new total. Held draft has no kitchen task/payment/revenue. Unpaid accepted dine-in bill DOES have kitchen work.
+- Example station schedule: grill 12 min remaining + 8 min new task; fryer 8 + 5; drinks 2 + 1; packing 3 -> 23 min point estimate if independent and single resources. Show approved uncertainty range; change capacity/dependencies and recalculate. All durations synthetic, not safe cooking instructions.
+- WAN down with LAN up: two terminals post approved test cash orders, share one kitchen queue, print and reconcile after reconnect. Terminal fully disconnected: approved fallback only, stale ETA, no shared hold transfer or unrestricted coupon redemption. Lost acknowledgement, restart and duplicate replay must not double charge/post/print kitchen work.
+- Card payment timeout after provider capture -> unknown state then reconcile verified provider event, never retry blindly. Online intent when branch unreachable -> no accepted promise, payment void/refund/review as applicable. Test in sandbox only.
+- Receipt, discount allocation, VAT, shift cash, refunds and reports reconcile to the penny. Test real MySQL concurrency and authenticated browser flows, not only mocked or SQLite checks.
+
+5. FIRST TASK PROMPT (COPY INTO ANTIGRAVITY)
+Act as a senior Laravel architect and QA engineer. Read AGENTS.md, docs/RESTAURANT_ROADMAP.txt and docs/RESTAURANT_PROJECT_DOCUMENTATION.md. Work ONLY on R001. Inspect the current workspace and Git status; inspect installed PHP, Composer, Node.js, npm, Git and MySQL tooling. Check for existing Laravel apps and preserve all files. Verify compatible supported versions using official documentation. Identify local development constraints, propose exact installation/setup commands for later R006/R007, record decisions and prerequisites. Do not install packages, initialize the application, create database tables, scaffold modules, implement UI or run destructive commands. Prepare a small plan for approval first. After approval perform only safe discovery and document actual findings in docs/DEVELOPMENT_PROGRESS.md and docs/tasks/R001_VERIFICATION_REPORT.md. Mark READY FOR REVIEW, not APPROVED. Stop after R001 and do not proceed to R002.
+
+6. REUSABLE NEXT-TASK PROMPT
+Read AGENTS.md, docs/RESTAURANT_ROADMAP.txt, docs/DEVELOPMENT_PROGRESS.md, current task status and relevant architecture/decisions. Inspect Git status and code. Work only on task [Rxxx]. Confirm prior task approvals and phase gates. Prepare a task plan for my approval: scope/non-goals, files, dependencies, migration/data risks, UI states, permissions/tenant checks, offline behaviour, tests and rollback. Stop for approval. After approval implement only this task. Run applicable automated and browser checks and report actual command outcomes and failures. Update progress, task status, decisions and verification report. Mark READY FOR REVIEW if criteria met, otherwise BLOCKED/IN PROGRESS. Stop for my review; do not execute future tasks or commit without approval.
+
+7. PROGRESS TEMPLATE
+Task ID/title:
+Status: NOT STARTED / IN PROGRESS / BLOCKED / READY FOR REVIEW / APPROVED
+Prerequisites and gate evidence:
+Plan approved by/date:
+Files changed / diff:
+Database changes / rollback:
+Permissions and tenant checks:
+Offline and sync behaviour:
+Commands/tests/exit codes/results:
+Browser workflows / screenshots / hardware evidence:
+Financial / food safety / compliance checks if applicable:
+Decisions and risks / known gaps:
+Review/commit reference:
+Next task (do not execute):
+
+8. UK REFERENCE REGISTER (INITIAL RESEARCH; REVERIFY AT IMPLEMENTATION AND RELEASE)
+England-first. These links are starting points, not certification. Record retrieval date, applicability, reviewer, evidence and change history in docs/UK_COMPLIANCE.md. Where a requirement is not applicable, document why. Verify local council licensing, food business registration, food hygiene, promotions restrictions, accessibility, online sales/consumer rights, tips, PECR marketing, VAT registration thresholds, invoices/retention and MTD, and provider-specific PCI requirements before launch.
+HMRC catering/takeaway VAT: https://www.gov.uk/guidance/catering-takeaway-food-and-vat-notice-7091
+HMRC VAT records and MTD: https://www.gov.uk/charge-reclaim-record-vat/keeping-vat-records
+HMRC charging VAT: https://www.gov.uk/charge-reclaim-record-vat
+FSA non-prepacked food allergen guidance: https://www.food.gov.uk/business-guidance/allergen-information-for-non-prepacked-foods-best-practice-voluntary-information
+FSA PPDS: https://www.food.gov.uk/business-guidance/labelling-guidance-for-prepacked-for-direct-sale-ppds-food-products
+ICO special category data: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/
+ICO international transfers: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-guide-to-international-transfers
+CMA price transparency: https://www.gov.uk/government/publications/price-transparency-cma209
+Consumer payment surcharges: https://www.gov.uk/government/publications/payment-surcharges
+Late night refreshment and alcohol licensing: https://www.gov.uk/guidance/alcohol-licensing
+England calorie labelling scope: https://www.gov.uk/government/publications/calorie-labelling-in-the-out-of-home-sector/calorie-labelling-in-the-out-of-home-sector-implementation-guidance
+HMRC tips and service charges tax treatment: https://www.gov.uk/government/publications/e24-tips-gratuities-service-charges-and-troncs/guidance-on-tips-gratuities-service-charges-and-troncs
+
+START HERE: R001 ONLY. 179 original tasks, 16 phases, none implemented or verified by this roadmap. R174–R179 optional. Design assumptions (new project, MySQL, England-first, branch edge architecture, phased SaaS) require approval. Do not copy Grocery-specific tax, phone, currency or stock logic unchanged. Restaurant menu prices and operational details, payment provider, hardware, legal scope, exact versions and commercial terms remain subject to verification.

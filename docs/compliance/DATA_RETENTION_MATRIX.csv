@@ -1,0 +1,7 @@
+record_type,legal_basis,minimum_retention,start_event,deletion_method,notes
+VAT & Sales Invoices / Receipts,HMRC Notice 700/21,6 years,End of VAT accounting year,Archive then purge,Never delete on customer DSR; anonymise PII only
+Cash Movements & Z-Reports,HMRC / Accounting,6 years,Financial year end,Archive then purge,Immutable append-only
+Tip Allocation Records,Employment (Allocation of Tips) Act 2023,3 years,Date tip paid/allocated,Archive then purge,Worker-accessible on request
+Food Safety & Temperature Logs,FSA / Local Authority,2 years,Record date,Archive then purge,Supports recall/inspection
+Customer Profiles & Addresses,UK GDPR,Active + 2 years,Last order date,Anonymise / Delete,Unless legal hold applies
+Allergy Notes (Identifiable),UK GDPR Art 9,Order + 30 days,Order completion,Purge / Anonymise,Minimise special category retention

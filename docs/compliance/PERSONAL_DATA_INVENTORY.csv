@@ -1,0 +1,7 @@
+data_category,examples,lawful_basis,special_category,required_for_walkin,access_roles,retention_period
+Customer Identity,Name; phone; email,Contract / Legitimate Interest,No,No,Cashier; Manager; Owner,Active + 2 yrs (anonymise on DSR)
+Delivery Address,Street; postcode,Contract,No,No (Delivery only),Cashier; Delivery; Manager,Active + 2 yrs
+Customer Allergy Notes,Free-text allergy instructions,Explicit Consent / Vital Interests (Art 9),Yes,No,Kitchen (order only); Manager,Order lifecycle + 30 days
+Payment References,Provider intent/tx ID (no PAN),Contract / Legal Obligation,No,Yes (Card),Accountant; Owner,6-7 years (financial)
+Marketing Consent,Opt-in timestamp; channel,Consent / Soft Opt-in (PECR),No,No,Manager; Owner,Until withdrawn + suppression log
+Employee & Audit Logs,User ID; terminal; actions,Legal Obligation / Legitimate Interest,No,Yes,Owner; SuperAdmin (audited),6-7 years

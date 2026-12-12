@@ -1,0 +1,7 @@
+compliance_area,mode_a_cloud_lan,mode_b_lan_only,mode_c_disconnected
+VAT & Tax Rules,Live Cloud/Edge rules,Cached Edge rules,Cached IndexedDB rules (warn if stale)
+Promotions & Schedules,Live Cloud/Edge (`Europe/London`),Edge versioned rules; capped quotas,Local rules; global-cap promos restricted
+Allergen Declarations,Live approved versions,Cached Edge versions,Cached IndexedDB; warn if stale; block unverified online
+Card Payments & Surcharges,Live provider; no surcharges,Provider policy dependent; no surcharges,Cash only unless provider offline-approved
+Receipts & Snapshots,Immutable snapshot + print,Immutable snapshot + local print,Local snapshot + queued print
+PII & Allergy Privacy,Full RBAC & audit,Full RBAC & audit,Minimised PII in browser; no public exposure

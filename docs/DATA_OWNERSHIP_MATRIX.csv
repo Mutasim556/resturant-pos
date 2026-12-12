@@ -1,0 +1,17 @@
+entity,authoritative_system,cached_copies,permitted_write_locations,sync_direction,versioning_strategy,conflict_resolution,offline_write_permitted,retention_policy
+Businesses,Cloud,Branch Edge,Cloud,Cloud -> Edge,version_int,Cloud wins,false,7 years+
+Branches,Cloud,Branch Edge,Cloud,Cloud -> Edge,version_int,Cloud wins,false,7 years+
+Employees & Permissions,Cloud,Branch Edge; Terminal (signed),Cloud,Cloud -> Edge,version_int,Cloud wins,false,7 years+
+Terminals & Devices,Cloud / Edge,Terminal,Cloud; Edge (heartbeat),Bidirectional,version_int,Cloud authority on revocation,false,7 years+
+Products Variants Modifiers,Cloud,Branch Edge; IndexedDB,Cloud,menu_version_id,Cloud wins (atomic bundle),false,Versioned archive
+Recipes & Allergens,Cloud,Branch Edge; IndexedDB,Cloud,recipe_version_id,Cloud wins (atomic bundle),false,Versioned archive
+Prices & Promotions,Cloud,Branch Edge; IndexedDB,Cloud,promotion_version_id,Cloud wins; preallocated quotas,false,Versioned archive
+Coupons & Quotas,Cloud (global) / Edge (preallocated),Branch Edge,Cloud; Edge (allocated),Bidirectional,quota_cursor,Atomic quota; no oversell,Restricted,7 years+
+Held Carts,Branch Edge,Terminal (IndexedDB),Branch Edge; Terminal (MODE C),Edge <-> Terminal,version_int + lease,Lease + optimistic lock; manual review if MODE C,true,30 days after expiry
+Orders & Order Items,Branch Edge (accepted) / Cloud (online intent),Cloud; Terminal,Branch Edge; Terminal (MODE C cash),Edge -> Cloud,ulid + immutable,Append-only; never overwrite,true (cash/draft),7 years+
+Payments & Refunds,Branch Edge / Payment Provider,Cloud,Branch Edge; Cloud (online),Edge -> Cloud,ulid + idempotency_key,Append-only; idempotent,true (cash only),7 years+
+Kitchen Tasks & ETA History,Branch Edge,KDS; CFD,Branch Edge,ulid + seq,Edge wins,false,2 years+
+Cash Sessions & Movements,Branch Edge,Cloud,Branch Edge,Edge -> Cloud,ulid + immutable,Append-only,true (local shift),7 years+
+Inventory Movements,Branch Edge,Cloud,Branch Edge,Edge -> Cloud,ulid + immutable,Append-only,false (MODE C),7 years+
+Customers & Loyalty,Cloud,Branch Edge,Cloud; Edge (local earn),Bidirectional,version_int,Ledger append-only,Restricted,GDPR policy
+Audit Logs,Originating Node,Cloud,All nodes (append-only),Edge -> Cloud,ulid + immutable,Append-only,true,7 years+

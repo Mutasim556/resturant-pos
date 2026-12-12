@@ -1,0 +1,46 @@
+# UK Compliance Acceptance Test Scenarios (`UKC-T001` – `UKC-T042`)
+
+**Task:** R005 | **Note:** Planned Given/When/Then scenarios, not executed tests.
+
+- **UKC-T001:** Non-VAT-registered business creates sale without charging VAT.
+- **UKC-T002:** Standard-rated VAT-inclusive price calculation (`£12.00` → `£10.00` net + `£2.00` VAT).
+- **UKC-T003:** Eat-in vs takeaway tax classification.
+- **UKC-T004:** Mixed-rate basket (standard + zero-rated).
+- **UKC-T005:** Percentage discount capped at maximum (`£60` → `£50`, `£10` cap).
+- **UKC-T006:** Minimum-spend promotion below threshold.
+- **UKC-T007:** Discount allocation across tax categories.
+- **UKC-T008:** Partial refund using original tax and discount allocation.
+- **UKC-T009:** Historical receipt unchanged after VAT rate change.
+- **UKC-T010:** Simplified VAT invoice (<= £250).
+- **UKC-T011:** Receipt reprint without duplicate sale.
+- **UKC-T012:** Promotion exact start-inclusive / end-exclusive boundaries.
+- **UKC-T013:** Promotion crossing midnight.
+- **UKC-T014:** Promotion schedule during UK BST/GMT transition.
+- **UKC-T015:** Expired promotion on held cart revalidated.
+- **UKC-T016:** Prohibited consumer card surcharge rejected.
+- **UKC-T017:** Mandatory delivery charge disclosed before checkout.
+- **UKC-T018:** Optional tip not presented as mandatory.
+- **UKC-T019:** `UNKNOWN` allergen never displayed as allergen-free.
+- **UKC-T020:** Ingredient change invalidates allergen approval & triggers review.
+- **UKC-T021:** Modifier change updates applicable allergen info.
+- **UKC-T022:** Written allergen info available before online purchase.
+- **UKC-T023:** Applicable allergen info provided at delivery.
+- **UKC-T024:** PPDS label includes full ingredients + emphasised allergens.
+- **UKC-T025:** Unapproved recipe blocked from printing production PPDS label.
+- **UKC-T026:** Offline terminal with outdated allergen cache shows warning/blocks unverified online sale.
+- **UKC-T027:** Scheduled fulfilment conflicting with licensed hours (23:00–05:00) blocked.
+- **UKC-T028:** Public order display exposes Order IDs only (no PII/allergens).
+- **UKC-T029:** Marketing consent not assumed from checkout.
+- **UKC-T030:** Customer withdrawal of marketing consent.
+- **UKC-T031:** Customer data access request (DSAR) export.
+- **UKC-T032:** Erasure request anonymises PII while preserving retained financial ledgers.
+- **UKC-T033:** Unauthorised employee blocked from customer allergy notes.
+- **UKC-T034:** Tip distribution & retention report.
+- **UKC-T035:** Duplicate payment webhook idempotently ignored.
+- **UKC-T036:** Offline card payment unavailable when provider policy disallows.
+- **UKC-T037:** Food recall traceability from supplier batch.
+- **UKC-T038:** Kitchen ETA never overrides food safety procedures.
+- **UKC-T039:** Unauthorised overseas production data access blocked.
+- **UKC-T040:** Tenant isolation for compliance reports.
+- **UKC-T041:** Calorie info displayed online/POC when applicable (>=250 employees).
+- **UKC-T042:** HFSS/promotion restrictions evaluated per verified business applicability.

@@ -1,0 +1,58 @@
+{
+  "source": "docs/references/spice-n-grill-menu-SOTON.pdf",
+  "audit_task": "R002",
+  "currency": "GBP",
+  "restaurant_reference": {
+    "name": "Spice n Grill",
+    "established": 2014,
+    "address": "11 Onslow Road, Southampton, SO14 0JD",
+    "website": "WWW.SPICENGRILL.CO.UK",
+    "phone": "023 1234 1234",
+    "listed_hours": "Open 7 Days a Week - 3PM to 11PM",
+    "disclosures": [
+      "Lamb Donner is made with primarily lamb and has chicken added for a balanced flavour and texture.",
+      "All foods may contain traces of nuts, gluten & mustard and other allergens.",
+      "Food may contain bones and whole spices."
+    ]
+  },
+  "summary_counts": {
+    "categories": 19,
+    "products": 64,
+    "requires_verification_products": 4,
+    "modifier_groups": 12,
+    "combos_and_upgrades": 8
+  },
+  "categories": [
+    { "id": "CAT-01", "name": "Straight Cut Kebabs", "parent": "Kebabs", "pdf_page": 1 },
+    { "id": "CAT-02", "name": "Grilled Kebabs", "parent": "Kebabs", "pdf_page": 1 },
+    { "id": "CAT-03", "name": "Signature Kebabs", "parent": "Kebabs", "pdf_page": 1 },
+    { "id": "CAT-04", "name": "Special Shish Kebabs", "parent": "Kebabs", "pdf_page": 1 },
+    { "id": "CAT-05", "name": "Grill Platters", "parent": null, "pdf_page": 1 },
+    { "id": "CAT-06", "name": "Lamb Chops", "parent": null, "pdf_page": 1 },
+    { "id": "CAT-07", "name": "Grilled Wings", "parent": "Chicken", "pdf_page": 1 },
+    { "id": "CAT-08", "name": "Fried Chicken", "parent": "Chicken", "pdf_page": 1 },
+    { "id": "CAT-09", "name": "Chicken Meals", "parent": "Chicken", "pdf_page": 1 },
+    { "id": "CAT-10", "name": "Burgers", "parent": null, "pdf_page": 1 },
+    { "id": "CAT-11", "name": "Wraps", "parent": null, "pdf_page": 1 },
+    { "id": "CAT-12", "name": "Tacos", "parent": null, "pdf_page": 1 },
+    { "id": "CAT-13", "name": "Kids Meals", "parent": null, "pdf_page": 2 },
+    { "id": "CAT-14", "name": "Sides", "parent": null, "pdf_page": 2 },
+    { "id": "CAT-15", "name": "Dips", "parent": null, "pdf_page": 2 },
+    { "id": "CAT-16", "name": "Breads", "parent": null, "pdf_page": 2 },
+    { "id": "CAT-17", "name": "Milkshakes", "parent": "Drinks", "pdf_page": 2 },
+    { "id": "CAT-18", "name": "Soft Drinks", "parent": "Drinks", "pdf_page": 2 },
+    { "id": "CAT-19", "name": "Desserts", "parent": null, "pdf_page": 2 }
+  ],
+  "missing_prices": [
+    { "product_ref": "TAC-002", "name": "Lamb Donner* Tacos", "pdf_page": 1, "status": "REQUIRES_VERIFICATION" },
+    { "product_ref": "TAC-003", "name": "Chicken Doner Tacos", "pdf_page": 1, "status": "REQUIRES_VERIFICATION" },
+    { "product_ref": "TAC-004", "name": "Mixed Donner Tacos", "pdf_page": 1, "status": "REQUIRES_VERIFICATION" },
+    { "product_ref": "TAC-005", "name": "Messy Tacos", "pdf_page": 1, "status": "REQUIRES_VERIFICATION" }
+  ],
+  "meal_upgrade": {
+    "name": "Make It a Meal",
+    "price_pence": 299,
+    "includes": ["Chips or Rice", "Can of Drink"],
+    "status": "REQUIRES_VERIFICATION"
+  }
+}
