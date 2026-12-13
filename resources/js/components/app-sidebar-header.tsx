@@ -18,6 +18,17 @@ export function AppSidebarHeader({
 
     const dynamicBreadcrumb = (() => {
         const path = url.split('?')[0];
+        if (path === '/restaurant/audit-logs') return 'Restaurant > Administration > Audit Logs';
+        if (path === '/restaurant/settings') return 'Restaurant > Administration > Restaurant Settings';
+        if (path.startsWith('/restaurant/devices/')) return 'Restaurant > Devices > Details';
+        if (path === '/restaurant/devices') return 'Restaurant > Administration > Devices';
+        if (path.startsWith('/restaurant/counters/')) return 'Restaurant > Billing Counters > Details';
+        if (path === '/restaurant/counters') return 'Restaurant > Administration > Billing Counters';
+        if (path === '/restaurant/branch-assignments') return 'Restaurant > Administration > Branch Assignments';
+        if (path.startsWith('/restaurant/roles/')) return 'Restaurant > Administration > Roles & Permissions > Details';
+        if (path === '/restaurant/roles') return 'Restaurant > Administration > Roles & Permissions';
+        if (path.startsWith('/restaurant/employees/')) return 'Restaurant > Administration > Employees > Profile';
+        if (path === '/restaurant/employees') return 'Restaurant > Administration > Employees';
         if (path.startsWith('/restaurant/branches/')) return 'Restaurant > Branches > Details';
         if (path === '/restaurant/branches') return 'Restaurant > Administration > Branches';
         if (path === '/restaurant/settings/business') return 'Restaurant > Administration > Business Profile';
