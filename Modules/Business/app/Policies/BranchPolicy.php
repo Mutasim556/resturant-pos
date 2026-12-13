@@ -4,32 +4,31 @@ namespace Modules\Business\Policies;
 
 use App\Models\User;
 use Modules\Business\Models\Branch;
+use Modules\Business\Services\EffectivePermissionService;
 
 class BranchPolicy
 {
+    public function __construct(
+        protected EffectivePermissionService $permissions
+    ) {}
+
     public function viewAny(User $user): bool
     {
-        return $this->isTrustedAdmin($user);
+        return $this->permissions->hasPermission($user, 'admin.branches.view');
     }
 
     public function view(User $user, Branch $branch): bool
     {
-        return $this->isTrustedAdmin($user);
+        return $this->permissions->hasPermission($user, 'admin.branches.view');
     }
 
     public function create(User $user): bool
     {
-        return $this->isTrustedAdmin($user);
+        return $this->permissions->hasPermission($user, 'admin.branches.create');
     }
 
     public function update(User $user, Branch $branch): bool
     {
-        return $this->isTrustedAdmin($user);
-    }
-
-    protected function isTrustedAdmin(User $user): bool
-    {
-        return (bool) ($user->getAttribute('is_admin') ?? false)
-            || $user->email === 'admin@restaurant.local';
+        return $this->permissions->hasPermission($user, 'admin.branches.update');
     }
 }

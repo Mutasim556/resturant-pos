@@ -4,23 +4,21 @@ namespace Modules\Business\Policies;
 
 use App\Models\User;
 use Modules\Business\Models\Business;
+use Modules\Business\Services\EffectivePermissionService;
 
 class BusinessPolicy
 {
+    public function __construct(
+        protected EffectivePermissionService $permissions
+    ) {}
+
     public function view(User $user, Business $business): bool
     {
-        return $this->isTrustedAdmin($user);
+        return $this->permissions->hasPermission($user, 'admin.business.view');
     }
 
     public function update(User $user, Business $business): bool
     {
-        return $this->isTrustedAdmin($user);
-    }
-
-    protected function isTrustedAdmin(User $user): bool
-    {
-        // Temporary trusted admin boundary until R012/R014 memberships & RBAC are implemented
-        return (bool) ($user->getAttribute('is_admin') ?? false)
-            || $user->email === 'admin@restaurant.local';
+        return $this->permissions->hasPermission($user, 'admin.business.update');
     }
 }
