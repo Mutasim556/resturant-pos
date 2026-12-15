@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline — Restaurant POS</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #FAF8F5; color: #143D32; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; max-width: 420px; text-align: center; box-shadow: 0 10px 25px rgba(20,61,50,0.08); }
+    h1 { font-size: 1.25rem; margin-bottom: 8px; }
+    p { font-size: 0.95rem; color: #475569; line-height: 1.5; }
+    button { margin-top: 16px; background: #143D32; color: #fff; border: none; border-radius: 9999px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Local Server Unreachable</h1>
+    <p>The Restaurant POS shell is offline. Private pages and financial writes are not cached publicly. Reconnect to your branch-local server and retry.</p>
+    <button onclick="window.location.reload()">Retry Connection</button>
+  </div>
+</body>
+</html>

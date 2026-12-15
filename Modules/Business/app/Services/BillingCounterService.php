@@ -159,6 +159,23 @@ class BillingCounterService
 
             $this->log($actor->id, 'counter.updated', ['counter_id' => $counter->id, 'code' => $counter->code]);
 
+            app(TransactionalOutboxService::class)->record(
+                eventType: 'infrastructure.counter.updated',
+                businessId: (string) $counter->business_id,
+                branchId: (string) $counter->branch_id,
+                aggregateId: (string) $counter->id,
+                aggregateVersion: (int) $counter->version,
+                payload: [
+                    'counter_id' => (string) $counter->id,
+                    'code' => (string) $counter->code,
+                    'name' => (string) $counter->name,
+                    'counter_type' => (string) $counter->counter_type,
+                    'status' => (string) $counter->status,
+                    'is_default' => (bool) $counter->is_default,
+                ],
+                previousVersion: $expectedVersion,
+            );
+
             return $counter->fresh(['branch', 'employeeAssignments.employee']);
         });
     }

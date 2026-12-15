@@ -10,6 +10,7 @@ use Modules\Business\Http\Controllers\DeviceController;
 use Modules\Business\Http\Controllers\DevicePairingController;
 use Modules\Business\Http\Controllers\RestaurantSettingsController;
 use Modules\Business\Http\Controllers\EmployeeController;
+use Modules\Business\Http\Controllers\InfrastructureController;
 use Modules\Business\Http\Controllers\RoleController;
 
 Route::middleware(['web', 'auth'])
@@ -138,3 +139,118 @@ Route::middleware(['web', 'auth'])
         Route::get('/', [AuditController::class, 'index'])->name('index');
         Route::get('/export', [AuditController::class, 'export'])->name('export');
     });
+
+Route::middleware(['web', 'auth'])
+    ->get('/restaurant/infrastructure', [InfrastructureController::class, 'index'])
+    ->name('restaurant.infrastructure.index');
+
+Route::middleware(['web', 'auth', 'verified'])
+    ->get('/restaurant/infrastructure/sync-center', [\Modules\Business\Http\Controllers\SyncCenterController::class, 'index'])
+    ->name('restaurant.infrastructure.sync-center');
+Route::middleware(['web', 'auth', 'verified'])
+    ->post('/restaurant/infrastructure/sync-center/recover-outbox', [\Modules\Business\Http\Controllers\SyncCenterController::class, 'recoverOutbox'])
+    ->name('restaurant.infrastructure.sync-center.recover-outbox');
+Route::middleware(['web', 'auth', 'verified'])
+    ->post('/restaurant/infrastructure/sync-center/conflicts/{conflict}/resolve', [\Modules\Business\Http\Controllers\SyncCenterController::class, 'resolveConflict'])
+    ->name('restaurant.infrastructure.sync-center.resolve-conflict');
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/categories')->name('restaurant.categories.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\CategoryController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\CategoryController::class, 'store'])->name('store');
+    Route::post('/reorder', [\Modules\Business\Http\Controllers\CategoryController::class, 'reorder'])->name('reorder');
+    Route::patch('/{category}', [\Modules\Business\Http\Controllers\CategoryController::class, 'update'])->name('update');
+    Route::patch('/{category}/visibility', [\Modules\Business\Http\Controllers\CategoryController::class, 'toggleVisibility'])->name('visibility');
+    Route::post('/{category}/archive', [\Modules\Business\Http\Controllers\CategoryController::class, 'archive'])->name('archive');
+    Route::post('/{category}/restore', [\Modules\Business\Http\Controllers\CategoryController::class, 'restore'])->name('restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/products')->name('restaurant.products.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\ProductController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\ProductController::class, 'store'])->name('store');
+    Route::patch('/{product}', [\Modules\Business\Http\Controllers\ProductController::class, 'update'])->name('update');
+    Route::patch('/{product}/status', [\Modules\Business\Http\Controllers\ProductController::class, 'toggleStatus'])->name('status');
+    Route::post('/{product}/archive', [\Modules\Business\Http\Controllers\ProductController::class, 'archive'])->name('archive');
+    Route::post('/{product}/restore', [\Modules\Business\Http\Controllers\ProductController::class, 'restore'])->name('restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/modifier-groups')->name('restaurant.modifier-groups.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\ModifierGroupController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\ModifierGroupController::class, 'store'])->name('store');
+    Route::patch('/{group}', [\Modules\Business\Http\Controllers\ModifierGroupController::class, 'update'])->name('update');
+    Route::post('/{group}/archive', [\Modules\Business\Http\Controllers\ModifierGroupController::class, 'archive'])->name('archive');
+    Route::post('/{group}/restore', [\Modules\Business\Http\Controllers\ModifierGroupController::class, 'restore'])->name('restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/modifier-options')->name('restaurant.modifier-options.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'store'])->name('store');
+    Route::post('/validate-selection', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'validateSelection'])->name('validate-selection');
+    Route::patch('/{option}', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'update'])->name('update');
+    Route::patch('/{option}/availability', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'toggleAvailability'])->name('availability');
+    Route::post('/{option}/archive', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'archive'])->name('archive');
+    Route::post('/{option}/restore', [\Modules\Business\Http\Controllers\ModifierOptionController::class, 'restore'])->name('restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/combo-meals')->name('restaurant.combo-meals.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\ComboController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\ComboController::class, 'store'])->name('store');
+    Route::post('/validate-selection', [\Modules\Business\Http\Controllers\ComboController::class, 'validateSelection'])->name('validate-selection');
+    Route::patch('/{combo}', [\Modules\Business\Http\Controllers\ComboController::class, 'update'])->name('update');
+    Route::post('/{combo}/archive', [\Modules\Business\Http\Controllers\ComboController::class, 'archive'])->name('archive');
+    Route::post('/{combo}/restore', [\Modules\Business\Http\Controllers\ComboController::class, 'restore'])->name('restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/branch-pricing')->name('restaurant.branch-pricing.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\BranchPricingController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\BranchPricingController::class, 'store'])->name('store');
+    Route::post('/simulate', [\Modules\Business\Http\Controllers\BranchPricingController::class, 'simulate'])->name('simulate');
+    Route::patch('/{entry}', [\Modules\Business\Http\Controllers\BranchPricingController::class, 'update'])->name('update');
+    Route::post('/{entry}/withdraw', [\Modules\Business\Http\Controllers\BranchPricingController::class, 'withdraw'])->name('withdraw');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/availability')->name('restaurant.availability.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\AvailabilityController::class, 'index'])->name('index');
+    Route::post('/sold-out', [\Modules\Business\Http\Controllers\AvailabilityController::class, 'markSoldOut'])->name('sold-out');
+    Route::post('/restore', [\Modules\Business\Http\Controllers\AvailabilityController::class, 'restoreAvailability'])->name('restore');
+    Route::post('/rules', [\Modules\Business\Http\Controllers\AvailabilityController::class, 'storeRule'])->name('rules.store');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/ingredients')->name('restaurant.ingredients.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\IngredientController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\IngredientController::class, 'store'])->name('store');
+    Route::patch('/{ingredient}', [\Modules\Business\Http\Controllers\IngredientController::class, 'update'])->name('update');
+    Route::post('/{ingredient}/archive', [\Modules\Business\Http\Controllers\IngredientController::class, 'archive'])->name('archive');
+    Route::post('/{ingredient}/restore', [\Modules\Business\Http\Controllers\IngredientController::class, 'restore'])->name('restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/food-safety')->name('restaurant.food-safety.')->group(function (): void {
+    Route::get('/allergens', [\Modules\Business\Http\Controllers\AllergenController::class, 'index'])->name('allergens.index');
+    Route::post('/assessments', [\Modules\Business\Http\Controllers\AllergenController::class, 'storeAssessment'])->name('assessments.store');
+    Route::get('/recipes', [\Modules\Business\Http\Controllers\RecipeController::class, 'index'])->name('recipes.index');
+    Route::post('/recipes', [\Modules\Business\Http\Controllers\RecipeController::class, 'store'])->name('recipes.store');
+    Route::post('/recipes/{recipe}/revisions', [\Modules\Business\Http\Controllers\RecipeController::class, 'storeRevision'])->name('recipes.revisions');
+    Route::post('/recipes/{recipe}/archive', [\Modules\Business\Http\Controllers\RecipeController::class, 'archive'])->name('recipes.archive');
+    Route::post('/recipes/{recipe}/restore', [\Modules\Business\Http\Controllers\RecipeController::class, 'restore'])->name('recipes.restore');
+    Route::get('/approvals', [\Modules\Business\Http\Controllers\AllergenApprovalController::class, 'index'])->name('approvals.index');
+    Route::post('/approvals/submit', [\Modules\Business\Http\Controllers\AllergenApprovalController::class, 'submit'])->name('approvals.submit');
+    Route::post('/approvals/{review}/decide', [\Modules\Business\Http\Controllers\AllergenApprovalController::class, 'decide'])->name('approvals.decide');
+    Route::post('/alerts/{alert}/acknowledge', [\Modules\Business\Http\Controllers\AllergenApprovalController::class, 'acknowledgeAlert'])->name('alerts.acknowledge');
+    Route::get('/nutrition', [\Modules\Business\Http\Controllers\NutritionController::class, 'index'])->name('nutrition.index');
+    Route::post('/nutrition/applicability', [\Modules\Business\Http\Controllers\NutritionController::class, 'saveApplicability'])->name('nutrition.applicability');
+    Route::post('/nutrition/profiles', [\Modules\Business\Http\Controllers\NutritionController::class, 'storeProfile'])->name('nutrition.profiles.store');
+    Route::post('/nutrition/classifications', [\Modules\Business\Http\Controllers\NutritionController::class, 'storeClassification'])->name('nutrition.classifications.store');
+    Route::post('/nutrition/labels', [\Modules\Business\Http\Controllers\NutritionController::class, 'storeLabel'])->name('nutrition.labels.store');
+    Route::post('/nutrition/labels/{label}/approve', [\Modules\Business\Http\Controllers\NutritionController::class, 'approveLabel'])->name('nutrition.labels.approve');
+});
+
+Route::middleware(['auth', 'verified'])->prefix('restaurant/menu-import')->name('restaurant.menu-import.')->group(function (): void {
+    Route::get('/', [\Modules\Business\Http\Controllers\MenuImportController::class, 'index'])->name('index');
+    Route::post('/', [\Modules\Business\Http\Controllers\MenuImportController::class, 'store'])->name('store');
+    Route::post('/candidates/{candidate}/correct', [\Modules\Business\Http\Controllers\MenuImportController::class, 'correctCandidate'])->name('candidates.correct');
+    Route::post('/{batch}/revalidate', [\Modules\Business\Http\Controllers\MenuImportController::class, 'revalidate'])->name('revalidate');
+    Route::post('/{batch}/apply-draft', [\Modules\Business\Http\Controllers\MenuImportController::class, 'applyDraft'])->name('apply-draft');
+    Route::post('/{batch}/publish', [\Modules\Business\Http\Controllers\MenuImportController::class, 'publish'])->name('publish');
+    Route::post('/publications/{publication}/rollback', [\Modules\Business\Http\Controllers\MenuImportController::class, 'rollback'])->name('rollback');
+    Route::post('/{batch}/archive', [\Modules\Business\Http\Controllers\MenuImportController::class, 'archive'])->name('archive');
+    Route::get('/templates/{template}', [\Modules\Business\Http\Controllers\MenuImportController::class, 'downloadTemplate'])->name('template');
+});

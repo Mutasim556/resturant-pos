@@ -69,6 +69,11 @@ class PermissionRegistry
             ['name' => 'admin.audit.view_security', 'display_name' => 'View Security Events', 'description' => 'View authentication failures and security denials.', 'module' => 'Audit Logs', 'group' => 'Security', 'risk_level' => 'high', 'is_available' => true],
             ['name' => 'admin.audit.export', 'display_name' => 'Export Audit Logs', 'description' => 'Export authorised audit events to CSV.', 'module' => 'Audit Logs', 'group' => 'Audit', 'risk_level' => 'high', 'is_available' => true],
 
+            // Infrastructure
+            ['name' => 'admin.infrastructure.view', 'display_name' => 'View Server Infrastructure', 'description' => 'View node deployment mode, readiness, and capabilities.', 'module' => 'Infrastructure', 'group' => 'System', 'risk_level' => 'high', 'is_available' => true],
+            ['name' => 'admin.infrastructure.nodes.manage', 'display_name' => 'Manage Server Nodes & Credentials', 'description' => 'Register, approve, rotate, suspend, and revoke server nodes.', 'module' => 'Infrastructure', 'group' => 'Security', 'risk_level' => 'critical', 'is_available' => true],
+            ['name' => 'admin.infrastructure.time.view', 'display_name' => 'View Time Health Diagnostics', 'description' => 'View clock skew observations and trusted time status.', 'module' => 'Infrastructure', 'group' => 'System', 'risk_level' => 'medium', 'is_available' => true],
+
             // Future POS & Operational Modules (registered as unavailable until implemented)
             ['name' => 'pos.orders.create', 'display_name' => 'Create POS Orders', 'description' => 'Create and edit unpaid POS orders.', 'module' => 'POS', 'group' => 'Orders', 'risk_level' => 'low', 'is_available' => false],
             ['name' => 'pos.payments.accept', 'display_name' => 'Accept POS Payments', 'description' => 'Accept cash, card, and split payments.', 'module' => 'POS', 'group' => 'Payments', 'risk_level' => 'medium', 'is_available' => false],
