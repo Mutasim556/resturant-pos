@@ -1,0 +1,2520 @@
+{
+  "schema_version": "sng-menu-candidate-v1",
+  "purpose": "Source-derived staged candidates; not native application schema, not a database dump",
+  "source": {
+    "id": "sng-southampton-menu-dd631cc973e9",
+    "filename": "spice-n-grill-menu-SOTON.pdf",
+    "sha256": "dd631cc973e923b55333abb95846c7492a352ee6acd47c7b473af6a42d01d5dc",
+    "pages": 2,
+    "business_display_name": "Spice n Grill",
+    "address_as_printed": "11 Onslow Road, Southampton SO14 0JD",
+    "hours_as_printed": "Daily 3pm–11pm",
+    "website_as_printed": "www.spicengrill.co.uk",
+    "currency": "GBP",
+    "source_note": "Lamb donner is primarily lamb with chicken added. General allergen warning is not item-specific evidence. Printed prices and hours may change."
+  },
+  "import_policy": {
+    "mode": "draft_only",
+    "match_existing_records": "explicit verified mapping; no duplicate or destructive overwrite",
+    "codes": "candidate keys are external references, not actual SKUs or barcodes",
+    "null_price": "unconfigured, never zero",
+    "modifier_null_surcharge": "not explicitly stated; confirm included/no-charge treatment",
+    "publish": false
+  },
+  "categories": [
+    {
+      "key": "straight-cut-kebabs",
+      "name": "Straight Cut Kebabs",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "grilled-kebabs",
+      "name": "Grilled Kebabs",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "signature-kebabs",
+      "name": "Signature Kebabs",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "special-shish",
+      "name": "Special Shish",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "from-the-grill",
+      "name": "From the Grill",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "fried-chicken",
+      "name": "Fried Chicken",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "chicken-meals",
+      "name": "Chicken Meals",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "burgers",
+      "name": "Burgers",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "wraps",
+      "name": "Wraps",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "tacos",
+      "name": "Tacos",
+      "source_page": 1,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "kids-meals",
+      "name": "Kids Meals",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "sides",
+      "name": "Sides",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "breads",
+      "name": "Breads",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "soft-drinks",
+      "name": "Soft Drinks",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "desserts",
+      "name": "Desserts",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "shakes",
+      "name": "Shakes",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    },
+    {
+      "key": "dips",
+      "name": "Dips",
+      "source_page": 2,
+      "mapping_status": "candidate"
+    }
+  ],
+  "products": [
+    {
+      "key": "straight-cut-kebabs-chicken-donner",
+      "category_key": "straight-cut-kebabs",
+      "name": "Chicken Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Straight Cut Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 949,
+          "key": "straight-cut-kebabs-chicken-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Straight cut kebabs, not grilled.",
+      "attributes": {
+        "source_lamb_donner_note_applies": false
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "straight-cut-kebabs-lamb-donner",
+      "category_key": "straight-cut-kebabs",
+      "name": "Lamb Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Straight Cut Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 949,
+          "key": "straight-cut-kebabs-lamb-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Straight cut kebabs, not grilled.",
+      "attributes": {
+        "source_lamb_donner_note_applies": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "straight-cut-kebabs-mixed-donner",
+      "category_key": "straight-cut-kebabs",
+      "name": "Mixed Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Straight Cut Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 949,
+          "key": "straight-cut-kebabs-mixed-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Straight cut kebabs, not grilled.",
+      "attributes": {
+        "source_lamb_donner_note_applies": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "grilled-kebabs-grilled-chicken-donner",
+      "category_key": "grilled-kebabs",
+      "name": "Grilled Chicken Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Grilled Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 1099,
+          "key": "grilled-kebabs-grilled-chicken-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions, peppers and spices.",
+      "attributes": {
+        "source_lamb_donner_note_applies": false
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "grilled-kebabs-grilled-lamb-donner",
+      "category_key": "grilled-kebabs",
+      "name": "Grilled Lamb Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Grilled Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 1099,
+          "key": "grilled-kebabs-grilled-lamb-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions, peppers and spices.",
+      "attributes": {
+        "source_lamb_donner_note_applies": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "grilled-kebabs-grilled-mixed-donner",
+      "category_key": "grilled-kebabs",
+      "name": "Grilled Mixed Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Grilled Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 1099,
+          "key": "grilled-kebabs-grilled-mixed-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions, peppers and spices.",
+      "attributes": {
+        "source_lamb_donner_note_applies": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "signature-kebabs-signature-chicken-donner",
+      "category_key": "signature-kebabs",
+      "name": "Signature Chicken Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Signature Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 1099,
+          "key": "signature-kebabs-signature-chicken-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions and peppers in the chosen flavour.",
+      "attributes": {
+        "source_lamb_donner_note_applies": false
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "signature-kebabs-signature-lamb-donner",
+      "category_key": "signature-kebabs",
+      "name": "Signature Lamb Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Signature Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 1099,
+          "key": "signature-kebabs-signature-lamb-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions and peppers in the chosen flavour.",
+      "attributes": {
+        "source_lamb_donner_note_applies": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "signature-kebabs-signature-mixed-donner",
+      "category_key": "signature-kebabs",
+      "name": "Signature Mixed Donner",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Signature Kebabs",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Large",
+          "price_pence": 1099,
+          "key": "signature-kebabs-signature-mixed-donner-large",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions and peppers in the chosen flavour.",
+      "attributes": {
+        "source_lamb_donner_note_applies": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "special-shish-special-shish-kebab",
+      "category_key": "special-shish",
+      "name": "Special Shish Kebab",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Special Shish",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Chicken Shish",
+          "price_pence": 1199,
+          "key": "special-shish-special-shish-kebab-chicken-shish",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Lamb Shish",
+          "price_pence": 1199,
+          "key": "special-shish-special-shish-kebab-lamb-shish",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Mixed Shish",
+          "price_pence": 1199,
+          "key": "special-shish-special-shish-kebab-mixed-shish",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled with onions, peppers, mushrooms and tomatoes in a spice blend.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "from-the-grill-sng-grill-platter",
+      "category_key": "from-the-grill",
+      "name": "SNG Grill Platter",
+      "kind": "combo",
+      "source_page": 1,
+      "source_section": "From the Grill",
+      "price_pence": 2799,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Lamb donner, chicken donner, lamb shish, chicken shish and lamb chops, with onions, peppers, mushrooms, tomatoes and spices.",
+      "attributes": {
+        "serves_min": 2,
+        "serves_max": 3
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "from-the-grill-lamb-chops",
+      "category_key": "from-the-grill",
+      "name": "Lamb Chops",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "From the Grill",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "3 Pieces",
+          "price_pence": 899,
+          "pieces": 3,
+          "key": "from-the-grill-lamb-chops-3-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "6 Pieces",
+          "price_pence": 1799,
+          "pieces": 6,
+          "key": "from-the-grill-lamb-chops-6-pieces",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Grilled lamb chops with onions, salad and choice of rice or chips.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "from-the-grill-grilled-wings",
+      "category_key": "from-the-grill",
+      "name": "Grilled Wings",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "From the Grill",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "5 Pieces",
+          "price_pence": 599,
+          "pieces": 5,
+          "key": "from-the-grill-grilled-wings-5-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "10 Pieces",
+          "price_pence": 949,
+          "pieces": 10,
+          "key": "from-the-grill-grilled-wings-10-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "20 Pieces",
+          "price_pence": 1799,
+          "pieces": 20,
+          "key": "from-the-grill-grilled-wings-20-pieces",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Fried wings coated in spices and grilled with onions.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "fried-chicken-crispy-fried-chicken-pieces",
+      "category_key": "fried-chicken",
+      "name": "Crispy Fried Chicken Pieces",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Fried Chicken",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "2 Pieces",
+          "price_pence": 479,
+          "pieces": 2,
+          "key": "fried-chicken-crispy-fried-chicken-pieces-2-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "6 Pieces",
+          "price_pence": 1149,
+          "pieces": 6,
+          "key": "fried-chicken-crispy-fried-chicken-pieces-6-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "10 Pieces",
+          "price_pence": 1649,
+          "pieces": 10,
+          "key": "fried-chicken-crispy-fried-chicken-pieces-10-pieces",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "fried-chicken-crispy-hot-wings",
+      "category_key": "fried-chicken",
+      "name": "Crispy Hot Wings",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Fried Chicken",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "5 Pieces",
+          "price_pence": 399,
+          "pieces": 5,
+          "key": "fried-chicken-crispy-hot-wings-5-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "10 Pieces",
+          "price_pence": 749,
+          "pieces": 10,
+          "key": "fried-chicken-crispy-hot-wings-10-pieces",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "20 Pieces",
+          "price_pence": 1399,
+          "pieces": 20,
+          "key": "fried-chicken-crispy-hot-wings-20-pieces",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "chicken-meals-party-chicken-meal",
+      "category_key": "chicken-meals",
+      "name": "Party Chicken Meal",
+      "kind": "combo",
+      "source_page": 1,
+      "source_section": "Chicken Meals",
+      "price_pence": 2699,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "chicken-meals-family-chicken-meal",
+      "category_key": "chicken-meals",
+      "name": "Family Chicken Meal",
+      "kind": "combo",
+      "source_page": 1,
+      "source_section": "Chicken Meals",
+      "price_pence": 1899,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "chicken-meals-variety-meal",
+      "category_key": "chicken-meals",
+      "name": "Variety Meal",
+      "kind": "combo",
+      "source_page": 1,
+      "source_section": "Chicken Meals",
+      "price_pence": 949,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-beef-burger",
+      "category_key": "burgers",
+      "name": "Beef Burger",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "1/4 lb",
+          "price_pence": 549,
+          "key": "burgers-beef-burger-1-4-lb",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "1/2 lb",
+          "price_pence": 749,
+          "key": "burgers-beef-burger-1-2-lb",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Beef patty, burger sauce, ketchup, lettuce, tomato and onion.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-pulled-beef-burger",
+      "category_key": "burgers",
+      "name": "Pulled Beef Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 899,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Smashed beef, pulled beef, American cheese, lettuce and SNG burger sauce.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-cheese-burger",
+      "category_key": "burgers",
+      "name": "Cheese Burger",
+      "kind": "variable",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "1/4 lb",
+          "price_pence": 599,
+          "key": "burgers-cheese-burger-1-4-lb",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "1/2 lb",
+          "price_pence": 799,
+          "key": "burgers-cheese-burger-1-2-lb",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": "Beef patty, American cheese, burger sauce, ketchup, lettuce, tomato and onion.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-sng-messy-burger",
+      "category_key": "burgers",
+      "name": "SNG Messy Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 999,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Two smashed beef patties, double American cheese, mixed donner, spices and SNG burger sauce.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-single-smash-burger",
+      "category_key": "burgers",
+      "name": "Single Smash Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 699,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Smashed beef patty, grilled onions, American cheese, SNG burger sauce, lettuce and pickles.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-sng-smash-burger",
+      "category_key": "burgers",
+      "name": "SNG Smash Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 899,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Two smashed beef patties, spices, double American cheese, grilled onions, lettuce and SNG burger sauce.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-sng-spicy-chicken-fillet-burger",
+      "category_key": "burgers",
+      "name": "SNG Spicy Chicken Fillet Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 899,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Crispy chicken fillet, SNG chilli sauce, mayo, double American cheese, lettuce and pickles.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-crispy-chicken-fillet-burger",
+      "category_key": "burgers",
+      "name": "Crispy Chicken Fillet Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 799,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Lettuce, mayo and cucumber.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "burgers-spicy-bean-burger",
+      "category_key": "burgers",
+      "name": "Spicy Bean Burger",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Burgers",
+      "price_pence": 489,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Lettuce, tomato and ketchup.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "wraps-chicken-donner-wrap",
+      "category_key": "wraps",
+      "name": "Chicken Donner Wrap",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Wraps",
+      "price_pence": 849,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Served in a tortilla with lettuce and mayo.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "wraps-lamb-donner-wrap",
+      "category_key": "wraps",
+      "name": "Lamb Donner Wrap",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Wraps",
+      "price_pence": 849,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Served in a tortilla with lettuce and mayo.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "wraps-mixed-donner-wrap",
+      "category_key": "wraps",
+      "name": "Mixed Donner Wrap",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Wraps",
+      "price_pence": 849,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Served in a tortilla with lettuce and mayo.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "wraps-crispy-chicken-fillet-wrap",
+      "category_key": "wraps",
+      "name": "Crispy Chicken Fillet Wrap",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Wraps",
+      "price_pence": 849,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Served in a tortilla with lettuce and mayo.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "wraps-mexican-wrap",
+      "category_key": "wraps",
+      "name": "Mexican Wrap",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Wraps",
+      "price_pence": 849,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Served in a tortilla with lettuce and mayo. Lamb and chicken grilled with onions, tomatoes, chilli pickle, cucumber, lettuce and SNG secret spicy sauce.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "wraps-pulled-beef-naga-wrap",
+      "category_key": "wraps",
+      "name": "Pulled Beef Naga Wrap",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Wraps",
+      "price_pence": 949,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Served in a tortilla with lettuce and mayo. Pulled beef, onions, tomatoes, lettuce, hot naga sauce and SNG secret spicy sauce.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "tacos-sng-pulled-beef-tacos",
+      "category_key": "tacos",
+      "name": "SNG Pulled Beef Tacos",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Tacos",
+      "price_pence": 899,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Two tacos with cheese and a choice of dip.",
+      "attributes": {
+        "pieces": 2
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "tacos-lamb-donner-tacos",
+      "category_key": "tacos",
+      "name": "Lamb Donner Tacos",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Tacos",
+      "price_pence": null,
+      "price_status": "missing",
+      "variants": [],
+      "description": "Two tacos with cheese and a choice of dip.",
+      "attributes": {
+        "pieces": 2
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "tacos-chicken-doner-tacos",
+      "category_key": "tacos",
+      "name": "Chicken Doner Tacos",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Tacos",
+      "price_pence": null,
+      "price_status": "missing",
+      "variants": [],
+      "description": "Two tacos with cheese and a choice of dip.",
+      "attributes": {
+        "pieces": 2
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "tacos-mixed-donner-tacos",
+      "category_key": "tacos",
+      "name": "Mixed Donner Tacos",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Tacos",
+      "price_pence": null,
+      "price_status": "missing",
+      "variants": [],
+      "description": "Two tacos with cheese and a choice of dip.",
+      "attributes": {
+        "pieces": 2
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "tacos-messy-tacos",
+      "category_key": "tacos",
+      "name": "Messy Tacos",
+      "kind": "simple",
+      "source_page": 1,
+      "source_section": "Tacos",
+      "price_pence": null,
+      "price_status": "missing",
+      "variants": [],
+      "description": "Two tacos with cheese and a choice of dip. Mixed donner and pulled beef.",
+      "attributes": {
+        "pieces": 2
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "kids-meals-cheese-burger-meal",
+      "category_key": "kids-meals",
+      "name": "Cheese Burger Meal",
+      "kind": "combo",
+      "source_page": 2,
+      "source_section": "Kids Meals",
+      "price_pence": 649,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "kids-meals-chicken-nuggets-6pc-meal",
+      "category_key": "kids-meals",
+      "name": "Chicken Nuggets 6pc Meal",
+      "kind": "combo",
+      "source_page": 2,
+      "source_section": "Kids Meals",
+      "price_pence": 649,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-small-fries",
+      "category_key": "sides",
+      "name": "Small Fries",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 199,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-regular-fries",
+      "category_key": "sides",
+      "name": "Regular Fries",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 349,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-peri-peri-fries",
+      "category_key": "sides",
+      "name": "Peri Peri Fries",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 369,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-fries-with-cheese",
+      "category_key": "sides",
+      "name": "Fries with Cheese",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 449,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-sweet-potato-fries",
+      "category_key": "sides",
+      "name": "Sweet Potato Fries",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 429,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-mozzarella-sticks",
+      "category_key": "sides",
+      "name": "Mozzarella Sticks",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 499,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-chilli-cheese-bites-8pc",
+      "category_key": "sides",
+      "name": "Chilli Cheese Bites 8pc",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 499,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-southern-chicken-goujons-5pc",
+      "category_key": "sides",
+      "name": "Southern Chicken Goujons 5pc",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 549,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-popcorn-chicken",
+      "category_key": "sides",
+      "name": "Popcorn Chicken",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 549,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-chicken-nuggets-10pc",
+      "category_key": "sides",
+      "name": "Chicken Nuggets 10pc",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 449,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "sides-onion-rings-15pc",
+      "category_key": "sides",
+      "name": "Onion Rings 15pc",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Sides",
+      "price_pence": 399,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "breads-plain-naan",
+      "category_key": "breads",
+      "name": "Plain Naan",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Breads",
+      "price_pence": 199,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "breads-cheese-naan",
+      "category_key": "breads",
+      "name": "Cheese Naan",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Breads",
+      "price_pence": 299,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "breads-chilli-naan",
+      "category_key": "breads",
+      "name": "Chilli Naan",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Breads",
+      "price_pence": 299,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "breads-garlic-naan",
+      "category_key": "breads",
+      "name": "Garlic Naan",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Breads",
+      "price_pence": 299,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "breads-pitta-bread-2pc",
+      "category_key": "breads",
+      "name": "Pitta Bread (2pc)",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Breads",
+      "price_pence": 149,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "soft-drinks-canned-soft-drink",
+      "category_key": "soft-drinks",
+      "name": "Canned Soft Drink",
+      "kind": "variable",
+      "source_page": 2,
+      "source_section": "Soft Drinks",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Coca Cola",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-coca-cola",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Diet Coke",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-diet-coke",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Pepsi",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-pepsi",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Rubicon Mango",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-rubicon-mango",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Sprite",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-sprite",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Fanta",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-fanta",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Dr Pepper",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-dr-pepper",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Rio",
+          "price_pence": 179,
+          "key": "soft-drinks-canned-soft-drink-rio",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "soft-drinks-bottled-soft-drink",
+      "category_key": "soft-drinks",
+      "name": "Bottled Soft Drink",
+      "kind": "variable",
+      "source_page": 2,
+      "source_section": "Soft Drinks",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Coca Cola",
+          "price_pence": 349,
+          "volume_ml": 1250,
+          "key": "soft-drinks-bottled-soft-drink-coca-cola",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Diet Coke",
+          "price_pence": 349,
+          "volume_ml": 1250,
+          "key": "soft-drinks-bottled-soft-drink-diet-coke",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Pepsi",
+          "price_pence": 349,
+          "volume_ml": 1250,
+          "key": "soft-drinks-bottled-soft-drink-pepsi",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Fanta",
+          "price_pence": 349,
+          "volume_ml": 1250,
+          "key": "soft-drinks-bottled-soft-drink-fanta",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "soft-drinks-still-water",
+      "category_key": "soft-drinks",
+      "name": "Still Water",
+      "kind": "variable",
+      "source_page": 2,
+      "source_section": "Soft Drinks",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "500 ml",
+          "price_pence": 100,
+          "volume_ml": 500,
+          "key": "soft-drinks-still-water-500-ml",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "1.5 L",
+          "price_pence": 249,
+          "volume_ml": 1500,
+          "key": "soft-drinks-still-water-1-5-l",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "desserts-chocolate-fudge-cake",
+      "category_key": "desserts",
+      "name": "Chocolate Fudge Cake",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Desserts",
+      "price_pence": 299,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "desserts-tennessee-toffee-pie",
+      "category_key": "desserts",
+      "name": "Tennessee Toffee Pie",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Desserts",
+      "price_pence": 299,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "desserts-strawberry-cheesecake",
+      "category_key": "desserts",
+      "name": "Strawberry Cheesecake",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Desserts",
+      "price_pence": 299,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "shakes-shake",
+      "category_key": "shakes",
+      "name": "Shake",
+      "kind": "simple",
+      "source_page": 2,
+      "source_section": "Shakes",
+      "price_pence": 499,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Made with fresh vanilla ice cream.",
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "shakes-combo-shake",
+      "category_key": "shakes",
+      "name": "Combo Shake",
+      "kind": "combo",
+      "source_page": 2,
+      "source_section": "Shakes",
+      "price_pence": 599,
+      "price_status": "source_listed_unverified",
+      "variants": [],
+      "description": "Mix any two flavours; menu states £1.00 extra on £4.99 base.",
+      "attributes": {
+        "price_derivation": {
+          "base_pence": 499,
+          "surcharge_pence": 100
+        },
+        "do_not_charge_upgrade_again": true
+      },
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    },
+    {
+      "key": "dips-dip",
+      "category_key": "dips",
+      "name": "Dip",
+      "kind": "variable",
+      "source_page": 2,
+      "source_section": "Dips",
+      "price_pence": null,
+      "price_status": "variant_priced",
+      "variants": [
+        {
+          "name": "Mayo",
+          "price_pence": 69,
+          "key": "dips-dip-mayo",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Ketchup",
+          "price_pence": 69,
+          "key": "dips-dip-ketchup",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Garlic",
+          "price_pence": 69,
+          "key": "dips-dip-garlic",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "BBQ",
+          "price_pence": 69,
+          "key": "dips-dip-bbq",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Hot Chilli",
+          "price_pence": 69,
+          "key": "dips-dip-hot-chilli",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Sweet Chilli",
+          "price_pence": 69,
+          "key": "dips-dip-sweet-chilli",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Naga Chilli",
+          "price_pence": 69,
+          "key": "dips-dip-naga-chilli",
+          "price_status": "source_listed_unverified"
+        },
+        {
+          "name": "Burger Sauce",
+          "price_pence": 69,
+          "key": "dips-dip-burger-sauce",
+          "price_status": "source_listed_unverified"
+        }
+      ],
+      "description": null,
+      "attributes": {},
+      "lifecycle": "draft",
+      "operational_publication_allowed": false
+    }
+  ],
+  "modifier_groups": [
+    {
+      "key": "kebab-side",
+      "name": "Kebab side choice",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "straight-cut-kebabs-chicken-donner",
+        "straight-cut-kebabs-lamb-donner",
+        "straight-cut-kebabs-mixed-donner",
+        "grilled-kebabs-grilled-chicken-donner",
+        "grilled-kebabs-grilled-lamb-donner",
+        "grilled-kebabs-grilled-mixed-donner",
+        "signature-kebabs-signature-chicken-donner",
+        "signature-kebabs-signature-lamb-donner",
+        "signature-kebabs-signature-mixed-donner"
+      ],
+      "proposed_min": 1,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Menu says all kebabs served with a choice; confirm special shish inclusion and exact portion mapping. Included choice proposed; no additional charge printed.",
+      "options": [
+        {
+          "key": "kebab-side-pitta",
+          "name": "Pitta",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "kebab-side-naan",
+          "name": "Naan",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "kebab-side-chips",
+          "name": "Chips",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "kebab-side-rice",
+          "name": "Rice",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "kebab-cheese",
+      "name": "Extra cheese (kebab)",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "straight-cut-kebabs-chicken-donner",
+        "straight-cut-kebabs-lamb-donner",
+        "straight-cut-kebabs-mixed-donner",
+        "grilled-kebabs-grilled-chicken-donner",
+        "grilled-kebabs-grilled-lamb-donner",
+        "grilled-kebabs-grilled-mixed-donner",
+        "signature-kebabs-signature-chicken-donner",
+        "signature-kebabs-signature-lamb-donner",
+        "signature-kebabs-signature-mixed-donner"
+      ],
+      "proposed_min": 0,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Menu: add cheese to any kebab. Confirm shish applicability and repeat limits.",
+      "options": [
+        {
+          "key": "kebab-cheese-extra-cheese",
+          "name": "Extra Cheese",
+          "surcharge_pence": 150,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    },
+    {
+      "key": "signature-flavour",
+      "name": "Signature kebab flavour",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "signature-kebabs-signature-chicken-donner",
+        "signature-kebabs-signature-lamb-donner",
+        "signature-kebabs-signature-mixed-donner"
+      ],
+      "proposed_min": 1,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Included choice proposed; no separate surcharge shown. Confirm limits.",
+      "options": [
+        {
+          "key": "signature-flavour-satkora-indian-lemon",
+          "name": "Satkora (Indian Lemon)",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "signature-flavour-naga-ghost-chilli",
+          "name": "Naga (Ghost Chilli)",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "signature-flavour-satkora-naga-combo",
+          "name": "Satkora & Naga Combo",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "signature-flavour-garlic-naga",
+          "name": "Garlic Naga",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "signature-chillies",
+      "name": "Green chillies",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "signature-kebabs-signature-chicken-donner",
+        "signature-kebabs-signature-lamb-donner",
+        "signature-kebabs-signature-mixed-donner"
+      ],
+      "proposed_min": 0,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Printed in signature kebab panel; do not generalise to every kebab without review.",
+      "options": [
+        {
+          "key": "signature-chillies-green-chillies",
+          "name": "Green Chillies",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    },
+    {
+      "key": "heat-level",
+      "name": "Heat level",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [],
+      "proposed_min": null,
+      "proposed_max": null,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Global heat legend; eligible product assignments, requirement and charge not stated. Confirm rather than auto-assign.",
+      "options": [
+        {
+          "key": "heat-level-gentle",
+          "name": "Gentle",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "heat-level-mild",
+          "name": "Mild",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "heat-level-medium",
+          "name": "Medium",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "heat-level-hot",
+          "name": "Hot",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "heat-level-naga-hot",
+          "name": "Naga Hot",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "burger-cheese",
+      "name": "Extra cheese (burger)",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "burgers-beef-burger",
+        "burgers-pulled-beef-burger",
+        "burgers-cheese-burger",
+        "burgers-sng-messy-burger",
+        "burgers-single-smash-burger",
+        "burgers-sng-smash-burger",
+        "burgers-sng-spicy-chicken-fillet-burger",
+        "burgers-crispy-chicken-fillet-burger",
+        "burgers-spicy-bean-burger"
+      ],
+      "proposed_min": 0,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Menu says any burger; repeatability and maximum quantity to review.",
+      "options": [
+        {
+          "key": "burger-cheese-extra-cheese",
+          "name": "Extra Cheese",
+          "surcharge_pence": 100,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    },
+    {
+      "key": "lamb-chop-side",
+      "name": "Lamb chop side",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "from-the-grill-lamb-chops"
+      ],
+      "proposed_min": 1,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Included choice proposed; exact portions and standalone mapping require review.",
+      "options": [
+        {
+          "key": "lamb-chop-side-rice",
+          "name": "Rice",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "lamb-chop-side-chips",
+          "name": "Chips",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "wings-flavour",
+      "name": "Grilled wings flavour",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "from-the-grill-grilled-wings"
+      ],
+      "proposed_min": null,
+      "proposed_max": null,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "First two flavours have no printed surcharge; confirm included status, min/max and charge scope. Preserve spelling as printed.",
+      "options": [
+        {
+          "key": "wings-flavour-smokey-bbq",
+          "name": "Smokey BBQ",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "wings-flavour-habanero",
+          "name": "Habanero",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "wings-flavour-naga",
+          "name": "Naga",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "wings-flavour-shatkora",
+          "name": "Shatkora",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "wings-flavour-naga-shatkora",
+          "name": "Naga & Shatkora",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "wings-flavour-garlic-naga",
+          "name": "Garlic Naga",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "wings-flavour-mango-habanero",
+          "name": "Mango Habanero",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "wings-flavour-korean-bbq",
+          "name": "Korean BBQ",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    },
+    {
+      "key": "platter-flavour",
+      "name": "Platter flavour",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "from-the-grill-sng-grill-platter"
+      ],
+      "proposed_min": 0,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Confirm repeatability and whether charge is per platter or per selection.",
+      "options": [
+        {
+          "key": "platter-flavour-satkora-indian-lemon",
+          "name": "Satkora (Indian Lemon)",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "platter-flavour-naga-ghost-chilli",
+          "name": "Naga (Ghost Chilli)",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "platter-flavour-satkora-naga-combo",
+          "name": "Satkora & Naga Combo",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "platter-flavour-garlic-naga",
+          "name": "Garlic Naga",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    },
+    {
+      "key": "taco-flavour",
+      "name": "Taco flavour",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "tacos-sng-pulled-beef-tacos",
+        "tacos-lamb-donner-tacos",
+        "tacos-chicken-doner-tacos",
+        "tacos-mixed-donner-tacos",
+        "tacos-messy-tacos"
+      ],
+      "proposed_min": 0,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Confirm selection limits and scope of each surcharge.",
+      "options": [
+        {
+          "key": "taco-flavour-naga",
+          "name": "Naga",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "taco-flavour-satkora",
+          "name": "Satkora",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "taco-flavour-naga-satkora",
+          "name": "Naga & Satkora",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "taco-flavour-garlic-naga",
+          "name": "Garlic Naga",
+          "surcharge_pence": 99,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    },
+    {
+      "key": "taco-dip",
+      "name": "Taco included dip",
+      "kind": "modifier",
+      "source_page": 1,
+      "target_product_keys": [
+        "tacos-sng-pulled-beef-tacos",
+        "tacos-lamb-donner-tacos",
+        "tacos-chicken-doner-tacos",
+        "tacos-mixed-donner-tacos",
+        "tacos-messy-tacos"
+      ],
+      "proposed_min": 1,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Menu includes choice of dip; exact eligible dip flavours require confirmation. Do not add standalone 69p automatically.",
+      "options": [
+        {
+          "key": "taco-dip-mayo",
+          "name": "Mayo",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-ketchup",
+          "name": "Ketchup",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-garlic",
+          "name": "Garlic",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-bbq",
+          "name": "BBQ",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-hot-chilli",
+          "name": "Hot Chilli",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-sweet-chilli",
+          "name": "Sweet Chilli",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-naga-chilli",
+          "name": "Naga Chilli",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "taco-dip-burger-sauce",
+          "name": "Burger Sauce",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "shake-flavour",
+      "name": "Single shake flavour",
+      "kind": "modifier",
+      "source_page": 2,
+      "target_product_keys": [
+        "shakes-shake"
+      ],
+      "proposed_min": 1,
+      "proposed_max": 1,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Included flavour choice proposed; no separate charge printed.",
+      "options": [
+        {
+          "key": "shake-flavour-ferrero-rocher",
+          "name": "Ferrero Rocher",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-kinder-bueno",
+          "name": "Kinder Bueno",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-maltesers",
+          "name": "Maltesers",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-mint-aero",
+          "name": "Mint Aero",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-crunchie",
+          "name": "Crunchie",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-snickers",
+          "name": "Snickers",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-oreo",
+          "name": "Oreo",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-twix",
+          "name": "Twix",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-biscoff",
+          "name": "Biscoff",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-dubai-chocolate",
+          "name": "Dubai Chocolate",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "shake-flavour-kitkat",
+          "name": "KitKat",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "combo-shake-flavour",
+      "name": "Two-flavour shake",
+      "kind": "modifier",
+      "source_page": 2,
+      "target_product_keys": [
+        "shakes-combo-shake"
+      ],
+      "proposed_min": 2,
+      "proposed_max": 2,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Confirm if two different flavours required or repeats allowed; 599p already includes £1 upgrade.",
+      "options": [
+        {
+          "key": "combo-shake-flavour-ferrero-rocher",
+          "name": "Ferrero Rocher",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-kinder-bueno",
+          "name": "Kinder Bueno",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-maltesers",
+          "name": "Maltesers",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-mint-aero",
+          "name": "Mint Aero",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-crunchie",
+          "name": "Crunchie",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-snickers",
+          "name": "Snickers",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-oreo",
+          "name": "Oreo",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-twix",
+          "name": "Twix",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-biscoff",
+          "name": "Biscoff",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-dubai-chocolate",
+          "name": "Dubai Chocolate",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        },
+        {
+          "key": "combo-shake-flavour-kitkat",
+          "name": "KitKat",
+          "surcharge_pence": null,
+          "charge_status": "not_explicitly_stated"
+        }
+      ]
+    },
+    {
+      "key": "extra-dip",
+      "name": "Optional extra dip",
+      "kind": "modifier",
+      "source_page": 2,
+      "target_product_keys": [],
+      "proposed_min": 0,
+      "proposed_max": null,
+      "repeatability": null,
+      "default_option": null,
+      "review_required": true,
+      "notes": "Standalone dip prices printed; optional assignment, quantity caps and charging scope require review. Do not globally assign.",
+      "options": [
+        {
+          "key": "extra-dip-mayo",
+          "name": "Mayo",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-ketchup",
+          "name": "Ketchup",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-garlic",
+          "name": "Garlic",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-bbq",
+          "name": "BBQ",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-hot-chilli",
+          "name": "Hot Chilli",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-sweet-chilli",
+          "name": "Sweet Chilli",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-naga-chilli",
+          "name": "Naga Chilli",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        },
+        {
+          "key": "extra-dip-burger-sauce",
+          "name": "Burger Sauce",
+          "surcharge_pence": 69,
+          "charge_status": "source_listed_unverified"
+        }
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "product_key": "from-the-grill-sng-grill-platter",
+      "pricing_model": "fixed_total",
+      "components": [
+        {
+          "name": "Lamb Donner",
+          "quantity": null,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Chicken Donner",
+          "quantity": null,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Lamb Shish",
+          "quantity": null,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Chicken Shish",
+          "quantity": null,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Lamb Chops",
+          "quantity": null,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        }
+      ],
+      "choice_groups": [
+        {
+          "name": "Included sides",
+          "exact_selection_count": 2,
+          "allowed_options": [
+            "Naan",
+            "Chips"
+          ],
+          "allow_same_option_twice": true,
+          "allowed_combinations": [
+            [
+              "Naan",
+              "Naan"
+            ],
+            [
+              "Chips",
+              "Chips"
+            ],
+            [
+              "Naan",
+              "Chips"
+            ]
+          ]
+        }
+      ],
+      "review_required": true,
+      "notes": "Meat quantities unspecified; no invented weights. Serves 2–3; no per-person multiplier."
+    },
+    {
+      "product_key": "chicken-meals-party-chicken-meal",
+      "pricing_model": "fixed_total",
+      "components": [
+        {
+          "name": "Chicken",
+          "quantity": 12,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Wings",
+          "quantity": 8,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Fries",
+          "quantity": 4,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Bottle of Drink",
+          "quantity": 1,
+          "unit": "bottle",
+          "linked_product_key": null,
+          "included_in_total": true
+        }
+      ],
+      "choice_groups": [],
+      "review_required": true,
+      "notes": "Bottle size and fries size not specified. Review component mappings."
+    },
+    {
+      "product_key": "chicken-meals-family-chicken-meal",
+      "pricing_model": "fixed_total",
+      "components": [
+        {
+          "name": "Chicken",
+          "quantity": 8,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Fries",
+          "quantity": 2,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Bottle of Drink",
+          "quantity": 1,
+          "unit": "bottle",
+          "linked_product_key": null,
+          "included_in_total": true
+        }
+      ],
+      "choice_groups": [],
+      "review_required": true,
+      "notes": "Bottle size and fries size not specified."
+    },
+    {
+      "product_key": "chicken-meals-variety-meal",
+      "pricing_model": "fixed_total",
+      "components": [
+        {
+          "name": "Chicken",
+          "quantity": 2,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Wings",
+          "quantity": 2,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Strips",
+          "quantity": 2,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Fries",
+          "quantity": 1,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Can of Drink",
+          "quantity": 1,
+          "unit": "can",
+          "linked_product_key": null,
+          "included_in_total": true
+        }
+      ],
+      "choice_groups": [],
+      "review_required": true,
+      "notes": "Confirm eligible variants and portion sizes."
+    },
+    {
+      "product_key": "kids-meals-cheese-burger-meal",
+      "pricing_model": "fixed_total",
+      "components": [
+        {
+          "name": "Cheese Burger",
+          "quantity": 1,
+          "unit": "item",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Fries",
+          "quantity": 1,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Can of Drink",
+          "quantity": 1,
+          "unit": "can",
+          "linked_product_key": null,
+          "included_in_total": true
+        }
+      ],
+      "choice_groups": [],
+      "review_required": true,
+      "notes": "Burger size and fries size not specified."
+    },
+    {
+      "product_key": "kids-meals-chicken-nuggets-6pc-meal",
+      "pricing_model": "fixed_total",
+      "components": [
+        {
+          "name": "Chicken Nuggets",
+          "quantity": 6,
+          "unit": "piece",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Fries",
+          "quantity": 1,
+          "unit": "portion",
+          "linked_product_key": null,
+          "included_in_total": true
+        },
+        {
+          "name": "Can of Drink",
+          "quantity": 1,
+          "unit": "can",
+          "linked_product_key": null,
+          "included_in_total": true
+        }
+      ],
+      "choice_groups": [],
+      "review_required": true,
+      "notes": "Six-piece kids component is not the standalone 10-piece product. Confirm mappings."
+    },
+    {
+      "product_key": "shakes-combo-shake",
+      "pricing_model": "fixed_total",
+      "components": [],
+      "choice_groups": [],
+      "review_required": true,
+      "notes": "Two flavour choices from printed list; use combo-shake-flavour group. Total 599p derived from 499p+100p; avoid duplicate surcharge."
+    }
+  ],
+  "meal_upgrades": [
+    {
+      "key": "make-it-a-meal",
+      "name": "Make it a Meal",
+      "source_page": 1,
+      "surcharge_pence": 299,
+      "target_product_keys": [],
+      "eligibility_status": "requires_confirmation",
+      "choice_groups": [
+        {
+          "name": "Side",
+          "min": 1,
+          "max": 1,
+          "options": [
+            "Chips",
+            "Rice"
+          ]
+        },
+        {
+          "name": "Drink",
+          "min": 1,
+          "max": 1,
+          "options": [
+            "Coca Cola",
+            "Diet Coke",
+            "Pepsi",
+            "Rubicon Mango",
+            "Sprite",
+            "Fanta",
+            "Dr Pepper",
+            "Rio"
+          ]
+        }
+      ],
+      "notes": "PDF shows chips or rice plus a can; eligible main products, sizes and drink choices to be confirmed. Do not apply globally."
+    }
+  ],
+  "review_issues": [
+    {
+      "code": "MISSING_PRICE",
+      "target": "tacos-lamb-donner-tacos",
+      "detail": "No explicit price printed for this taco; leave null, not 0."
+    },
+    {
+      "code": "MISSING_PRICE",
+      "target": "tacos-chicken-doner-tacos",
+      "detail": "No explicit price printed for this taco; leave null, not 0."
+    },
+    {
+      "code": "MISSING_PRICE",
+      "target": "tacos-mixed-donner-tacos",
+      "detail": "No explicit price printed for this taco; leave null, not 0."
+    },
+    {
+      "code": "MISSING_PRICE",
+      "target": "tacos-messy-tacos",
+      "detail": "No explicit price printed for this taco; leave null, not 0."
+    },
+    {
+      "code": "UNRESOLVED_MODIFIER_RULES",
+      "target": "all_modifier_groups",
+      "detail": "Min/max are proposals unless wording is explicit; verify repeatability, eligibility, included price and charge scope."
+    },
+    {
+      "code": "UNRESOLVED_COMBO_COMPONENTS",
+      "target": "all_combos",
+      "detail": "Resolve existing stable product and variant IDs; do not invent sellable component prices or portion weights."
+    },
+    {
+      "code": "PRICE_VERIFICATION_REQUIRED",
+      "target": "all",
+      "detail": "Printed prices are source-listed, not confirmed current restaurant prices."
+    },
+    {
+      "code": "FOOD_SAFETY_AND_TAX_REVIEW",
+      "target": "all",
+      "detail": "No verified ingredient specs, recipe quantities, item-level allergen declarations, nutrition, PPDS classification or tax policy supplied. Retain existing valid evidence; do not create approval."
+    },
+    {
+      "code": "UPGRADE_SCOPE_UNKNOWN",
+      "target": "make-it-a-meal",
+      "detail": "Confirm eligible main products and selections."
+    }
+  ],
+  "counts": {
+    "categories": 17,
+    "product_candidates": 65,
+    "variant_candidates": 49,
+    "modifier_group_candidates": 14,
+    "modifier_option_candidates": 72,
+    "combo_candidates_included_in_product_count": 7,
+    "meal_upgrade_candidates": 1,
+    "missing_product_prices": 4
+  }
+}

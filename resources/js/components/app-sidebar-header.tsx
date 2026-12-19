@@ -18,6 +18,7 @@ export function AppSidebarHeader({
 
     const dynamicBreadcrumb = (() => {
         const path = url.split('?')[0];
+        if (path === '/restaurant/infrastructure') return 'Restaurant > Infrastructure > Server Infrastructure';
         if (path === '/restaurant/audit-logs') return 'Restaurant > Administration > Audit Logs';
         if (path === '/restaurant/settings') return 'Restaurant > Administration > Restaurant Settings';
         if (path.startsWith('/restaurant/devices/')) return 'Restaurant > Devices > Details';

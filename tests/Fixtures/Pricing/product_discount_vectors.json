@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "CASE_A",
+      "campaign": { "targets": { "product_ids": [1] }, "rewards": { "type": "percentage", "percentage_bps": 1000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 949, "quantity": 1 }],
+      "expected_discount_pence": 95,
+      "expected_subtotal_pence": 854
+    },
+    {
+      "id": "CASE_B",
+      "campaign": { "targets": { "product_ids": [1] }, "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 949, "quantity": 1 }],
+      "expected_discount_pence": 190,
+      "expected_subtotal_pence": 759
+    },
+    {
+      "id": "CASE_C",
+      "campaign": { "targets": { "product_ids": [1] }, "rewards": { "type": "fixed_amount", "amount_pence": 100 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 549, "quantity": 3 }],
+      "expected_discount_pence": 300,
+      "expected_subtotal_pence": 1347
+    },
+    {
+      "id": "CASE_D",
+      "campaign": { "targets": { "product_ids": [1] }, "modifier_policy": "base_only", "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 549, "quantity": 1, "modifiers": [{ "name": "Extra Cheese", "unit_price_pence": 100, "quantity": 1 }, { "name": "Extra Sauce", "unit_price_pence": 69, "quantity": 1 }] }],
+      "expected_discount_pence": 110,
+      "expected_subtotal_pence": 608
+    },
+    {
+      "id": "CASE_E",
+      "campaign": { "targets": { "product_ids": [1] }, "modifier_policy": "include_all_paid", "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 549, "quantity": 1, "modifiers": [{ "name": "Extra Cheese", "unit_price_pence": 100, "quantity": 1 }, { "name": "Extra Sauce", "unit_price_pence": 69, "quantity": 1 }] }],
+      "expected_discount_pence": 144,
+      "expected_subtotal_pence": 574
+    },
+    {
+      "id": "CASE_F",
+      "campaign": { "targets": { "product_ids": [1] }, "modifier_policy": "include_selected", "included_modifier_names": ["Extra Cheese"], "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 549, "quantity": 1, "modifiers": [{ "name": "Extra Cheese", "unit_price_pence": 100, "quantity": 1 }, { "name": "Extra Sauce", "unit_price_pence": 69, "quantity": 1 }] }],
+      "expected_discount_pence": 130,
+      "expected_subtotal_pence": 588
+    },
+    {
+      "id": "CASE_G",
+      "campaign": { "targets": { "product_ids": [1] }, "modifier_policy": "base_only", "rewards": { "type": "fixed_amount", "amount_pence": 1000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 549, "quantity": 1, "modifiers": [{ "name": "Extra Cheese", "unit_price_pence": 100, "quantity": 1 }] }],
+      "expected_discount_pence": 549,
+      "expected_subtotal_pence": 100
+    },
+    {
+      "id": "CASE_L",
+      "campaign": { "targets": { "product_ids": [10] }, "rewards": { "type": "percentage", "percentage_bps": 1000 } },
+      "lines": [{ "product_id": 10, "base_price_pence": 2799, "quantity": 1 }],
+      "expected_discount_pence": 280,
+      "expected_subtotal_pence": 2519
+    }
+  ]
+}

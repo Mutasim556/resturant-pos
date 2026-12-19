@@ -29,6 +29,7 @@ class BusinessServiceProvider extends ServiceProvider
     {
         $this->loadMigrationsFrom(__DIR__.'/../../database/migrations');
         $this->loadRoutesFrom(__DIR__.'/../../routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../../routes/api.php');
 
         Gate::policy(Business::class, BusinessPolicy::class);
         Gate::policy(Branch::class, BranchPolicy::class);
@@ -39,5 +40,16 @@ class BusinessServiceProvider extends ServiceProvider
         Gate::policy(Device::class, DevicePolicy::class);
         Gate::policy(RestaurantSetting::class, SettingsPolicy::class);
         Gate::policy(AuditEvent::class, AuditPolicy::class);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                \Modules\Business\Console\Commands\OutboxStatusCommand::class,
+                \Modules\Business\Console\Commands\OutboxRecoverCommand::class,
+                \Modules\Business\Console\Commands\InboxStatusCommand::class,
+                \Modules\Business\Console\Commands\InboxRecoverCommand::class,
+                \Modules\Business\Console\Commands\SyncStatusCommand::class,
+                \Modules\Business\Console\Commands\SnapshotStatusCommand::class,
+            ]);
+        }
     }
 }

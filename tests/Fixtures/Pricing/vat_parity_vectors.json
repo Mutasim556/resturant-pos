@@ -1,0 +1,33 @@
+{
+  "line_cases": [
+    { "id": "CASE_A", "gross_pence": 1200, "rate_bps": 2000, "treatment": "standard_rated", "expected_net": 1000, "expected_vat": 200 },
+    { "id": "CASE_B", "gross_pence": 1099, "rate_bps": 2000, "treatment": "standard_rated", "expected_net": 916, "expected_vat": 183 },
+    { "id": "CASE_C", "gross_pence": 630, "rate_bps": 500, "treatment": "reduced_rated", "expected_net": 600, "expected_vat": 30 },
+    { "id": "CASE_D", "gross_pence": 549, "rate_bps": 0, "treatment": "zero_rated", "expected_net": 549, "expected_vat": 0 },
+    { "id": "CASE_E_EXEMPT", "gross_pence": 549, "rate_bps": 0, "treatment": "exempt", "expected_net": 549, "expected_vat": 0 },
+    { "id": "CASE_E_OUTSIDE", "gross_pence": 549, "rate_bps": 0, "treatment": "outside_scope", "expected_net": 549, "expected_vat": 0 },
+    { "id": "CASE_F_NON_REG", "gross_pence": 549, "rate_bps": 0, "treatment": "non_registered", "expected_net": 549, "expected_vat": 0 }
+  ],
+  "mixed_cases": [
+    {
+      "id": "CASE_H",
+      "total_gross_pence": 1200,
+      "supplies": [
+        { "id": "hot_main", "weight": 800, "rate_bps": 2000, "treatment": "standard_rated" },
+        { "id": "cold_drink_or_zero", "weight": 400, "rate_bps": 0, "treatment": "zero_rated" }
+      ],
+      "expected_net": 1067,
+      "expected_vat": 133
+    },
+    {
+      "id": "CASE_I",
+      "total_gross_pence": 1000,
+      "supplies": [
+        { "id": "s1", "weight": 1, "rate_bps": 0, "treatment": "zero_rated" },
+        { "id": "s2", "weight": 1, "rate_bps": 0, "treatment": "zero_rated" },
+        { "id": "s3", "weight": 1, "rate_bps": 0, "treatment": "zero_rated" }
+      ],
+      "expected_gross_allocations": [334, 333, 333]
+    }
+  ]
+}
