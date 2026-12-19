@@ -258,6 +258,23 @@ Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/menu-import')
 Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/pricing')->name('restaurant.pricing.')->group(function (): void {
     Route::get('/simulator', [\Modules\Business\Http\Controllers\PricingSimulatorController::class, 'index'])->name('simulator.index');
     Route::post('/simulator/calculate', [\Modules\Business\Http\Controllers\PricingSimulatorController::class, 'calculate'])->name('simulator.calculate');
+    Route::post('/simulator/stacking', [\Modules\Business\Http\Controllers\PricingSimulatorController::class, 'simulateStacking'])->name('simulator.stacking');
+
+    // Manual Discounts & Supervisor Approval (R060)
+    Route::get('/manual-discounts', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'index'])->name('manual-discounts.index');
+    Route::post('/manual-discounts/policies', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'storePolicy'])->name('manual-discounts.policies.store');
+    Route::post('/manual-discounts/policies/{policy}/activate', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'activatePolicy'])->name('manual-discounts.policies.activate');
+    Route::post('/manual-discounts/policies/{policy}/archive', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'archivePolicy'])->name('manual-discounts.policies.archive');
+    Route::post('/manual-discounts/requests', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'requestDiscount'])->name('manual-discounts.requests.store');
+    Route::post('/manual-discounts/requests/{discountRequest}/approve', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'approveRequest'])->name('manual-discounts.requests.approve');
+    Route::post('/manual-discounts/requests/{discountRequest}/deny', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'denyRequest'])->name('manual-discounts.requests.deny');
+    Route::post('/manual-discounts/requests/{discountRequest}/apply', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'applyRequest'])->name('manual-discounts.requests.apply');
+    Route::post('/manual-discounts/requests/{discountRequest}/cancel', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'cancelRequest'])->name('manual-discounts.requests.cancel');
+
+    // Offline Promotion Policy & Quota Grants (R061)
+    Route::get('/offline-promotions', [\Modules\Business\Http\Controllers\OfflinePromotionController::class, 'index'])->name('offline-promotions.index');
+    Route::post('/offline-promotions/policies', [\Modules\Business\Http\Controllers\OfflinePromotionController::class, 'storePolicy'])->name('offline-promotions.policies.store');
+    Route::post('/offline-promotions/policies/{policy}/activate', [\Modules\Business\Http\Controllers\OfflinePromotionController::class, 'activatePolicy'])->name('offline-promotions.policies.activate');
     Route::get('/vat', [\Modules\Business\Http\Controllers\VatManagementController::class, 'index'])->name('vat.index');
     Route::post('/vat/registration', [\Modules\Business\Http\Controllers\VatManagementController::class, 'saveRegistration'])->name('vat.registration');
     Route::post('/vat/rates', [\Modules\Business\Http\Controllers\VatManagementController::class, 'storeRate'])->name('vat.rates.store');
@@ -268,6 +285,10 @@ Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/pricing')->na
     Route::post('/promotions/{promotion}/duplicate', [\Modules\Business\Http\Controllers\PromotionController::class, 'duplicate'])->name('promotions.duplicate');
     Route::post('/promotions/{promotion}/archive', [\Modules\Business\Http\Controllers\PromotionController::class, 'archive'])->name('promotions.archive');
     Route::post('/promotions/{promotion}/restore', [\Modules\Business\Http\Controllers\PromotionController::class, 'restore'])->name('promotions.restore');
+    Route::post('/promotions/{promotion}/publish', [\Modules\Business\Http\Controllers\PromotionController::class, 'publish'])->name('promotions.publish');
+    Route::post('/promotions/{promotion}/pause', [\Modules\Business\Http\Controllers\PromotionController::class, 'pause'])->name('promotions.pause');
+    Route::post('/promotions/{promotion}/resume', [\Modules\Business\Http\Controllers\PromotionController::class, 'resume'])->name('promotions.resume');
+    Route::post('/promotions/{promotion}/revision', [\Modules\Business\Http\Controllers\PromotionController::class, 'createRevision'])->name('promotions.revision');
 
     Route::get('/coupons', [\Modules\Business\Http\Controllers\CouponController::class, 'index'])->name('coupons.index');
     Route::post('/coupons', [\Modules\Business\Http\Controllers\CouponController::class, 'store'])->name('coupons.store');

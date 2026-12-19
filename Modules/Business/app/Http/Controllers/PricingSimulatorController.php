@@ -11,12 +11,15 @@ use Modules\Business\Models\Branch;
 use Modules\Business\Models\Business;
 use Modules\Business\Models\RestaurantCategory;
 use Modules\Business\Models\RestaurantProduct;
+use Modules\Business\Models\RestaurantPromotion;
 use Modules\Business\Services\PricingContractEngine;
+use Modules\Business\Services\PromotionStackingEngine;
 
 class PricingSimulatorController extends Controller
 {
     public function __construct(
         private readonly PricingContractEngine $engine,
+        private readonly PromotionStackingEngine $stackingEngine,
     ) {}
 
     public function index(): Response
@@ -104,6 +107,62 @@ class PricingSimulatorController extends Controller
     public function calculate(Request $request): JsonResponse
     {
         $result = $this->engine->calculate($request->all());
+
+        return response()->json($result);
+    }
+
+    public function simulateStacking(Request $request): JsonResponse
+    {
+        $business = Business::query()->firstOrFail();
+        $includeDrafts = (bool) $request->boolean('include_draft_previews', false);
+
+        $query = RestaurantPromotion::query()
+            ->where('business_id', $business->id)
+            ->whereNull('archived_at')
+            ->with('versions');
+
+        if (! $includeDrafts) {
+            $query->where('status', 'active');
+        }
+
+        $promotions = $query->get()->map(function (RestaurantPromotion $p): ?array {
+            $v = $p->versions->first();
+            if (! $v) {
+                return null;
+            }
+
+            return [
+                'id' => (string) $p->id,
+                'promotion_uid' => $p->promotion_uid,
+                'code' => $p->code,
+                'name' => $p->internal_name,
+                'priority' => (int) $v->priority,
+                'combination_policy' => $v->combination_policy ?? ($v->is_stackable ? 'STACKABLE' : 'NON_STACKABLE'),
+                'discount_basis' => $v->discount_basis ?? 'REMAINING_ELIGIBLE',
+                'compatible_promotion_ids' => $v->compatible_promotion_ids ?? [],
+                'compatible_group_keys' => $v->compatible_group_keys ?? [],
+                'stacking_group' => $v->stacking_group,
+                'targets' => $v->targets ?? [],
+                'exclusions' => $v->exclusions ?? [],
+                'conditions' => $v->conditions ?? [],
+                'rewards' => $v->rewards ?? [],
+                'caps' => $v->caps ?? [],
+                'branch_scope' => $v->branch_scope ?? [],
+                'channel_scope' => $v->channel_scope ?? [],
+                'is_draft_preview' => $p->status !== 'active',
+            ];
+        })->filter()->values()->all();
+
+        $result = $this->stackingEngine->evaluate(
+            $request->only(['currency', 'lines']),
+            $promotions,
+            [
+                'branch_id' => $request->input('branch_id'),
+                'channel' => $request->input('channel', 'pos'),
+                'coupon_codes' => $request->input('coupon_codes', []),
+                'include_draft_previews' => $includeDrafts,
+            ]
+        );
 
         return response()->json($result);
     }

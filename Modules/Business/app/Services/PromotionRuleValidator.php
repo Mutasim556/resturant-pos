@@ -79,6 +79,35 @@ class PromotionRuleValidator
             }
         }
 
+        // Validate stacking & precedence fields
+        $policy = strtoupper((string) ($payload['combination_policy'] ?? 'NON_STACKABLE'));
+        if (! in_array($policy, ['NON_STACKABLE', 'STACKABLE', 'EXCLUSIVE'], true)) {
+            $findings[] = ['severity' => 'error', 'code' => 'INVALID_COMBINATION_POLICY', 'message' => "Unsupported combination policy '{$policy}'."];
+        }
+
+        $basis = strtoupper((string) ($payload['discount_basis'] ?? 'REMAINING_ELIGIBLE'));
+        if (! in_array($basis, ['ORIGINAL_ELIGIBLE', 'REMAINING_ELIGIBLE'], true)) {
+            $findings[] = ['severity' => 'error', 'code' => 'INVALID_DISCOUNT_BASIS', 'message' => "Unsupported discount basis '{$basis}'."];
+        }
+
+        $priority = (int) ($payload['priority'] ?? 100);
+        if ($priority < 0 || $priority > 100000) {
+            $findings[] = ['severity' => 'error', 'code' => 'INVALID_PRIORITY', 'message' => 'Priority must be between 0 and 100,000.'];
+        }
+
+        $maxDiscount = $payload['caps']['max_discount_pence'] ?? null;
+        if ($maxDiscount !== null && ((int) $maxDiscount < 0 || (int) $maxDiscount > MoneyPence::MAX_SAFE_PENCE)) {
+            $findings[] = ['severity' => 'error', 'code' => 'INVALID_MAX_DISCOUNT_CAP', 'message' => 'Maximum discount cap must be non-negative integer pence.'];
+        }
+
+        $selfId = isset($payload['promotion_id']) ? (string) $payload['promotion_id'] : null;
+        $compatibleIds = $payload['compatible_promotion_ids'] ?? [];
+        foreach ($compatibleIds as $cid) {
+            if ($selfId !== null && (string) $cid === $selfId) {
+                $findings[] = ['severity' => 'error', 'code' => 'SELF_STACKING_FORBIDDEN', 'message' => 'A promotion cannot list itself as a compatible promotion.'];
+            }
+        }
+
         $errors = array_values(array_filter($findings, static fn ($f) => $f['severity'] === 'error'));
         if (count($errors) > 0) {
             throw ValidationException::withMessages([

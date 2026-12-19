@@ -100,8 +100,13 @@ class PromotionController extends Controller
             'rewards' => ['nullable', 'array'],
             'caps' => ['nullable', 'array'],
             'schedules' => ['nullable', 'array'],
-            'priority' => ['nullable', 'integer'],
+            'priority' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'is_stackable' => ['boolean'],
+            'combination_policy' => ['nullable', 'string', 'in:NON_STACKABLE,STACKABLE,EXCLUSIVE'],
+            'discount_basis' => ['nullable', 'string', 'in:ORIGINAL_ELIGIBLE,REMAINING_ELIGIBLE'],
+            'compatible_promotion_ids' => ['nullable', 'array'],
+            'compatible_group_keys' => ['nullable', 'array'],
+            'stacking_group' => ['nullable', 'string', 'max:64'],
             'branch_scope' => ['nullable', 'array'],
             'channel_scope' => ['nullable', 'array'],
         ]);
@@ -136,7 +141,12 @@ class PromotionController extends Controller
                 'caps' => $validated['caps'] ?? [],
                 'schedules' => $validated['schedules'] ?? [],
                 'priority' => $validated['priority'] ?? 100,
-                'is_stackable' => (bool) ($validated['is_stackable'] ?? false),
+                'is_stackable' => ($validated['combination_policy'] ?? 'NON_STACKABLE') === 'STACKABLE' || (bool) ($validated['is_stackable'] ?? false),
+                'combination_policy' => $validated['combination_policy'] ?? (($validated['is_stackable'] ?? false) ? 'STACKABLE' : 'NON_STACKABLE'),
+                'discount_basis' => $validated['discount_basis'] ?? 'REMAINING_ELIGIBLE',
+                'compatible_promotion_ids' => $validated['compatible_promotion_ids'] ?? [],
+                'compatible_group_keys' => $validated['compatible_group_keys'] ?? [],
+                'stacking_group' => $validated['stacking_group'] ?? null,
                 'branch_scope' => $validated['branch_scope'] ?? [],
                 'channel_scope' => $validated['channel_scope'] ?? [],
                 'validation_findings' => $validation['findings'],
@@ -218,5 +228,102 @@ class PromotionController extends Controller
 
         return redirect()->route('restaurant.pricing.promotions.index')
             ->with('success', 'Promotion restored as draft.');
+    }
+
+    public function publish(Request $request, RestaurantPromotion $promotion): RedirectResponse
+    {
+        if (! $request->user()?->is_admin) {
+            abort(403, 'Only authorised administrators can publish promotions.');
+        }
+
+        $latest = $promotion->versions()->firstOrFail();
+        $this->validator->validateVersionPayload((string) $promotion->business_id, [
+            'schema_version' => $latest->schema_version,
+            'promotion_id' => $promotion->id,
+            'targets' => $latest->targets ?? [],
+            'conditions' => $latest->conditions ?? [],
+            'rewards' => $latest->rewards ?? [],
+            'caps' => $latest->caps ?? [],
+            'priority' => $latest->priority,
+            'combination_policy' => $latest->combination_policy ?? 'NON_STACKABLE',
+            'discount_basis' => $latest->discount_basis ?? 'REMAINING_ELIGIBLE',
+            'compatible_promotion_ids' => $latest->compatible_promotion_ids ?? [],
+        ]);
+
+        DB::transaction(function () use ($promotion, $latest): void {
+            $latest->update(['is_immutable' => true, 'is_structurally_valid' => true]);
+            $promotion->update([
+                'status' => 'active',
+                'published_version_number' => $latest->version_number,
+            ]);
+        });
+
+        return redirect()->route('restaurant.pricing.promotions.index')
+            ->with('success', 'Promotion published.');
+    }
+
+    public function pause(Request $request, RestaurantPromotion $promotion): RedirectResponse
+    {
+        if (! $request->user()?->is_admin) {
+            abort(403, 'Only authorised administrators can pause promotions.');
+        }
+
+        $promotion->update(['status' => 'paused']);
+
+        return redirect()->route('restaurant.pricing.promotions.index')
+            ->with('success', 'Promotion paused.');
+    }
+
+    public function resume(Request $request, RestaurantPromotion $promotion): RedirectResponse
+    {
+        if (! $request->user()?->is_admin) {
+            abort(403, 'Only authorised administrators can resume promotions.');
+        }
+
+        $promotion->update(['status' => 'active']);
+
+        return redirect()->route('restaurant.pricing.promotions.index')
+            ->with('success', 'Promotion resumed.');
+    }
+
+    public function createRevision(Request $request, RestaurantPromotion $promotion): RedirectResponse
+    {
+        $latest = $promotion->versions()->firstOrFail();
+        $nextVersion = (int) $promotion->current_version_number + 1;
+
+        DB::transaction(function () use ($promotion, $latest, $nextVersion, $request): void {
+            RestaurantPromotionVersion::query()->create([
+                'version_uid' => (string) Str::ulid(),
+                'promotion_id' => $promotion->id,
+                'business_id' => $promotion->business_id,
+                'version_number' => $nextVersion,
+                'schema_version' => $latest->schema_version,
+                'targets' => $latest->targets ?? [],
+                'exclusions' => $latest->exclusions ?? [],
+                'conditions' => $latest->conditions ?? [],
+                'rewards' => $latest->rewards ?? [],
+                'caps' => $latest->caps ?? [],
+                'schedules' => $latest->schedules ?? [],
+                'limits' => $latest->limits ?? [],
+                'priority' => $latest->priority,
+                'is_stackable' => $latest->is_stackable,
+                'combination_policy' => $latest->combination_policy ?? 'NON_STACKABLE',
+                'discount_basis' => $latest->discount_basis ?? 'REMAINING_ELIGIBLE',
+                'compatible_promotion_ids' => $latest->compatible_promotion_ids ?? [],
+                'compatible_group_keys' => $latest->compatible_group_keys ?? [],
+                'stacking_group' => $latest->stacking_group,
+                'branch_scope' => $latest->branch_scope ?? [],
+                'channel_scope' => $latest->channel_scope ?? [],
+                'validation_findings' => [],
+                'is_structurally_valid' => $latest->is_structurally_valid,
+                'is_immutable' => false,
+                'created_by' => $request->user()?->id,
+            ]);
+
+            $promotion->update(['current_version_number' => $nextVersion]);
+        });
+
+        return redirect()->route('restaurant.pricing.promotions.index')
+            ->with('success', "Draft revision v{$nextVersion} created.");
     }
 }
