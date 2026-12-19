@@ -1,0 +1,141 @@
+{
+  "valid_cases": [
+    {
+      "id": "CASE_1",
+      "description": "549 pence x 1 = 549",
+      "request": {
+        "currency": "GBP",
+        "lines": [{ "product_name": "Burger", "base_price_pence": 549, "quantity": 1 }]
+      },
+      "expected_basket_subtotal_pence": 549
+    },
+    {
+      "id": "CASE_2",
+      "description": "749 pence x 3 = 2247",
+      "request": {
+        "currency": "GBP",
+        "lines": [{ "product_name": "Large Burger", "base_price_pence": 749, "quantity": 3 }]
+      },
+      "expected_basket_subtotal_pence": 2247
+    },
+    {
+      "id": "CASE_3",
+      "description": "549 + 100 + 69 + 299 = 1017",
+      "request": {
+        "currency": "GBP",
+        "lines": [{
+          "product_name": "Burger Meal",
+          "base_price_pence": 549,
+          "quantity": 1,
+          "modifiers": [
+            { "name": "Extra Cheese", "unit_price_pence": 100, "quantity": 1 },
+            { "name": "Extra Sauce", "unit_price_pence": 69, "quantity": 1 }
+          ],
+          "upgrades": [
+            { "name": "Meal Upgrade", "unit_price_pence": 299 }
+          ]
+        }]
+      },
+      "expected_basket_subtotal_pence": 1017
+    },
+    {
+      "id": "CASE_4",
+      "description": "(549 + 200 + 69) x 3 = 2454",
+      "request": {
+        "currency": "GBP",
+        "lines": [{
+          "product_name": "Burger + 2x Cheese + Sauce",
+          "base_price_pence": 549,
+          "quantity": 3,
+          "modifiers": [
+            { "name": "Extra Cheese", "unit_price_pence": 100, "quantity": 2 },
+            { "name": "Extra Sauce", "unit_price_pence": 69, "quantity": 1 }
+          ]
+        }]
+      },
+      "expected_basket_subtotal_pence": 2454
+    },
+    {
+      "id": "CASE_5",
+      "description": "Fixed combo 2799 pence",
+      "request": {
+        "currency": "GBP",
+        "lines": [{ "product_name": "Family Platter", "base_price_pence": 2799, "quantity": 1 }]
+      },
+      "expected_basket_subtotal_pence": 2799
+    },
+    {
+      "id": "CASE_6",
+      "description": "Fixed combo 2799 + 99 shared extra = 2898",
+      "request": {
+        "currency": "GBP",
+        "lines": [{
+          "product_name": "Family Platter + Shared Extra",
+          "base_price_pence": 2799,
+          "quantity": 1,
+          "modifiers": [
+            { "name": "Shared Dip", "unit_price_pence": 99, "quantity": 1, "charge_scope": "once_per_line" }
+          ]
+        }]
+      },
+      "expected_basket_subtotal_pence": 2898
+    },
+    {
+      "id": "CASE_7",
+      "description": "Three products at 999 pence = 2997",
+      "request": {
+        "currency": "GBP",
+        "lines": [{ "product_name": "Wrap", "base_price_pence": 999, "quantity": 3 }]
+      },
+      "expected_basket_subtotal_pence": 2997
+    },
+    {
+      "id": "CASE_8",
+      "description": "Zero-priced option = 0 contribution",
+      "request": {
+        "currency": "GBP",
+        "lines": [{
+          "product_name": "Burger",
+          "base_price_pence": 549,
+          "quantity": 1,
+          "modifiers": [{ "name": "Mild Heat", "unit_price_pence": 0, "quantity": 1 }]
+        }]
+      },
+      "expected_basket_subtotal_pence": 549
+    }
+  ],
+  "invalid_cases": [
+    {
+      "id": "CASE_9",
+      "description": "Missing required product price",
+      "request": {
+        "currency": "GBP",
+        "lines": [{ "product_name": "Lamb Donner Tacos", "base_price_pence": null, "quantity": 1 }]
+      },
+      "expected_error_substring": "MISSING_PRICE"
+    },
+    {
+      "id": "CASE_10",
+      "description": "Invalid modifier quantity",
+      "request": {
+        "currency": "GBP",
+        "lines": [{
+          "product_name": "Burger",
+          "base_price_pence": 549,
+          "quantity": 1,
+          "modifiers": [{ "name": "Cheese", "unit_price_pence": 100, "quantity": 0 }]
+        }]
+      },
+      "expected_error_substring": "INVALID_MODIFIER_QUANTITY"
+    },
+    {
+      "id": "CASE_12",
+      "description": "Values exceeding supported arithmetic bounds",
+      "request": {
+        "currency": "GBP",
+        "lines": [{ "product_name": "Overflow", "base_price_pence": 999999999, "quantity": 1 }]
+      },
+      "expected_error_substring": "bounds"
+    }
+  ]
+}

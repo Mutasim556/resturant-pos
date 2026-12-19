@@ -1,0 +1,141 @@
+[
+    {
+        "name": "R053_20_percent_capped_10_pounds_below_cap",
+        "lines": [
+            { "line_id": "platter", "unit_price_pence": 4000, "quantity": 1, "eligible": true }
+        ],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "min_spend_pence": 3000,
+            "max_spend_pence": 10000,
+            "max_discount_pence": 1000
+        },
+        "expected": {
+            "eligible": true,
+            "reason_code": "APPLIED",
+            "raw_discount_pence": 800,
+            "final_discount_pence": 800,
+            "capped_by": [],
+            "effective_percentage_bps": 2000,
+            "discounted_quantity": 1,
+            "eligible_subtotal_pence": 4000,
+            "final_subtotal_pence": 3200
+        }
+    },
+    {
+        "name": "R053_20_percent_capped_10_pounds_hit_cap",
+        "lines": [
+            { "line_id": "feast", "unit_price_pence": 8000, "quantity": 1, "eligible": true }
+        ],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "min_spend_pence": 3000,
+            "max_spend_pence": 10000,
+            "max_discount_pence": 1000
+        },
+        "expected": {
+            "eligible": true,
+            "reason_code": "APPLIED",
+            "raw_discount_pence": 1600,
+            "final_discount_pence": 1000,
+            "capped_by": ["max_discount_pence"],
+            "effective_percentage_bps": 1250,
+            "discounted_quantity": 1,
+            "eligible_subtotal_pence": 8000,
+            "final_subtotal_pence": 7000
+        }
+    },
+    {
+        "name": "R053_quantity_cap_cheapest_first",
+        "lines": [
+            { "line_id": "wings", "unit_price_pence": 599, "quantity": 2, "eligible": true },
+            { "line_id": "burger", "unit_price_pence": 949, "quantity": 1, "eligible": true }
+        ],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 5000,
+            "max_discounted_quantity": 2,
+            "quantity_cap_policy": "cheapest_first"
+        },
+        "expected": {
+            "eligible": true,
+            "reason_code": "APPLIED",
+            "raw_discount_pence": 1075,
+            "final_discount_pence": 600,
+            "capped_by": ["max_discounted_quantity"],
+            "effective_percentage_bps": 2794,
+            "discounted_quantity": 2,
+            "eligible_subtotal_pence": 2147,
+            "final_subtotal_pence": 1547
+        }
+    },
+    {
+        "name": "R053_zero_monetary_cap_yields_zero",
+        "lines": [
+            { "line_id": "kebab", "unit_price_pence": 949, "quantity": 1, "eligible": true }
+        ],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "max_discount_pence": 0
+        },
+        "expected": {
+            "eligible": true,
+            "reason_code": "APPLIED",
+            "raw_discount_pence": 190,
+            "final_discount_pence": 0,
+            "capped_by": ["max_discount_pence"],
+            "effective_percentage_bps": 0,
+            "discounted_quantity": 0,
+            "eligible_subtotal_pence": 949,
+            "final_subtotal_pence": 949
+        }
+    },
+    {
+        "name": "R053_max_effective_percentage_bps_ceiling",
+        "lines": [
+            { "line_id": "drink", "unit_price_pence": 333, "quantity": 1, "eligible": true }
+        ],
+        "rule": {
+            "reward_type": "fixed_amount",
+            "reward_value": 200,
+            "max_effective_percentage_bps": 2500
+        },
+        "expected": {
+            "eligible": true,
+            "reason_code": "APPLIED",
+            "raw_discount_pence": 200,
+            "final_discount_pence": 83,
+            "capped_by": ["max_effective_percentage_bps"],
+            "effective_percentage_bps": 2492,
+            "discounted_quantity": 1,
+            "eligible_subtotal_pence": 333,
+            "final_subtotal_pence": 250
+        }
+    },
+    {
+        "name": "R053_unsupported_capability_rejected",
+        "lines": [
+            { "line_id": "kebab", "unit_price_pence": 949, "quantity": 1, "eligible": true }
+        ],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "schedule": { "start": "2026-12-17" }
+        },
+        "expected": {
+            "eligible": false,
+            "reason_code": "UNSUPPORTED_CAPABILITY",
+            "unsupported_capability": "schedule",
+            "raw_discount_pence": 0,
+            "final_discount_pence": 0,
+            "capped_by": [],
+            "effective_percentage_bps": 0,
+            "discounted_quantity": 0,
+            "eligible_subtotal_pence": 0,
+            "final_subtotal_pence": 0
+        }
+    }
+]

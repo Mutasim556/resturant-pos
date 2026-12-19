@@ -22,7 +22,7 @@ const TABS = [
 export default function MenuImportDetailsDialog({ open, onClose, batch, onEdit }: Props) {
     const [activeTab, setActiveTab] = useState('Overview');
 
-    if (!batch) return null;
+    if (!open || !batch) return null;
 
     const candidates = batch.candidates ?? [];
     const issues = batch.issues ?? [];
@@ -30,8 +30,8 @@ export default function MenuImportDetailsDialog({ open, onClose, batch, onEdit }
     const missingPrices = issues.filter((i) => i.issue_code === 'MISSING_PRICE').length;
 
     return (
-        <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-            <DialogContent className="max-w-[1220px] w-[96vw] h-[90dvh] p-0 overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-2 sm:p-4">
+            <div className="max-w-[1220px] w-[96vw] h-[90dvh] rounded-2xl overflow-hidden flex flex-col bg-[#FAF8F3] dark:bg-[#0D120E] border border-black/10 dark:border-white/10 shadow-2xl">
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-black/10 dark:border-white/10 bg-[#FAF8F3] dark:bg-[#0D120E] shrink-0">
                 <h2 className="text-lg font-semibold">Import Batch Details</h2>
@@ -165,7 +165,7 @@ export default function MenuImportDetailsDialog({ open, onClose, batch, onEdit }
                 <Button type="button" variant="outline" onClick={onClose}>Close</Button>
                 <Button type="button" onClick={onEdit} className="bg-[#24432B] text-white">Edit Import</Button>
             </div>
-            </DialogContent>
-        </Dialog>
+            </div>
+        </div>
     );
 }

@@ -1,0 +1,81 @@
+{
+    "bxgy_cases": [
+        {
+            "name": "CASE_A_bogo_two_burgers_549p",
+            "lines": [{ "line_id": "b1", "product_id": "burger", "base_price_pence": 549, "quantity": 2 }],
+            "rule": { "buy_quantity": 1, "get_quantity": 1, "qualifying_product_ids": ["burger"], "reward_product_ids": ["burger"] },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "applications": 1, "final_discount_pence": 549, "final_subtotal_pence": 549 }
+        },
+        {
+            "name": "CASE_F_nine_burgers_max_apps_2",
+            "lines": [{ "line_id": "b1", "product_id": "burger", "base_price_pence": 549, "quantity": 9 }],
+            "rule": { "buy_quantity": 2, "get_quantity": 1, "qualifying_product_ids": ["burger"], "reward_product_ids": ["burger"], "max_applications": 2 },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "applications": 2, "final_discount_pence": 1098, "final_subtotal_pence": 3843 }
+        },
+        {
+            "name": "CASE_G_cheapest_eligible_free",
+            "lines": [
+                { "line_id": "a", "product_id": "pA", "base_price_pence": 949, "quantity": 1 },
+                { "line_id": "b", "product_id": "pB", "base_price_pence": 749, "quantity": 1 },
+                { "line_id": "c", "product_id": "pC", "base_price_pence": 549, "quantity": 1 }
+            ],
+            "rule": { "buy_quantity": 2, "get_quantity": 1, "qualifying_product_ids": ["pA", "pB", "pC"], "reward_product_ids": ["pA", "pB", "pC"] },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "applications": 1, "final_discount_pence": 549, "final_subtotal_pence": 1698 }
+        },
+        {
+            "name": "CASE_I_missing_reward_item",
+            "lines": [{ "line_id": "k1", "product_id": "kebab", "base_price_pence": 949, "quantity": 1 }],
+            "rule": { "buy_quantity": 1, "get_quantity": 1, "qualifying_product_ids": ["kebab"], "reward_product_ids": ["drink"] },
+            "expected": { "eligible": false, "reason_code": "REWARD_SELECTION_REQUIRED", "applications": 0, "final_discount_pence": 0 }
+        },
+        {
+            "name": "CASE_L_paid_extras_excluded_from_free_burger",
+            "lines": [
+                { "line_id": "b1", "product_id": "burger", "base_price_pence": 549, "extras_price_pence": 0, "quantity": 1 },
+                { "line_id": "b2", "product_id": "burger", "base_price_pence": 549, "extras_price_pence": 169, "quantity": 1 }
+            ],
+            "rule": { "buy_quantity": 1, "get_quantity": 1, "qualifying_product_ids": ["burger"], "reward_product_ids": ["burger"], "include_paid_extras": false },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "applications": 1, "final_discount_pence": 549, "final_subtotal_pence": 718 }
+        },
+        {
+            "name": "CASE_T_monetary_cap_300p_on_549p_free_item",
+            "lines": [{ "line_id": "b1", "product_id": "burger", "base_price_pence": 549, "quantity": 2 }],
+            "rule": { "buy_quantity": 1, "get_quantity": 1, "qualifying_product_ids": ["burger"], "reward_product_ids": ["burger"], "max_discount_pence": 300 },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "applications": 1, "final_discount_pence": 300, "final_subtotal_pence": 798 }
+        }
+    ],
+    "bundle_cases": [
+        {
+            "name": "CASE_M_fixed_meal_deal_799p",
+            "lines": [
+                { "line_id": "b", "product_id": "burger", "base_price_pence": 549, "quantity": 1 },
+                { "line_id": "c", "product_id": "chips", "base_price_pence": 249, "quantity": 1 },
+                { "line_id": "d", "product_id": "drink", "base_price_pence": 179, "quantity": 1 }
+            ],
+            "rule": {
+                "bundle_price_pence": 799,
+                "groups": [
+                    { "group_id": "main", "required_quantity": 1, "eligible_product_ids": ["burger"] },
+                    { "group_id": "side", "required_quantity": 1, "eligible_product_ids": ["chips"] },
+                    { "group_id": "drink", "required_quantity": 1, "eligible_product_ids": ["drink"] }
+                ]
+            },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "applications": 1, "final_discount_pence": 178, "final_subtotal_pence": 799 }
+        },
+        {
+            "name": "CASE_O_bundle_cannot_increase_price",
+            "lines": [
+                { "line_id": "b", "product_id": "burger", "base_price_pence": 800, "quantity": 1 },
+                { "line_id": "c", "product_id": "chips", "base_price_pence": 500, "quantity": 1 }
+            ],
+            "rule": {
+                "bundle_price_pence": 1500,
+                "groups": [
+                    { "group_id": "main", "required_quantity": 1, "eligible_product_ids": ["burger"] },
+                    { "group_id": "side", "required_quantity": 1, "eligible_product_ids": ["chips"] }
+                ]
+            },
+            "expected": { "eligible": false, "reason_code": "NO_BENEFIT_BUNDLE_PRICE", "applications": 0, "final_discount_pence": 0, "final_subtotal_pence": 1300 }
+        }
+    ]
+}

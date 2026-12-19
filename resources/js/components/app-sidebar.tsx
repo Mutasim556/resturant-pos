@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { CalendarClock, ClipboardList, Folders, GitBranch, LayoutGrid, ListChecks, MapPin, Monitor, MonitorSmartphone, Package, RefreshCw, Server, ShieldCheck, SlidersHorizontal, Sparkles, Store, Tags, UploadCloud, Users, UtensilsCrossed, Wheat } from 'lucide-react';
+import { BookOpen, Calculator, CalendarClock, ClipboardCheck, ClipboardList, FileUp, Folders, GitBranch, LayoutDashboard, LayoutGrid, ListChecks, MapPin, Monitor, MonitorSmartphone, Package, Percent, RefreshCw, Server, ShieldCheck, SlidersHorizontal, Sparkles, Store, Tags, Ticket, Users, UtensilsCrossed, Wheat } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain, type NavGroupConfig } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -21,7 +21,7 @@ const navGroups: NavGroupConfig[] = [
         icon: LayoutGrid,
         defaultOpen: true,
         items: [
-            { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
+            { title: 'Dashboard', href: dashboard(), icon: LayoutDashboard },
             { title: 'Restaurant', href: '/restaurant', icon: UtensilsCrossed },
         ],
     },
@@ -56,7 +56,7 @@ const navGroups: NavGroupConfig[] = [
             { title: 'Branch Pricing', href: '/restaurant/branch-pricing', icon: Tags },
             { title: 'Availability', href: '/restaurant/availability', icon: CalendarClock },
             { title: 'Ingredients', href: '/restaurant/ingredients', icon: Wheat },
-            { title: 'Import & Publishing', href: '/restaurant/menu-import', icon: UploadCloud },
+            { title: 'Import & Publishing', href: '/restaurant/menu-import', icon: FileUp },
         ],
     },
     {
@@ -66,9 +66,21 @@ const navGroups: NavGroupConfig[] = [
         defaultOpen: false,
         items: [
             { title: 'Allergen Catalogue', href: '/restaurant/food-safety/allergens', icon: ShieldCheck },
-            { title: 'Recipes', href: '/restaurant/food-safety/recipes', icon: UtensilsCrossed },
-            { title: 'Allergen Approvals', href: '/restaurant/food-safety/approvals', icon: ClipboardList },
-            { title: 'Nutrition & Labelling', href: '/restaurant/food-safety/nutrition', icon: Sparkles },
+            { title: 'Recipes', href: '/restaurant/food-safety/recipes', icon: BookOpen },
+            { title: 'Allergen Approvals', href: '/restaurant/food-safety/approvals', icon: ClipboardCheck },
+            { title: 'Nutrition & Labelling', href: '/restaurant/food-safety/nutrition', icon: Tags },
+        ],
+    },
+    {
+        id: 'pricing_promotions',
+        label: 'Pricing & Promotions',
+        icon: Tags,
+        defaultOpen: false,
+        items: [
+            { title: 'Pricing Simulator', href: '/restaurant/pricing/simulator', icon: Calculator },
+            { title: 'VAT Management', href: '/restaurant/pricing/vat', icon: Percent },
+            { title: 'Promotions', href: '/restaurant/pricing/promotions', icon: Tags },
+            { title: 'Coupons', href: '/restaurant/pricing/coupons', icon: Ticket },
         ],
     },
     {

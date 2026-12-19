@@ -106,7 +106,7 @@ export default function Index({ batches, publications, branches, metrics, csvTem
                     <ColorfulMetricCard title="Total Import Batches" value={metrics.total_batches} icon={UploadCloud} variant="sage" />
                     <ColorfulMetricCard title="Draft Imports" value={metrics.draft_imports} icon={FileSpreadsheet} variant="blue" />
                     <ColorfulMetricCard title="Validation Errors" value={metrics.validation_errors} icon={AlertTriangle} variant="coral" />
-                    <ColorfulMetricCard title="Ready for Publication" value={metrics.ready_for_publication} icon={CheckCircle2} variant="mint" />
+                    <ColorfulMetricCard title="Ready for Publication" value={metrics.ready_for_publication} icon={CheckCircle2} variant="emerald" />
                     <ColorfulMetricCard title="Published Versions" value={metrics.published_versions} icon={Rocket} variant="violet" />
                     <ColorfulMetricCard title="Activations Pending" value={metrics.branch_activations_pending} icon={Server} variant="amber" />
                 </div>
@@ -138,7 +138,7 @@ export default function Index({ batches, publications, branches, metrics, csvTem
                             const candCount = batch.summary_metrics?.candidate_count ?? batch.candidates?.length ?? 0;
 
                             return (
-                                <AnimatedEntityCard key={batch.id} className="p-5 flex flex-col justify-between gap-4">
+                                <AnimatedEntityCard key={batch.id} variant="sage" className="p-5 flex flex-col justify-between gap-4">
                                     <div className="space-y-3">
                                         <div className="flex items-start justify-between gap-2">
                                             <div>

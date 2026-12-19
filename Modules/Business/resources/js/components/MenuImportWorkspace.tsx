@@ -180,9 +180,11 @@ export default function MenuImportWorkspace({ open, onClose, batch, branches, cs
         });
     };
 
+    if (!open) return null;
+
     return (
-        <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-            <DialogContent className="max-w-[1320px] w-[96vw] h-[90dvh] p-0 overflow-hidden flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-2 sm:p-4">
+            <div className="max-w-[1320px] w-[96vw] h-[90dvh] rounded-2xl overflow-hidden flex flex-col bg-[#FAF8F3] dark:bg-[#0D120E] border border-black/10 dark:border-white/10 shadow-2xl">
             {/* Fixed Header */}
             <div className="flex items-center justify-between px-6 py-4 bg-[#24432B] text-white shrink-0">
                 <div>
@@ -538,8 +540,8 @@ export default function MenuImportWorkspace({ open, onClose, batch, branches, cs
                             </label>
 
                             <div className="flex flex-wrap gap-3">
-                                <Button type="button" variant="outline" onClick={handleApplyDraft} disabled={!batch || errorCount > 0}>
-                                    Apply Valid Candidates to Draft Catalogue
+                                <Button type="button" variant="outline" onClick={handleApplyDraft} disabled={!batch}>
+                                    {errorCount > 0 ? 'Apply Valid Records to Draft (Skip Unresolved)' : 'Apply Valid Candidates to Draft Catalogue'}
                                 </Button>
                                 <Button
                                     type="button"
@@ -602,7 +604,7 @@ export default function MenuImportWorkspace({ open, onClose, batch, branches, cs
                     </Button>
                 </div>
             </div>
-            </DialogContent>
-        </Dialog>
+            </div>
+        </div>
     );
 }

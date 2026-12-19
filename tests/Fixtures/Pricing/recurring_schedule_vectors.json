@@ -1,0 +1,115 @@
+[
+    {
+        "name": "CASE_A_daily_happy_hour_1500_inclusive",
+        "lines": [{ "line_id": "wings", "unit_price_pence": 1000, "quantity": 1, "eligible": true }],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "lifecycle_status": "published",
+            "schedule": {
+                "schedule_mode": "daily",
+                "timezone": "Europe/London",
+                "windows": [{ "window_id": "happy", "start_time": "15:00", "end_time": "17:00" }]
+            }
+        },
+        "context": { "evaluation_instant_utc": "2027-01-15T15:00:00Z", "trusted_time_available": true },
+        "expected": { "eligible": true, "reason_code": "APPLIED", "final_discount_pence": 200 }
+    },
+    {
+        "name": "CASE_A_daily_happy_hour_1700_exclusive",
+        "lines": [{ "line_id": "wings", "unit_price_pence": 1000, "quantity": 1, "eligible": true }],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "lifecycle_status": "published",
+            "schedule": {
+                "schedule_mode": "daily",
+                "timezone": "Europe/London",
+                "windows": [{ "window_id": "happy", "start_time": "15:00", "end_time": "17:00" }]
+            }
+        },
+        "context": { "evaluation_instant_utc": "2027-01-15T17:00:00Z", "trusted_time_available": true },
+        "expected": { "eligible": false, "reason_code": "OUTSIDE_RECURRENCE", "final_discount_pence": 0 }
+    },
+    {
+        "name": "CASE_E_overnight_friday_2100_to_saturday_0200_at_0100",
+        "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "min_spend_pence": 3000,
+            "max_discount_pence": 1000,
+            "lifecycle_status": "published",
+            "schedule": {
+                "schedule_mode": "selected_weekdays",
+                "timezone": "Europe/London",
+                "weekdays": [5],
+                "windows": [{ "window_id": "late", "start_time": "21:00", "end_time": "02:00", "ends_following_day": true }]
+            }
+        },
+        "context": { "evaluation_instant_utc": "2027-01-16T01:00:00Z", "trusted_time_available": true },
+        "expected": { "eligible": true, "reason_code": "APPLIED", "final_discount_pence": 1000, "final_subtotal_pence": 6500 }
+    },
+    {
+        "name": "CASE_L_overnight_blackout_stops_at_saturday_midnight",
+        "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "lifecycle_status": "published",
+            "schedule": {
+                "schedule_mode": "selected_weekdays",
+                "timezone": "Europe/London",
+                "weekdays": [5],
+                "windows": [{ "window_id": "late", "start_time": "21:00", "end_time": "02:00", "ends_following_day": true }],
+                "blackout_dates": ["2027-01-16"]
+            }
+        },
+        "context": { "evaluation_instant_utc": "2027-01-16T00:30:00Z", "trusted_time_available": true },
+        "expected": { "eligible": false, "reason_code": "BLACKOUT_DATE", "final_discount_pence": 0 }
+    },
+    {
+        "name": "CASE_M_special_override_replaces_normal_window",
+        "lines": [{ "line_id": "wings", "unit_price_pence": 1000, "quantity": 1, "eligible": true }],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "lifecycle_status": "published",
+            "schedule": {
+                "schedule_mode": "selected_weekdays",
+                "timezone": "Europe/London",
+                "weekdays": [5],
+                "windows": [{ "window_id": "normal", "start_time": "17:00", "end_time": "21:00" }],
+                "special_overrides": {
+                    "2027-01-15": {
+                        "windows": [{ "window_id": "special", "start_time": "15:00", "end_time": "20:00" }]
+                    }
+                }
+            }
+        },
+        "context": { "evaluation_instant_utc": "2027-01-15T16:00:00Z", "trusted_time_available": true },
+        "expected": { "eligible": true, "reason_code": "APPLIED", "final_discount_pence": 200 }
+    },
+    {
+        "name": "CASE_O_unknown_holiday_calendar_coverage_blocked",
+        "lines": [{ "line_id": "wings", "unit_price_pence": 1000, "quantity": 1, "eligible": true }],
+        "rule": {
+            "reward_type": "percentage",
+            "reward_value": 2000,
+            "lifecycle_status": "published",
+            "schedule": {
+                "schedule_mode": "holiday_only",
+                "timezone": "Europe/London",
+                "all_day": true,
+                "holiday_calendar": {
+                    "calendar_version": "uk-ew-2027",
+                    "coverage_start": "2027-01-01",
+                    "coverage_end": "2027-12-31",
+                    "dates": ["2027-12-25"]
+                }
+            }
+        },
+        "context": { "evaluation_instant_utc": "2028-01-01T12:00:00Z", "trusted_time_available": true },
+        "expected": { "eligible": false, "reason_code": "CALENDAR_COVERAGE_UNAVAILABLE", "final_discount_pence": 0 }
+    }
+]

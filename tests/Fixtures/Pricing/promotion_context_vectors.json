@@ -1,0 +1,38 @@
+[
+    {
+        "name": "CASE_A_branch_eligibility_mismatch",
+        "conditions": { "included_branch_ids": ["branch-soton"] },
+        "context": { "branch_id": "branch-other" },
+        "expected": { "eligible": false, "reason_code": "BRANCH_NOT_ELIGIBLE" }
+    },
+    {
+        "name": "CASE_F_website_delivery_combined_pass",
+        "conditions": { "included_channels": ["website"], "included_order_types": ["delivery"] },
+        "context": { "sales_channel": "website", "order_type": "delivery" },
+        "expected": { "eligible": true, "reason_code": "CONTEXT_SATISFIED" }
+    },
+    {
+        "name": "CASE_H_unknown_offline_identity_denied",
+        "conditions": { "requires_verified_identity": true },
+        "context": { "identity_verified": false },
+        "expected": { "eligible": false, "reason_code": "IDENTITY_UNVERIFIED" }
+    },
+    {
+        "name": "CASE_I_vip_membership_unverified_blocked",
+        "conditions": { "included_customer_group_ids": ["vip"] },
+        "context": { "verified_customer_id": "c1", "identity_verified": true, "membership_verified": false },
+        "expected": { "eligible": false, "reason_code": "MEMBERSHIP_UNVERIFIED" }
+    },
+    {
+        "name": "CASE_L_first_order_history_unavailable_blocked",
+        "conditions": { "requires_first_order": true },
+        "context": { "verified_customer_id": "c1", "identity_verified": true, "order_history_available": false },
+        "expected": { "eligible": false, "reason_code": "ORDER_HISTORY_UNAVAILABLE" }
+    },
+    {
+        "name": "CASE_O_delivery_provider_unavailable_blocked",
+        "conditions": { "requires_delivery_serviceability": true },
+        "context": { "delivery_provider_available": false },
+        "expected": { "eligible": false, "reason_code": "DELIVERY_ELIGIBILITY_UNAVAILABLE" }
+    }
+]

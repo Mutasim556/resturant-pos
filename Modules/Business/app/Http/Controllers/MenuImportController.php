@@ -55,7 +55,7 @@ class MenuImportController extends Controller
             'branch_activations_pending' => $publications->where('status', 'pending_distribution')->count(),
         ];
 
-        return Inertia::render('MenuImport/Index', [
+        return Inertia::render('Business::MenuImport/Index', [
             'batches' => $batches,
             'publications' => $publications,
             'branches' => $branches,

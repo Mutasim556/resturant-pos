@@ -28,44 +28,31 @@ export function NavMain({ items, groups }: { items?: NavItem[]; groups?: NavGrou
         { id: 'workspace', label: 'Workspace', defaultOpen: true, items: items ?? [] },
     ];
 
-    const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
-        const initial: Record<string, boolean> = {};
+    const [openGroupId, setOpenGroupId] = useState<string | null>(() => {
+        const activeGroup = resolvedGroups.find((g) => g.items.some((item) => isCurrentUrl(item.href)));
+        if (activeGroup) return activeGroup.id;
         try {
-            const saved = localStorage.getItem('restaurant_sidebar_groups');
-            if (saved) {
-                Object.assign(initial, JSON.parse(saved));
-            }
+            const saved = localStorage.getItem('restaurant_sidebar_active_group');
+            if (saved !== null) return saved || null;
         } catch {
             // ignore storage errors
         }
-        for (const g of resolvedGroups) {
-            if (initial[g.id] === undefined) {
-                initial[g.id] = g.defaultOpen ?? false;
-            }
-        }
-        return initial;
+        return resolvedGroups.find((g) => g.defaultOpen)?.id ?? resolvedGroups[0]?.id ?? null;
     });
 
-    // Automatically expand the group containing the active route
+    // Automatically expand the single group containing the active route
     useEffect(() => {
-        setOpenGroups((prev) => {
-            let changed = false;
-            const next = { ...prev };
-            for (const g of resolvedGroups) {
-                if (g.items.some((item) => isCurrentUrl(item.href)) && !next[g.id]) {
-                    next[g.id] = true;
-                    changed = true;
-                }
-            }
-            return changed ? next : prev;
-        });
+        const activeGroup = resolvedGroups.find((g) => g.items.some((item) => isCurrentUrl(item.href)));
+        if (activeGroup) {
+            setOpenGroupId(activeGroup.id);
+        }
     }, [resolvedGroups, isCurrentUrl]);
 
     const toggleGroup = (id: string) => {
-        setOpenGroups((prev) => {
-            const next = { ...prev, [id]: !prev[id] };
+        setOpenGroupId((prev) => {
+            const next = prev === id ? null : id;
             try {
-                localStorage.setItem('restaurant_sidebar_groups', JSON.stringify(next));
+                localStorage.setItem('restaurant_sidebar_active_group', next ?? '');
             } catch {
                 // ignore
             }
@@ -77,7 +64,7 @@ export function NavMain({ items, groups }: { items?: NavItem[]; groups?: NavGrou
         <LayoutGroup id="sidebar-nav">
             <div className="space-y-1.5 px-2">
                 {resolvedGroups.map((group) => {
-                    const isOpen = !!openGroups[group.id];
+                    const isOpen = openGroupId === group.id;
                     const hasActiveChild = group.items.some((item) => isCurrentUrl(item.href));
                     const GroupIcon = group.icon;
 

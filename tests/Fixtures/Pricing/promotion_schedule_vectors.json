@@ -1,0 +1,169 @@
+{
+    "time_resolution_cases": [
+        {
+            "name": "CASE_A_roadmap_oct_4_1000_bst",
+            "date": "2027-10-04",
+            "time": "10:00",
+            "timezone": "Europe/London",
+            "occurrence": null,
+            "expected_status": "valid",
+            "expected_utc_instant": "2027-10-04T09:00:00Z",
+            "expected_offset_iso": "+01:00"
+        },
+        {
+            "name": "CASE_A_roadmap_oct_5_0000_bst",
+            "date": "2027-10-05",
+            "time": "00:00",
+            "timezone": "Europe/London",
+            "occurrence": null,
+            "expected_status": "valid",
+            "expected_utc_instant": "2027-10-04T23:00:00Z",
+            "expected_offset_iso": "+01:00"
+        },
+        {
+            "name": "CASE_C_winter_gmt",
+            "date": "2027-01-15",
+            "time": "12:00",
+            "timezone": "Europe/London",
+            "occurrence": null,
+            "expected_status": "valid",
+            "expected_utc_instant": "2027-01-15T12:00:00Z",
+            "expected_offset_iso": "+00:00"
+        },
+        {
+            "name": "CASE_D_summer_bst",
+            "date": "2027-07-15",
+            "time": "12:00",
+            "timezone": "Europe/London",
+            "occurrence": null,
+            "expected_status": "valid",
+            "expected_utc_instant": "2027-07-15T11:00:00Z",
+            "expected_offset_iso": "+01:00"
+        },
+        {
+            "name": "CASE_E_missing_dst_time_2027_03_28_0130",
+            "date": "2027-03-28",
+            "time": "01:30",
+            "timezone": "Europe/London",
+            "occurrence": null,
+            "expected_status": "missing_dst_time"
+        },
+        {
+            "name": "CASE_F_repeated_dst_time_unresolved",
+            "date": "2027-10-31",
+            "time": "01:30",
+            "timezone": "Europe/London",
+            "occurrence": null,
+            "expected_status": "ambiguous_dst_time"
+        },
+        {
+            "name": "CASE_F_repeated_dst_time_first_occurrence",
+            "date": "2027-10-31",
+            "time": "01:30",
+            "timezone": "Europe/London",
+            "occurrence": "first",
+            "expected_status": "valid",
+            "expected_utc_instant": "2027-10-31T00:30:00Z",
+            "expected_offset_iso": "+01:00"
+        },
+        {
+            "name": "CASE_F_repeated_dst_time_second_occurrence",
+            "date": "2027-10-31",
+            "time": "01:30",
+            "timezone": "Europe/London",
+            "occurrence": "second",
+            "expected_status": "valid",
+            "expected_utc_instant": "2027-10-31T01:30:00Z",
+            "expected_offset_iso": "+00:00"
+        }
+    ],
+    "evaluation_cases": [
+        {
+            "name": "CASE_A_before_start_095959_local",
+            "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+            "rule": {
+                "reward_type": "percentage",
+                "reward_value": 2000,
+                "min_spend_pence": 3000,
+                "max_discount_pence": 1000,
+                "lifecycle_status": "published",
+                "schedule": {
+                    "schedule_mode": "fixed_date_time_window",
+                    "timezone": "Europe/London",
+                    "start_date": "2027-10-04",
+                    "start_time": "10:00",
+                    "end_date": "2027-10-05",
+                    "end_time": "00:00"
+                }
+            },
+            "context": { "evaluation_instant_utc": "2027-10-04T08:59:59Z", "trusted_time_available": true },
+            "expected": { "eligible": false, "reason_code": "UPCOMING", "final_discount_pence": 0 }
+        },
+        {
+            "name": "CASE_A_at_start_100000_local_inclusive",
+            "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+            "rule": {
+                "reward_type": "percentage",
+                "reward_value": 2000,
+                "min_spend_pence": 3000,
+                "max_discount_pence": 1000,
+                "lifecycle_status": "published",
+                "schedule": {
+                    "schedule_mode": "fixed_date_time_window",
+                    "timezone": "Europe/London",
+                    "start_date": "2027-10-04",
+                    "start_time": "10:00",
+                    "end_date": "2027-10-05",
+                    "end_time": "00:00"
+                }
+            },
+            "context": { "evaluation_instant_utc": "2027-10-04T09:00:00Z", "trusted_time_available": true },
+            "expected": { "eligible": true, "reason_code": "APPLIED", "final_discount_pence": 1000, "final_subtotal_pence": 6500 }
+        },
+        {
+            "name": "CASE_A_at_end_000000_next_day_exclusive",
+            "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+            "rule": {
+                "reward_type": "percentage",
+                "reward_value": 2000,
+                "min_spend_pence": 3000,
+                "max_discount_pence": 1000,
+                "lifecycle_status": "published",
+                "schedule": {
+                    "schedule_mode": "fixed_date_time_window",
+                    "timezone": "Europe/London",
+                    "start_date": "2027-10-04",
+                    "start_time": "10:00",
+                    "end_date": "2027-10-05",
+                    "end_time": "00:00"
+                }
+            },
+            "context": { "evaluation_instant_utc": "2027-10-04T23:00:00Z", "trusted_time_available": true },
+            "expected": { "eligible": false, "reason_code": "EXPIRED", "final_discount_pence": 0 }
+        },
+        {
+            "name": "CASE_O_trusted_time_unavailable_blocked",
+            "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+            "rule": {
+                "reward_type": "percentage",
+                "reward_value": 2000,
+                "lifecycle_status": "published",
+                "schedule": { "schedule_mode": "no_time_restriction" }
+            },
+            "context": { "evaluation_instant_utc": "2027-10-04T12:00:00Z", "trusted_time_available": false },
+            "expected": { "eligible": false, "reason_code": "TRUSTED_TIME_UNAVAILABLE", "final_discount_pence": 0 }
+        },
+        {
+            "name": "CASE_S_unsupported_recurrence_blocked",
+            "lines": [{ "line_id": "feast", "unit_price_pence": 7500, "quantity": 1, "eligible": true }],
+            "rule": {
+                "reward_type": "percentage",
+                "reward_value": 2000,
+                "lifecycle_status": "published",
+                "schedule": { "schedule_mode": "recurring" }
+            },
+            "context": { "evaluation_instant_utc": "2027-10-04T12:00:00Z", "trusted_time_available": true },
+            "expected": { "eligible": false, "reason_code": "UNSUPPORTED_CAPABILITY", "final_discount_pence": 0 }
+        }
+    ]
+}

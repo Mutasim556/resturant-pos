@@ -22,16 +22,16 @@ class MenuImportPublicationService
         private readonly TransactionalOutboxService $outboxService,
     ) {}
 
-    public function applyToDraftCatalogue(RestaurantMenuImportBatch $batch, ?User $actor = null): array
+    public function applyToDraftCatalogue(RestaurantMenuImportBatch $batch, ?User $actor = null, bool $allowPartial = true): array
     {
         $blockingErrors = $batch->issues()->where('severity', 'error')->where('is_resolved', false)->count();
-        if ($blockingErrors > 0) {
+        if ($blockingErrors > 0 && ! $allowPartial) {
             throw ValidationException::withMessages([
                 'batch' => "Cannot apply to draft catalogue while {$blockingErrors} blocking validation error(s) remain.",
             ]);
         }
 
-        return DB::transaction(function () use ($batch, $actor): array {
+        return DB::transaction(function () use ($batch, $actor, $blockingErrors): array {
             $applied = 0;
             $skipped = 0;
             $categoryMap = [];
@@ -65,7 +65,7 @@ class MenuImportPublicationService
 
             // 2. Apply products
             foreach ($batch->candidates()->where('entity_type', 'product')->get() as $candidate) {
-                if ($candidate->mapping_action === 'skip') {
+                if ($candidate->mapping_action === 'skip' || $candidate->validation_status === 'error') {
                     $skipped++;
                     continue;
                 }
@@ -100,7 +100,7 @@ class MenuImportPublicationService
             }
 
             $batch->update([
-                'status' => RestaurantMenuImportBatch::STATUS_APPLIED_TO_DRAFT_CATALOGUE,
+                'status' => $blockingErrors > 0 ? 'partially_applied_to_draft' : RestaurantMenuImportBatch::STATUS_APPLIED_TO_DRAFT_CATALOGUE,
                 'updated_by' => $actor?->id,
             ]);
 

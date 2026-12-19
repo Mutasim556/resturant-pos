@@ -231,3 +231,168 @@ This is a **private restaurant POS and administration application** — there ar
    - Design and implement the transactional outbox table and service so domain entity mutations and sync events commit atomically with ULID/UUID uniqueness and crash recovery.
    - Ensure failed transactions leave zero orphan outbox events.
    - Write Pest feature tests, run `php artisan test`, and update `docs/CHATGPT_HANDOVER.md` and `docs/DEVELOPMENT_PROGRESS.md`.
+
+
+---
+
+## Latest Update (2026-12-17) — R044–R048 Completed
+- **Current Task Completed:** `R048 — Exact VAT Calculation Engine, Gross/Net Reconciliation, Mixed-Rate Meals, Charges, Refund Basis and Continuous ChatGPT Handover`
+- **Next Exact Roadmap Task:** `R049 — Promotion Schema and Architecture`
+- **Key Implemented Modules (R044–R048):**
+  - `R044` Menu Import & Publishing (`/restaurant/menu-import`): PDF/CSV extraction (`smalot/pdfparser`), missing price flagging, atomic snapshot publication, protected rollback.
+  - `R045` Nutrition & PPDS Labelling (`/restaurant/food-safety/nutrition`): UK applicability, exact kcal calculation, food classification (`non_prepacked`, `ppds`, `prepacked`), allergen-emphasised PPDS labels.
+  - `R046 / R046.1 / R046.2` Central Pricing Contract & Simulator (`/restaurant/pricing/simulator`): Integer-pence engine (`MoneyPence`, `PricingContractEngine`, `money.ts`, `engine.ts`), shared JSON parity fixtures (`tests/Fixtures/Pricing/parity_vectors.json`), `PriceBreakdownWorkspace`.
+  - `R047 / R047.1` UK VAT Policy & Management (`/restaurant/pricing/vat`): `TaxPolicyResolver`, effective-dated rates (basis points), `TaxClassificationWorkspace` (no unsafe zero-rating defaults), 3-panel Tax Policy Simulator.
+  - `R048` Exact VAT Calculation Engine (`VATCalculationService.php`, `vat.ts`, `tests/Fixtures/Pricing/vat_parity_vectors.json`): Inclusive gross/net/VAT reconciliation, largest-remainder deterministic penny allocation, partial/final refund calculation, and `unknown` treatment blocking.
+- **Latest Automated Test Results:**
+  - `php artisan test tests/Feature/VatCalculationR048Test.php`: 3 passed, 34 assertions.
+  - `php artisan test tests/Feature/VatPolicyR047Test.php`: 4 passed, 11 assertions.
+  - `php artisan test tests/Feature/PricingContractR046Test.php`: 3 passed, 25 assertions.
+  - `npm.cmd run build`: Succeeded in `4.84s`.
+
+- **R044.1 Spice N Grill Menu Import Completed (2026-12-17):**
+  - Batch UID: `01MA187B72CTNMZ091HDZDRCZZ` (`Spice N Grill Southampton Menu (R044.1)`).
+  - Source: `imports/spice-n-grill/SPICE_N_GRILL_MENU_CANDIDATES.json` & `imports/spice-n-grill/spice-n-grill-menu-SOTON.pdf`.
+  - Reconciliation: 17 categories created, 64 products created + 1 matched (`Grilled Wings`), 46 variants created, 14 modifier groups created, 72 modifier options created, 4 missing taco prices flagged (`Lamb Donner Tacos`, `Chicken Doner Tacos`, `Mixed Donner Tacos`, `Messy Tacos` — kept `null`, never `£0.00`).
+  - Next exact roadmap task: `R049 — Promotion Schema and Architecture`.
+
+- **SIDEBAR-UI-FIX Completed (2026-12-17):**
+  - Updated `resources/js/components/nav-main.tsx` to single-group accordion (`openGroupId: string | null`) so only one navigation group remains expanded at a time, automatically expanding the active route's parent group.
+  - Updated `resources/js/components/app-sidebar.tsx` with consistent Lucide icons (`LayoutDashboard`, `FileUp`, `BookOpen`, `ClipboardCheck`, `Calculator`, `Percent`, etc.).
+
+- **PRICING-DATA-FIX Completed (2026-12-17):**
+  - Updated `PricingSimulatorController.php` and `Simulator.tsx` so any product with `variants.length > 0` resolves its variant prices regardless of `product_type`, and replaced generic `Price Not Configured` with `Variant Price Missing` / `Selling Price Missing` (never `£0.00`).
+
+- **R044.2 Completed (2026-12-17):**
+  - Updated `MenuImportPublicationService::applyToDraftCatalogue()` and `MenuImportWorkspace.tsx` to support selective draft application (`partially_applied_to_draft`), applying all valid candidates while keeping the 4 unpriced tacos in staging.
+
+- **R044.3 Completed (2026-12-17):**
+  - Added `SpiceNGrillImportService::activateEligibleDrafts()` and activated `60` eligible priced `SNG-%` products (`total_active: 63`, `total_draft: 4` for the 4 unpriced tacos).
+  - Verified `Chicken Donner`, `Lamb Donner`, and `Mixed Donner` each have `Large` variant at `949` pence (`£9.49`).
+
+- **R049 Completed (2026-12-17):**
+  - Created `restaurant_promotions` and `restaurant_promotion_versions` tables (`2026_12_17_000016_create_promotion_schema_tables.php`).
+  - Implemented `PromotionRuleValidator.php`, `PromotionController.php`, `/restaurant/pricing/promotions` routes, `Promotions.tsx`, and 7-step `PromotionWorkspace.tsx`.
+  - Next exact roadmap task: `R050 — Product and Variant Discounts`.
+
+- **R050 Completed (2026-12-17):**
+  - Implemented `ProductDiscountEvaluator.php` & `resources/js/lib/pricing/productDiscount.ts` with shared parity fixtures (`tests/Fixtures/Pricing/product_discount_vectors.json`).
+  - Supports simple/variable product targets, variant exclusions, target deduplication, `base_only` / `include_all_paid` / `include_selected` / `exclude_selected` modifier eligibility, non-negative line total invariant, and `UNSUPPORTED_CAPABILITY` rejection for R051–R057 conditions.
+  - Next exact roadmap task: `R051 — Category Discounts`.
+
+- **R050.1 Completed (2026-12-17):**
+  - Upgraded `PromotionWorkspace.tsx` (`1360px` 3-column layout, `240px` left step nav with full readable labels, 4 colourful promotion type cards, persistent `310px` right `Promotion Summary` with violet reward card & emerald live preview, and persistent `Save Draft` button on every step).
+
+- **R051 Completed (2026-12-17):**
+  - Implemented `CategoryDiscountEvaluator.php` & `resources/js/lib/pricing/categoryDiscount.ts` with shared parity fixtures (`tests/Fixtures/Pricing/category_discount_vectors.json`).
+  - Supports single/multiple category targeting, cycle-safe descendant inheritance (`include_descendants`), explicit category/product/variant exclusions, and duplicate category reward prevention (each line discounted at most once).
+  - Next exact roadmap task: `R052 — Order Discounts and Thresholds`.
+
+- **R051.1 Completed (2026-12-17):**
+  - Removed the hardcoded `949` (`£7.59` from `£9.49`) preview in `PromotionWorkspace.tsx`; now displays `No Targets Selected / Select Products or Categories to Preview` when 0 targets are selected, and computes live previews from actual selected product/variant prices.
+  - Upgraded Step 2 to a dynamic target editor: searchable product cards with SKU, category, variant count, and real prices for Product Promotions; searchable category selector for Category Promotions.
+
+- **R052 Completed (2026-12-17):**
+  - Implemented `OrderDiscountEvaluator.php` & `resources/js/lib/pricing/orderDiscount.ts` with shared parity fixtures (`tests/Fixtures/Pricing/order_discount_vectors.json`).
+  - Separates `original_basket_subtotal_pence`, `qualifying_amount_pence` (`entire_basket` vs `eligible_subtotal`), and `discountable_amount_pence`.
+  - Enforces inclusive spend/quantity boundaries, once-per-order fixed rewards, non-negative line/basket totals, and `UNSUPPORTED_CAPABILITY` rejection for R053 caps.
+  - Next exact roadmap task: `R053 — Discount Caps`.
+
+
+---
+
+## R053 — Discount Caps & Deterministic Reward Limitation (Completed)
+- **Backend:** [PromotionCapEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/PromotionCapEvaluator.php) (`Modules\Business\Services\PromotionCapEvaluator`)
+  - Supports `max_discount_pence` (`null` = unlimited, `0` = zero reward), `max_effective_percentage_bps` (`0..10000`, conservative floor), `max_discounted_quantity` (`cheapest_first` default or `highest_price_first`), non-negative financial safety invariant, and `UNSUPPORTED_CAPABILITY` rejection for R054+ features.
+- **Frontend Parity:** [promotionCap.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/promotionCap.ts) (`evaluatePromotionCaps`)
+- **Shared Parity Vectors & Tests:** [promotion_cap_vectors.json](file:///e:/xampp/htdocs/resturant-pos/tests/Fixtures/Pricing/promotion_cap_vectors.json), [PromotionCapR053Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PromotionCapR053Test.php) (2 tests, 58 assertions passed).
+- **Next Exact Roadmap Task:** `R054 — Scheduled Offers`
+
+
+---
+
+## R054 — Scheduled Promotions, One-Time Date/Time Windows & UK DST Protection (Completed)
+- **Backend Services:**
+  - [LocalScheduleTimeResolver.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/LocalScheduleTimeResolver.php): IANA timezone resolution (`Europe/London`), explicit detection of nonexistent spring-forward DST times (`2027-03-28 01:30` -> `missing_dst_time`) and repeated autumn-back DST times (`2027-10-31 01:30` -> `ambiguous_dst_time` requiring `first`/`second` occurrence).
+  - [PromotionScheduleValidator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/PromotionScheduleValidator.php): Validates `no_time_restriction` and `fixed_date_time_window` (including `whole_day`), rejects `recurring` as `UNSUPPORTED_CAPABILITY` until R055, and computes exact UTC elapsed duration.
+  - [PromotionScheduleStatusResolver.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/PromotionScheduleStatusResolver.php): Enforces `Start <= evaluation_instant < End` (start-inclusive, end-exclusive) and `TRUSTED_TIME_UNAVAILABLE` blocking.
+  - [PromotionScheduleEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/PromotionScheduleEvaluator.php): Integrates schedule evaluation with R052 thresholds, R053 caps, and administrative lifecycle separation (`draft`/`paused` vs `published`).
+- **Frontend Parity:** [promotionSchedule.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/promotionSchedule.ts) (`resolveLocalScheduleTime`, `evaluateScheduledPromotion` — browser-timezone independent via `Intl.DateTimeFormat`).
+- **Shared Parity Vectors & Tests:** [promotion_schedule_vectors.json](file:///e:/xampp/htdocs/resturant-pos/tests/Fixtures/Pricing/promotion_schedule_vectors.json), [PromotionScheduleR054Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PromotionScheduleR054Test.php) (3 tests, 50 assertions passed).
+- **Next Exact Roadmap Task:** `R055 — Recurring Offers and Happy Hours`
+
+
+---
+
+## R055 — Recurring Promotions, Daily Happy Hours, Weekly Schedules & Holiday Exceptions (Completed)
+- **Backend Services:**
+  - [RecurringScheduleValidator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/RecurringScheduleValidator.php): Validates `daily`, `selected_weekdays` (ISO 1..7, non-empty), `holiday_only`, `all_day`, multiple windows, `ends_following_day`, and effective date ranges.
+  - [HolidayCalendarResolver.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/HolidayCalendarResolver.php): Versioned holiday calendar lookup with explicit `CALENDAR_COVERAGE_UNAVAILABLE` protection.
+  - [RecurringScheduleOccurrenceResolver.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/RecurringScheduleOccurrenceResolver.php): Resolves anchor-date occurrences with special date overrides, DST missing/repeated policies, all-day DST durations (23h/25h), and effective-date clipping.
+  - [RecurringPromotionEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/RecurringPromotionEvaluator.php): Deterministic precedence (trusted time → validation → actual-date blackout → yesterday/today union → lifecycle separation → R052/R053 caps).
+  - [NextPromotionOccurrenceResolver.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/NextPromotionOccurrenceResolver.php): Bounded next-occurrence resolver.
+- **Frontend Parity:** [recurringSchedule.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/recurringSchedule.ts) (`evaluateRecurringPromotion`)
+- **Shared Parity Vectors & Tests:** [recurring_schedule_vectors.json](file:///e:/xampp/htdocs/resturant-pos/tests/Fixtures/Pricing/recurring_schedule_vectors.json), [RecurringScheduleR055Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/RecurringScheduleR055Test.php) (2 tests, 26 assertions passed).
+- **Next Exact Roadmap Task:** `R056 — Coupons and Redemption Limits`
+
+
+---
+
+## R056 — Coupon Codes, Redemption Limits & Atomic Reservations (Completed)
+- **Migration:** [2026_12_17_000017_create_coupon_schema_tables.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/database/migrations/2026_12_17_000017_create_coupon_schema_tables.php) (`restaurant_coupons`, `restaurant_coupon_customer_quotas`, `restaurant_coupon_reservations`, `restaurant_first_order_claims`).
+- **Backend Services:**
+  - [CouponCodeNormalizer.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/CouponCodeNormalizer.php): Central normalisation (`trim`, uppercase, `A-Z0-9_-`, max 32 chars) and cryptographically secure code generation.
+  - [CouponEligibilityEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/CouponEligibilityEvaluator.php): Non-mutating preview evaluation (never reserves or mutates counters; enforces `IDENTITY_UNVERIFIED` and `ORDER_HISTORY_UNAVAILABLE`).
+  - [CouponReservationService.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/CouponReservationService.php): Atomic `DB::transaction` with `lockForUpdate()`, idempotency key + request hash conflict detection, last-remaining quota protection, per-customer quota locking, first-order claim protection, `commit()`, `release()`, and `markReconciliationRequired()`.
+- **Frontend Parity:** [coupon.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/coupon.ts) (`normalizeCouponCode`, `checkCouponQuotaPreview`).
+- **Tests:** [CouponR056Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/CouponR056Test.php) (4 tests, 37 assertions passed).
+- **Next Exact Roadmap Task:** `R057 — Buy X Get Y and Bundles`
+
+
+---
+
+## R057 — Buy X Get Y, Cheapest Eligible Item & Promotional Bundles (Completed)
+- **Backend Services:**
+  - [BuyXGetYRewardEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/BuyXGetYRewardEvaluator.php): Deterministic BXGY/BOGO/cheapest-eligible evaluator with separate/overlapping pools, no unit double-counting, paid-extra exclusion, `REWARD_SELECTION_REQUIRED` when reward item is missing, `max_applications` & `max_discount_pence` caps, and combo component exclusion.
+  - [PromotionalBundleEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/PromotionalBundleEvaluator.php): Fixed-price & mix-and-match bundle evaluator with distinct group assignment and bundle price protection (never increases price).
+- **Frontend Parity:** [bxgyBundle.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/bxgyBundle.ts) (`evaluateBuyXGetY`).
+- **Shared Parity Vectors & Tests:** [bxgy_bundle_vectors.json](file:///e:/xampp/htdocs/resturant-pos/tests/Fixtures/Pricing/bxgy_bundle_vectors.json), [BuyXGetYBundleR057Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/BuyXGetYBundleR057Test.php) (1 test, 40 assertions passed).
+- **Next Exact Roadmap Task:** `R058 — Channel and Customer Conditions`
+
+
+---
+
+## R058 — Branch, Terminal, Order Type, Channel, Customer Group & Delivery Conditions (Completed)
+- **Backend Service:** [PromotionContextEvaluator.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/PromotionContextEvaluator.php) (`Modules\Business\Services\PromotionContextEvaluator`)
+  - Evaluates branch, terminal (with branch ownership check), independent sales channel & order type, verified customer identity, customer groups (`any`/`all` + exclusions), verified first-order, and delivery serviceability.
+  - Unknown/unavailable offline identity, membership, order history, or delivery provider evidence is explicitly denied (`IDENTITY_UNVERIFIED`, `MEMBERSHIP_UNVERIFIED`, `ORDER_HISTORY_UNAVAILABLE`, `DELIVERY_ELIGIBILITY_UNAVAILABLE`).
+- **Frontend Parity:** [promotionContext.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/promotionContext.ts) (`evaluatePromotionContext`)
+- **Shared Parity Vectors & Tests:** [promotion_context_vectors.json](file:///e:/xampp/htdocs/resturant-pos/tests/Fixtures/Pricing/promotion_context_vectors.json), [PromotionContextR058Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PromotionContextR058Test.php) (2 tests, 17 assertions passed).
+- **Next Exact Roadmap Task:** `R059 — Stacking and Promotion Precedence`
+
+
+---
+
+## R058.1 — Promotion System Integration Audit & Workspace Correction (Completed)
+- **Capability Matrix (R049–R058):**
+  - `R049` Promotion Schema: **COMPLETE AND VERIFIED**
+  - `R050` Product & Variant Discounts: **COMPLETE AND VERIFIED**
+  - `R051` Category Discounts: **COMPLETE AND VERIFIED**
+  - `R052` Order Discounts & Thresholds: **COMPLETE AND VERIFIED**
+  - `R053` Discount Caps: **COMPLETE AND VERIFIED**
+  - `R054` One-Time Scheduled Offers & UK DST: **COMPLETE AND VERIFIED**
+  - `R055` Recurring Promotions & Holiday Exceptions: **COMPLETE AND VERIFIED**
+  - `R056` Coupons, Quotas & Atomic Reservations: **COMPLETE AND VERIFIED** (backend + `/restaurant/pricing/coupons` UI; production checkout remains blocked by unimplemented order/customer authority)
+  - `R057` Buy X Get Y & Promotional Bundles: **COMPLETE AND VERIFIED**
+  - `R058` Branch, Terminal, Channel, Customer & Delivery Conditions: **COMPLETE AND VERIFIED**
+- **UI Corrections:** Updated [Promotions.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/pages/Pricing/Promotions.tsx) (`Promotions & Offers`) and [PromotionWorkspace.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/components/PromotionWorkspace.tsx) (removed outdated `Draft Only (R051/R052/R057)` labels).
+- **Next Exact Roadmap Task:** `R059 — Stacking and Promotion Precedence`
+
+
+---
+
+## R056.1 — Complete Six-Step Coupon Workspace & Dashboard Correction (Completed)
+- **Six-Step Coupon Workspace:** [CouponWorkspace.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/components/CouponWorkspace.tsx) (`1320px` 3-column layout: 6-step left nav, central scrollable editor, persistent right `Coupon Summary` panel, fixed header & footer, cryptographically secure code generation, linked promotion selector, explicit Unlimited vs 0/integer quota semantics, enforced verified identity, and Edit Draft prepopulation).
+- **Coupons Dashboard & Controller:** [Coupons.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/pages/Pricing/Coupons.tsx) (`Coupons & Redemptions` heading, `View`, `Edit Draft`, `Archive` actions), [CouponController.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Http/Controllers/CouponController.php) (`update` endpoint `PATCH /restaurant/pricing/coupons/{coupon}`).
+- **Build & Browser Verification:** `npm.cmd run build` passed (`✓ built in 4.38s`); `/restaurant/pricing/coupons` verified HTTP `200` with 0 console/network errors.
+- **Next Exact Roadmap Task:** `R059 — Stacking and Promotion Precedence`

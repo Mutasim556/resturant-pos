@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "CASE_A_FAIL",
+      "campaign": { "conditions": { "min_spend_pence": 3000 }, "rewards": { "type": "fixed_order", "amount_pence": 500 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 2999, "quantity": 1 }],
+      "expected_eligible": false,
+      "expected_discount_pence": 0,
+      "expected_subtotal_pence": 2999
+    },
+    {
+      "id": "CASE_A_PASS",
+      "campaign": { "conditions": { "min_spend_pence": 3000 }, "rewards": { "type": "fixed_order", "amount_pence": 500 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 3000, "quantity": 1 }],
+      "expected_eligible": true,
+      "expected_discount_pence": 500,
+      "expected_subtotal_pence": 2500
+    },
+    {
+      "id": "CASE_B_FAIL",
+      "campaign": { "conditions": { "max_spend_pence": 10000 }, "rewards": { "type": "fixed_order", "amount_pence": 500 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 10001, "quantity": 1 }],
+      "expected_eligible": false,
+      "expected_discount_pence": 0,
+      "expected_subtotal_pence": 10001
+    },
+    {
+      "id": "CASE_D_FIXED_ORDER",
+      "campaign": { "conditions": { "min_spend_pence": 3000 }, "rewards": { "type": "fixed_order", "amount_pence": 500 } },
+      "lines": [
+        { "product_id": 1, "base_price_pence": 1000, "quantity": 2 },
+        { "product_id": 2, "base_price_pence": 1000, "quantity": 3 }
+      ],
+      "expected_eligible": true,
+      "expected_discount_pence": 500,
+      "expected_subtotal_pence": 4500
+    },
+    {
+      "id": "CASE_E_PERCENT",
+      "campaign": { "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 5000, "quantity": 1 }],
+      "expected_eligible": true,
+      "expected_discount_pence": 1000,
+      "expected_subtotal_pence": 4000
+    },
+    {
+      "id": "CASE_F_ENTIRE_BASKET_QUALIFIES",
+      "campaign": { "conditions": { "qualifying_basis": "entire_basket", "min_spend_pence": 4000 }, "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [
+        { "product_id": 1, "base_price_pence": 3500, "quantity": 1 },
+        { "product_id": 2, "base_price_pence": 1500, "quantity": 1, "is_excluded": true }
+      ],
+      "expected_eligible": true,
+      "expected_discount_pence": 700,
+      "expected_subtotal_pence": 4300
+    },
+    {
+      "id": "CASE_G_ELIGIBLE_SUBTOTAL_FAILS",
+      "campaign": { "conditions": { "qualifying_basis": "eligible_subtotal", "min_spend_pence": 4000 }, "rewards": { "type": "percentage", "percentage_bps": 2000 } },
+      "lines": [
+        { "product_id": 1, "base_price_pence": 3500, "quantity": 1 },
+        { "product_id": 2, "base_price_pence": 1500, "quantity": 1, "is_excluded": true }
+      ],
+      "expected_eligible": false,
+      "expected_discount_pence": 0,
+      "expected_subtotal_pence": 5000
+    },
+    {
+      "id": "CASE_H_QTY_BOUNDARY",
+      "campaign": { "conditions": { "min_qty": 3, "max_qty": 5 }, "rewards": { "type": "fixed_order", "amount_pence": 200 } },
+      "lines": [{ "product_id": 1, "base_price_pence": 500, "quantity": 3 }],
+      "expected_eligible": true,
+      "expected_discount_pence": 200,
+      "expected_subtotal_pence": 1300
+    },
+    {
+      "id": "CASE_L_NON_NEGATIVE",
+      "campaign": { "rewards": { "type": "fixed_order", "amount_pence": 500 } },
+      "lines": [
+        { "product_id": 1, "base_price_pence": 300, "quantity": 1 },
+        { "product_id": 2, "base_price_pence": 500, "quantity": 1, "is_excluded": true }
+      ],
+      "expected_eligible": true,
+      "expected_discount_pence": 300,
+      "expected_subtotal_pence": 500
+    }
+  ]
+}

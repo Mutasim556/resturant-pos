@@ -243,7 +243,7 @@ Route::middleware(['web', 'auth', 'verified'])->prefix('/restaurant/food-safety'
     Route::post('/nutrition/labels/{label}/approve', [\Modules\Business\Http\Controllers\NutritionController::class, 'approveLabel'])->name('nutrition.labels.approve');
 });
 
-Route::middleware(['auth', 'verified'])->prefix('restaurant/menu-import')->name('restaurant.menu-import.')->group(function (): void {
+Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/menu-import')->name('restaurant.menu-import.')->group(function (): void {
     Route::get('/', [\Modules\Business\Http\Controllers\MenuImportController::class, 'index'])->name('index');
     Route::post('/', [\Modules\Business\Http\Controllers\MenuImportController::class, 'store'])->name('store');
     Route::post('/candidates/{candidate}/correct', [\Modules\Business\Http\Controllers\MenuImportController::class, 'correctCandidate'])->name('candidates.correct');
@@ -253,4 +253,25 @@ Route::middleware(['auth', 'verified'])->prefix('restaurant/menu-import')->name(
     Route::post('/publications/{publication}/rollback', [\Modules\Business\Http\Controllers\MenuImportController::class, 'rollback'])->name('rollback');
     Route::post('/{batch}/archive', [\Modules\Business\Http\Controllers\MenuImportController::class, 'archive'])->name('archive');
     Route::get('/templates/{template}', [\Modules\Business\Http\Controllers\MenuImportController::class, 'downloadTemplate'])->name('template');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/pricing')->name('restaurant.pricing.')->group(function (): void {
+    Route::get('/simulator', [\Modules\Business\Http\Controllers\PricingSimulatorController::class, 'index'])->name('simulator.index');
+    Route::post('/simulator/calculate', [\Modules\Business\Http\Controllers\PricingSimulatorController::class, 'calculate'])->name('simulator.calculate');
+    Route::get('/vat', [\Modules\Business\Http\Controllers\VatManagementController::class, 'index'])->name('vat.index');
+    Route::post('/vat/registration', [\Modules\Business\Http\Controllers\VatManagementController::class, 'saveRegistration'])->name('vat.registration');
+    Route::post('/vat/rates', [\Modules\Business\Http\Controllers\VatManagementController::class, 'storeRate'])->name('vat.rates.store');
+    Route::post('/vat/classifications', [\Modules\Business\Http\Controllers\VatManagementController::class, 'storeClassification'])->name('vat.classifications.store');
+    Route::post('/vat/simulate', [\Modules\Business\Http\Controllers\VatManagementController::class, 'simulate'])->name('vat.simulate');
+    Route::get('/promotions', [\Modules\Business\Http\Controllers\PromotionController::class, 'index'])->name('promotions.index');
+    Route::post('/promotions', [\Modules\Business\Http\Controllers\PromotionController::class, 'store'])->name('promotions.store');
+    Route::post('/promotions/{promotion}/duplicate', [\Modules\Business\Http\Controllers\PromotionController::class, 'duplicate'])->name('promotions.duplicate');
+    Route::post('/promotions/{promotion}/archive', [\Modules\Business\Http\Controllers\PromotionController::class, 'archive'])->name('promotions.archive');
+    Route::post('/promotions/{promotion}/restore', [\Modules\Business\Http\Controllers\PromotionController::class, 'restore'])->name('promotions.restore');
+
+    Route::get('/coupons', [\Modules\Business\Http\Controllers\CouponController::class, 'index'])->name('coupons.index');
+    Route::post('/coupons', [\Modules\Business\Http\Controllers\CouponController::class, 'store'])->name('coupons.store');
+    Route::patch('/coupons/{coupon}', [\Modules\Business\Http\Controllers\CouponController::class, 'update'])->name('coupons.update');
+    Route::post('/coupons/{coupon}/archive', [\Modules\Business\Http\Controllers\CouponController::class, 'archive'])->name('coupons.archive');
+    Route::post('/coupons/{coupon}/restore', [\Modules\Business\Http\Controllers\CouponController::class, 'restore'])->name('coupons.restore');
 });
