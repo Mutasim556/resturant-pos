@@ -16,6 +16,13 @@ interface Props {
         status: string;
         current_version_number: number;
         archived_at?: string | null;
+        versions?: Array<{
+            priority?: number;
+            combination_policy?: string;
+            discount_basis?: string;
+            compatible_promotion_ids?: Array<string | number>;
+            is_structurally_valid?: boolean;
+        }>;
     }>;
     products: Array<{ id: number; name: string; sku: string }>;
     categories: Array<{ id: number; name: string }>;
@@ -77,7 +84,12 @@ export default function Promotions({ promotions, products, categories, branches,
                                         </div>
                                         <span className="text-xs px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10">{p.status}</span>
                                     </div>
-                                    <div className="text-xs text-neutral-500">{p.promotion_type} • Evaluator Ready (R050–R058)</div>
+                                    <div className="text-xs text-neutral-500">
+                                        {p.promotion_type} • Priority {p.versions?.[0]?.priority ?? 100} • {p.versions?.[0]?.combination_policy ?? 'NON_STACKABLE'}
+                                    </div>
+                                    <div className="text-[11px] text-neutral-500">
+                                        Basis: {p.versions?.[0]?.discount_basis ?? 'REMAINING_ELIGIBLE'} • {p.versions?.[0]?.is_structurally_valid ? 'Validated' : 'Needs Validation'}
+                                    </div>
                                 </div>
 
                                 <div className="flex items-center gap-2 pt-2 border-t border-black/10 dark:border-white/10">
@@ -123,6 +135,7 @@ export default function Promotions({ promotions, products, categories, branches,
                 products={products}
                 categories={categories}
                 branches={branches}
+                availablePromotions={promotions.map((p) => ({ id: p.id, code: p.code, internal_name: p.internal_name }))}
             />
         </>
     );

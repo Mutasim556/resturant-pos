@@ -43,8 +43,9 @@ const PROMO_TYPES = [
     { id: 'buy_x_get_y', label: 'Buy X Get Y / Bundle', desc: 'R057 Preview Ready', color: 'from-[#FEF3C7] to-[#F5D477] text-amber-950' },
 ];
 
-export default function PromotionWorkspace({ open, onClose, products, categories, branches, editingPromotion }: Props) {
+export default function PromotionWorkspace({ open, onClose, products, categories, branches, editingPromotion, availablePromotions = [] }: Props) {
     const [step, setStep] = useState(1);
+    const [promoSearch, setPromoSearch] = useState('');
     const [targetSearch, setTargetSearch] = useState('');
     const [targetCatFilter, setTargetCatFilter] = useState('all');
     const latestVersion = editingPromotion?.versions?.[0];
@@ -62,6 +63,10 @@ export default function PromotionWorkspace({ open, onClose, products, categories
         schedules: latestVersion?.schedules ?? { timezone: 'Europe/London', days: [] as string[] },
         priority: latestVersion?.priority ?? 100,
         is_stackable: latestVersion?.is_stackable ?? false,
+        combination_policy: latestVersion?.combination_policy ?? (latestVersion?.is_stackable ? 'STACKABLE' : 'NON_STACKABLE'),
+        discount_basis: latestVersion?.discount_basis ?? 'REMAINING_ELIGIBLE',
+        compatible_promotion_ids: (latestVersion?.compatible_promotion_ids ?? []) as Array<string | number>,
+        stacking_group: latestVersion?.stacking_group ?? '',
         branch_scope: latestVersion?.branch_scope ?? ([] as (string | number)[]),
         channel_scope: latestVersion?.channel_scope ?? (['pos'] as string[]),
     });
@@ -318,13 +323,94 @@ export default function PromotionWorkspace({ open, onClose, products, categories
                                     <h3 className="text-base font-semibold">Step 5 — Limits & Priority</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
-                                            <Label>Maximum Discount Cap (pence)</Label>
-                                            <Input type="number" value={form.data.caps.max_discount_pence ?? ''} onChange={(e) => form.setData('caps', { max_discount_pence: e.target.value ? Number(e.target.value) : null })} />
+                                            <Label>Combination Policy</Label>
+                                            <select
+                                                className="mt-1 w-full rounded-md border border-black/15 dark:border-white/15 bg-white dark:bg-[#171F16] px-3 py-2 text-sm"
+                                                value={form.data.combination_policy}
+                                                onChange={(e) => {
+                                                    const val = e.target.value;
+                                                    form.setData('combination_policy', val);
+                                                    form.setData('is_stackable', val === 'STACKABLE');
+                                                }}
+                                            >
+                                                <option value="NON_STACKABLE">NON_STACKABLE (Default — Best Benefit Wins)</option>
+                                                <option value="STACKABLE">STACKABLE (Explicit Reciprocal Compatibility)</option>
+                                                <option value="EXCLUSIVE">EXCLUSIVE (Blocks All Other Promotions)</option>
+                                            </select>
                                         </div>
                                         <div>
-                                            <Label>Priority</Label>
-                                            <Input type="number" value={form.data.priority} onChange={(e) => form.setData('priority', Number(e.target.value))} />
+                                            <Label>Discount Calculation Basis</Label>
+                                            <select
+                                                className="mt-1 w-full rounded-md border border-black/15 dark:border-white/15 bg-white dark:bg-[#171F16] px-3 py-2 text-sm"
+                                                value={form.data.discount_basis}
+                                                onChange={(e) => form.setData('discount_basis', e.target.value)}
+                                            >
+                                                <option value="REMAINING_ELIGIBLE">REMAINING_ELIGIBLE (After Higher-Priority Discounts)</option>
+                                                <option value="ORIGINAL_ELIGIBLE">ORIGINAL_ELIGIBLE (Pre-Discount Eligible Subtotal)</option>
+                                            </select>
                                         </div>
+                                        <div>
+                                            <Label>Maximum Discount Cap (pence)</Label>
+                                            <Input type="number" min={0} value={form.data.caps.max_discount_pence ?? ''} onChange={(e) => form.setData('caps', { max_discount_pence: e.target.value ? Number(e.target.value) : null })} />
+                                        </div>
+                                        <div>
+                                            <Label>Priority (Higher applies first)</Label>
+                                            <Input type="number" min={0} max={100000} value={form.data.priority} onChange={(e) => form.setData('priority', Number(e.target.value))} />
+                                        </div>
+                                    </div>
+
+                                    {form.data.combination_policy === 'STACKABLE' && (
+                                        <div className="p-4 rounded-xl border border-black/10 dark:border-white/10 space-y-3 bg-black/[0.02] dark:bg-white/[0.02]">
+                                            <div className="flex items-center justify-between">
+                                                <Label className="font-semibold">Compatible Promotions (Reciprocal Required)</Label>
+                                                <span className="text-xs text-neutral-500">Both campaigns must allow each other</span>
+                                            </div>
+                                            <Input
+                                                placeholder="Search compatible promotions..."
+                                                value={promoSearch}
+                                                onChange={(e) => setPromoSearch(e.target.value)}
+                                            />
+                                            <div className="max-h-40 overflow-y-auto space-y-1.5">
+                                                {availablePromotions
+                                                    .filter((ap) => ap.id !== editingPromotion?.id)
+                                                    .filter((ap) =>
+                                                        !promoSearch.trim() ||
+                                                        ap.internal_name.toLowerCase().includes(promoSearch.toLowerCase()) ||
+                                                        ap.code.toLowerCase().includes(promoSearch.toLowerCase())
+                                                    )
+                                                    .map((ap) => {
+                                                        const checked = form.data.compatible_promotion_ids.map(String).includes(String(ap.id));
+                                                        return (
+                                                            <label key={ap.id} className="flex items-center gap-2 text-sm cursor-pointer p-1.5 rounded hover:bg-black/5 dark:hover:bg-white/5">
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={checked}
+                                                                    onChange={(e) => {
+                                                                        const next = e.target.checked
+                                                                            ? [...form.data.compatible_promotion_ids, String(ap.id)]
+                                                                            : form.data.compatible_promotion_ids.filter((id) => String(id) !== String(ap.id));
+                                                                        form.setData('compatible_promotion_ids', next);
+                                                                    }}
+                                                                />
+                                                                <span className="font-mono text-xs text-neutral-500">{ap.code}</span>
+                                                                <span>{ap.internal_name}</span>
+                                                            </label>
+                                                        );
+                                                    })}
+                                                {availablePromotions.filter((ap) => ap.id !== editingPromotion?.id).length === 0 && (
+                                                    <div className="text-xs text-neutral-500">No other promotions available to pair yet.</div>
+                                                )}
+                                            </div>
+                                            {form.data.compatible_promotion_ids.length === 0 && (
+                                                <div className="text-xs text-amber-700 dark:text-amber-300">
+                                                    Warning: STACKABLE is selected, but no compatible promotions are chosen. This campaign will behave as standalone until paired reciprocally.
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    <div className="p-3 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200">
+                                        <strong>Application Order:</strong> Eligible combinations are evaluated deterministically by highest total savings, then highest priority ({form.data.priority}), then stable promotion ID.
                                     </div>
                                 </div>
                             )}
