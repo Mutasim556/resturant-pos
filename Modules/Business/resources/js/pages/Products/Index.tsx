@@ -1,4 +1,5 @@
 import { Head, router, useForm } from '@inertiajs/react';
+import { resolveProductPricePresentation } from '@/lib/pricing/pricePresentation';
 import { motion, AnimatePresence } from 'motion/react';
 import {
     CheckCircle2,
@@ -324,14 +325,10 @@ export default function ProductsIndex({ products, categories, modifierGroups, me
                                         </div>
 
                                         <div className="text-xl font-bold tracking-tight">
-                                            {product.pricing_mode === 'variable' && product.variants?.length > 0
-                                                ? `£${(Math.min(...product.variants.map((v) => v.price_pence)) / 100).toFixed(2)} – £${(Math.max(...product.variants.map((v) => v.price_pence)) / 100).toFixed(2)}`
-                                                : product.base_price_pence !== null
-                                                  ? `£${(product.base_price_pence / 100).toFixed(2)}`
-                                                  : 'Pricing not configured'}
+                                            {resolveProductPricePresentation(product.base_price_pence, product.variants ?? []).display}
                                         </div>
 
-                                        {product.pricing_mode === 'variable' && product.variants?.length > 0 && (
+                                        {(product.variants?.length ?? 0) > 0 && (
                                             <div className="space-y-1.5">
                                                 <div className="flex items-center justify-between text-xs">
                                                     <span className="font-semibold">Available portions</span>

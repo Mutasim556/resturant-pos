@@ -396,3 +396,56 @@ This is a **private restaurant POS and administration application** — there ar
 - **Coupons Dashboard & Controller:** [Coupons.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/pages/Pricing/Coupons.tsx) (`Coupons & Redemptions` heading, `View`, `Edit Draft`, `Archive` actions), [CouponController.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Http/Controllers/CouponController.php) (`update` endpoint `PATCH /restaurant/pricing/coupons/{coupon}`).
 - **Build & Browser Verification:** `npm.cmd run build` passed (`✓ built in 4.38s`); `/restaurant/pricing/coupons` verified HTTP `200` with 0 console/network errors.
 - **Next Exact Roadmap Task:** `R059 — Stacking and Promotion Precedence`
+
+
+---
+
+## R065 — Restaurant POS Workspace (Completed)
+- **Backend & Route:** [PosController.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Http/Controllers/PosController.php) (`GET /restaurant/pos`, `restaurant.pos.index` with `auth` middleware).
+- **Frontend Workspace:** [Workspace.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/pages/Pos/Workspace.tsx) — Three-panel touchscreen layout (left category rail, centre product catalogue, right current-selection panel with fixed summary & action footer), independent scrolling, responsive mobile cart drawer, keyboard shortcuts (`F2`, `F4`, `Esc`), cashier lock overlay, and `ONLINE` connectivity indicator.
+- **Sidebar:** Added `Restaurant POS` (`/restaurant/pos`) in [app-sidebar.tsx](file:///e:/xampp/htdocs/resturant-pos/resources/js/components/app-sidebar.tsx).
+- **Tests:** [PosWorkspaceR065Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PosWorkspaceR065Test.php) (2 tests passed).
+- **Next Exact Roadmap Task:** `R066 — Search and Quick Actions`
+
+
+### Option B Gate Distinction (Recorded 2026-12-20)
+- **Phase 05 Development Readiness:** `PASS` (technical pricing/VAT/promotion parity & POS workspace verified in isolated dev environment).
+- **Phase 05 Production Readiness:** `BLOCKED` (awaiting business owner approvals B01–B16, accountant approvals A01–A08, and post-approval verification E09).
+- **R065 Development Acceptance:** `READY FOR REVIEW`
+
+
+---
+
+## R066 — Search & Quick Actions (Completed)
+- **Migration:** [2026_12_20_000018_create_pos_favourites_table.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/database/migrations/2026_12_20_000018_create_pos_favourites_table.php) (`restaurant_pos_favourites`).
+- **Backend:** [PosController.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Http/Controllers/PosController.php) (`toggleFavourite`, `lookupBarcode` preserving leading zeros & rejecting sold-out/unknown/ambiguous barcodes).
+- **Frontend:** [Workspace.tsx](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/resources/js/pages/Pos/Workspace.tsx) (`F2` unified product/SKU/variant search, `F3` barcode scan, `F4` favourites tab + star toggles, sold-out & allergen information modal).
+- **Tests:** [PosSearchQuickActionsR066Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PosSearchQuickActionsR066Test.php) (2 tests passed).
+- **Next Exact Roadmap Task:** `R067 — Cart and Modifiers`
+
+
+---
+
+## R067 — Cart & Modifiers (Completed)
+- **Migration:** [2026_12_20_000019_create_pos_draft_carts_table.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/database/migrations/2026_12_20_000019_create_pos_draft_carts_table.php) (`restaurant_pos_draft_carts` with optimistic concurrency `version` and operator/business scope).
+- **Backend:** [PosController.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Http/Controllers/PosController.php) (`saveDraftCart`, `clearDraftCart`, and `draftCart` recovery in `index`), routes in [web.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/routes/web.php).
+- **Tests:** [PosCartModifiersR067Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PosCartModifiersR067Test.php) (2 tests passed).
+- **Next Exact Roadmap Task:** `R068 — Order Context`
+
+
+---
+
+## R068 — Order Context (Completed)
+- **Migration:** [2026_12_20_000020_add_order_context_to_pos_draft_carts.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/database/migrations/2026_12_20_000020_add_order_context_to_pos_draft_carts.php) (`order_context_json` on `restaurant_pos_draft_carts`).
+- **Backend:** [PosController.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Http/Controllers/PosController.php) (`saveOrderContext` with `dine_in`, `takeaway`, `collection`, `telephone`, `delivery`, channel/fulfilment distinction, data minimisation, cart preservation, and optimistic concurrency `expected_version`), route `POST /restaurant/pos/cart/context` in [web.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/routes/web.php).
+- **Tests:** [PosOrderContextR068Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/PosOrderContextR068Test.php) (1 test, 18 assertions passed).
+- **Next Exact Roadmap Task:** `R069 — Pricing Preview`
+
+
+---
+
+## R034.3 — Product Price Presentation & Variant Availability Correction (Completed)
+- **Backend Service:** [ProductPricePresentationResolver.php](file:///e:/xampp/htdocs/resturant-pos/Modules/Business/app/Services/ProductPricePresentationResolver.php) (`Modules\Business\Services\ProductPricePresentationResolver`)
+  - Resolves variant price ranges (`£4.79–£16.49`), single variant prices (`£4.79`), identical variant prices (`£4.99` without `£4.99–£4.99`), `Price not configured` for null/unpriced items, and `Free` for intentionally free items.
+- **Frontend Parity:** [pricePresentation.ts](file:///e:/xampp/htdocs/resturant-pos/resources/js/lib/pricing/pricePresentation.ts) (`resolveProductPricePresentation`, `formatGbpPence`).
+- **Tests:** [ProductPricePresentationR034_3Test.php](file:///e:/xampp/htdocs/resturant-pos/tests/Feature/ProductPricePresentationR034_3Test.php) (1 test, 8 assertions passed).

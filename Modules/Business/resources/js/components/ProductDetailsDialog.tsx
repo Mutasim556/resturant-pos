@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
+import { resolveProductPricePresentation } from '@/lib/pricing/pricePresentation';
 import {
     CheckCircle2,
     Layers,
@@ -108,8 +109,8 @@ export function ProductDetailsDialog({ product, open, onOpenChange, onEdit, onDe
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         <ColorfulMetricCard title="Total Variants" value={variants.length} icon={Layers} variant="sage" />
                         <ColorfulMetricCard title="Available Variants" value={availableCount} icon={CheckCircle2} variant="emerald" />
-                        <ColorfulMetricCard title="Min Price (pence)" value={minPrice} icon={Tag} variant="blue" />
-                        <ColorfulMetricCard title="Max Price (pence)" value={maxPrice} icon={Package} variant="violet" />
+                        <ColorfulMetricCard title="Minimum Price" value={resolveProductPricePresentation(product.base_price_pence, variants).min_display} animated={false} icon={Tag} variant="blue" />
+                        <ColorfulMetricCard title="Maximum Price" value={resolveProductPricePresentation(product.base_price_pence, variants).max_display} animated={false} icon={Package} variant="violet" />
                     </div>
 
                     {/* Tabs */}

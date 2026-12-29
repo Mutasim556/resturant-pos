@@ -263,13 +263,18 @@ Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/pricing')->na
     // Manual Discounts & Supervisor Approval (R060)
     Route::get('/manual-discounts', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'index'])->name('manual-discounts.index');
     Route::post('/manual-discounts/policies', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'storePolicy'])->name('manual-discounts.policies.store');
+    Route::put('/manual-discounts/policies/{policy}', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'updatePolicy'])->name('manual-discounts.policies.update');
     Route::post('/manual-discounts/policies/{policy}/activate', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'activatePolicy'])->name('manual-discounts.policies.activate');
+    Route::post('/manual-discounts/policies/{policy}/deactivate', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'deactivatePolicy'])->name('manual-discounts.policies.deactivate');
     Route::post('/manual-discounts/policies/{policy}/archive', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'archivePolicy'])->name('manual-discounts.policies.archive');
+    Route::delete('/manual-discounts/policies/{policy}', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'destroyPolicy'])->name('manual-discounts.policies.destroy');
     Route::post('/manual-discounts/requests', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'requestDiscount'])->name('manual-discounts.requests.store');
     Route::post('/manual-discounts/requests/{discountRequest}/approve', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'approveRequest'])->name('manual-discounts.requests.approve');
     Route::post('/manual-discounts/requests/{discountRequest}/deny', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'denyRequest'])->name('manual-discounts.requests.deny');
     Route::post('/manual-discounts/requests/{discountRequest}/apply', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'applyRequest'])->name('manual-discounts.requests.apply');
     Route::post('/manual-discounts/requests/{discountRequest}/cancel', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'cancelRequest'])->name('manual-discounts.requests.cancel');
+    Route::post('/manual-discounts/reasons', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'storeReason'])->name('manual-discounts.reasons.store');
+    Route::post('/manual-discounts/reasons/{reason}/toggle', [\Modules\Business\Http\Controllers\ManualDiscountController::class, 'toggleReason'])->name('manual-discounts.reasons.toggle');
 
     // Offline Promotion Policy & Quota Grants (R061)
     Route::get('/offline-promotions', [\Modules\Business\Http\Controllers\OfflinePromotionController::class, 'index'])->name('offline-promotions.index');
@@ -295,4 +300,195 @@ Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant/pricing')->na
     Route::patch('/coupons/{coupon}', [\Modules\Business\Http\Controllers\CouponController::class, 'update'])->name('coupons.update');
     Route::post('/coupons/{coupon}/archive', [\Modules\Business\Http\Controllers\CouponController::class, 'archive'])->name('coupons.archive');
     Route::post('/coupons/{coupon}/restore', [\Modules\Business\Http\Controllers\CouponController::class, 'restore'])->name('coupons.restore');
+});
+
+Route::middleware(['web', 'auth', 'verified'])->prefix('restaurant')->name('restaurant.')->group(function () {
+    Route::get('/pos', [\Modules\Business\Http\Controllers\PosController::class, 'index'])->name('pos.index');
+    Route::post('/pos/favourites/toggle', [\Modules\Business\Http\Controllers\PosController::class, 'toggleFavourite'])->name('pos.favourites.toggle');
+    Route::get('/pos/barcode', [\Modules\Business\Http\Controllers\PosController::class, 'lookupBarcode'])->name('pos.barcode');
+    Route::post('/pos/cart/save', [\Modules\Business\Http\Controllers\PosController::class, 'saveDraftCart'])->name('pos.cart.save');
+    Route::post('/pos/cart/hold', [\Modules\Business\Http\Controllers\PosController::class, 'holdDraftCart'])->name('pos.cart.hold');
+    Route::get('/pos/held-carts', [\Modules\Business\Http\Controllers\PosController::class, 'listHeldCarts'])->name('pos.held-carts.index');
+    Route::post('/pos/held-carts/{draftUid}/resume', [\Modules\Business\Http\Controllers\PosController::class, 'resumeHeldCart'])->name('pos.held-carts.resume');
+    Route::post('/pos/held-carts/{draftUid}/transfer', [\Modules\Business\Http\Controllers\PosController::class, 'transferHeldCart'])->name('pos.held-carts.transfer');
+    Route::post('/pos/held-carts/{draftUid}/release', [\Modules\Business\Http\Controllers\PosController::class, 'releaseHeldCartLease'])->name('pos.held-carts.release');
+    Route::post('/pos/held-carts/{draftUid}/reprice-preview', [\Modules\Business\Http\Controllers\PosController::class, 'repriceHeldCartPreview'])->name('pos.held-carts.reprice-preview');
+    Route::post('/pos/held-carts/{draftUid}/reprice-confirm', [\Modules\Business\Http\Controllers\PosController::class, 'repriceHeldCartConfirm'])->name('pos.held-carts.reprice-confirm');
+    Route::get('/pos/recovery', [\Modules\Business\Http\Controllers\PosController::class, 'recoveryIndex'])->name('pos.recovery.index');
+    Route::post('/pos/recovery/{draftUid}/restore', [\Modules\Business\Http\Controllers\PosController::class, 'recoveryRestore'])->name('pos.recovery.restore');
+    Route::post('/pos/recovery/{draftUid}/discard', [\Modules\Business\Http\Controllers\PosController::class, 'recoveryDiscard'])->name('pos.recovery.discard');
+    Route::post('/pos/recovery/reconcile', [\Modules\Business\Http\Controllers\PosController::class, 'recoveryReconcile'])->name('pos.recovery.reconcile');
+    Route::post('/pos/order-numbering/allocate', [\Modules\Business\Http\Controllers\PosController::class, 'allocateOrderNumber'])->name('pos.order-numbering.allocate');
+    Route::get('/pos/order-numbering/{orderUlid}/identity', [\Modules\Business\Http\Controllers\PosController::class, 'orderIdentity'])->name('pos.order-numbering.identity');
+    Route::post('/pos/order-numbering/{orderUlid}/reprint-preview', [\Modules\Business\Http\Controllers\PosController::class, 'orderReprintPreview'])->name('pos.order-numbering.reprint-preview');
+    Route::post('/pos/orders/accept', [\Modules\Business\Http\Controllers\PosController::class, 'acceptOrder'])->name('pos.orders.accept');
+    Route::get('/pos/orders/{orderUlid}/acceptance', [\Modules\Business\Http\Controllers\PosController::class, 'orderAcceptanceDetails'])->name('pos.orders.acceptance');
+    Route::post('/pos/orders/{orderUlid}/amendments', [\Modules\Business\Http\Controllers\PosController::class, 'storeOrderAmendment'])->name('pos.orders.amendments.store');
+    Route::post('/pos/orders/{orderUlid}/reversals', [\Modules\Business\Http\Controllers\PosController::class, 'storeOrderReversal'])->name('pos.orders.reversals.store');
+    Route::get('/pos/orders/{orderUlid}/modifications', [\Modules\Business\Http\Controllers\PosController::class, 'orderModifications'])->name('pos.orders.modifications.index');
+    Route::get('/pos/tenders', [\Modules\Business\Http\Controllers\PosController::class, 'tendersIndex'])->name('pos.tenders.index');
+    Route::post('/pos/orders/{orderUlid}/payment-attempts', [\Modules\Business\Http\Controllers\PosController::class, 'storePaymentAttempt'])->name('pos.orders.payment-attempts.store');
+    Route::get('/pos/orders/{orderUlid}/payment-attempts', [\Modules\Business\Http\Controllers\PosController::class, 'orderPaymentAttempts'])->name('pos.orders.payment-attempts.index');
+    Route::get('/pos/cash-shifts/current', [\Modules\Business\Http\Controllers\PosController::class, 'currentCashShift'])->name('pos.cash-shifts.current');
+    Route::post('/pos/cash-shifts/open', [\Modules\Business\Http\Controllers\PosController::class, 'openCashShift'])->name('pos.cash-shifts.open');
+    Route::post('/pos/cash-shifts/{shiftUlid}/lock', [\Modules\Business\Http\Controllers\PosController::class, 'lockCashShift'])->name('pos.cash-shifts.lock');
+    Route::post('/pos/cash-shifts/{shiftUlid}/close', [\Modules\Business\Http\Controllers\PosController::class, 'closeCashShift'])->name('pos.cash-shifts.close');
+    Route::post('/pos/orders/{orderUlid}/cash-checkout', [\Modules\Business\Http\Controllers\PosController::class, 'cashCheckout'])->name('pos.orders.cash-checkout');
+    Route::get('/pos/orders/{orderUlid}/cash-checkout', [\Modules\Business\Http\Controllers\PosController::class, 'cashCheckoutDetails'])->name('pos.orders.cash-checkout.details');
+    Route::get('/pos/payments/card-discovery', [\Modules\Business\Http\Controllers\PosController::class, 'cardDiscoveryIndex'])->name('pos.payments.card-discovery');
+    Route::put('/pos/payments/card-discovery/{profile}', [\Modules\Business\Http\Controllers\PosController::class, 'cardDiscoveryUpdate'])->name('pos.payments.card-discovery.update');
+    Route::post('/pos/payments/card-discovery/{profile}/evaluate-gate', [\Modules\Business\Http\Controllers\PosController::class, 'cardDiscoveryEvaluateGate'])->name('pos.payments.card-discovery.evaluate-gate');
+    Route::post('/pos/payments/card/{attempt}/authorize', [\Modules\Business\Http\Controllers\PosController::class, 'cardAuthorize'])->name('pos.payments.card.authorize');
+    Route::post('/pos/payments/card/{attempt}/capture', [\Modules\Business\Http\Controllers\PosController::class, 'cardCapture'])->name('pos.payments.card.capture');
+    Route::post('/pos/payments/card/{attempt}/simulate-outcome', [\Modules\Business\Http\Controllers\PosController::class, 'cardSimulateOutcome'])->name('pos.payments.card.simulate-outcome');
+    Route::post('/pos/payments/card/webhooks', [\Modules\Business\Http\Controllers\PosController::class, 'cardWebhook'])->name('pos.payments.card.webhooks');
+    Route::get('/pos/payments/offline-cash/queue', [\Modules\Business\Http\Controllers\PosController::class, 'offlineCashQueue'])->name('pos.payments.offline-cash.queue');
+    Route::post('/pos/payments/offline-cash/journal', [\Modules\Business\Http\Controllers\PosController::class, 'offlineCashJournal'])->name('pos.payments.offline-cash.journal');
+    Route::post('/pos/payments/offline-cash/{journal}/reconcile', [\Modules\Business\Http\Controllers\PosController::class, 'offlineCashReconcile'])->name('pos.payments.offline-cash.reconcile');
+    Route::get('/pos/payments/offline-card/queue', [\Modules\Business\Http\Controllers\PosController::class, 'offlineCardQueue'])->name('pos.payments.offline-card.queue');
+    Route::post('/pos/payments/offline-card/defer', [\Modules\Business\Http\Controllers\PosController::class, 'offlineCardDefer'])->name('pos.payments.offline-card.defer');
+    Route::post('/pos/payments/offline-card/{record}/resolve', [\Modules\Business\Http\Controllers\PosController::class, 'offlineCardResolve'])->name('pos.payments.offline-card.resolve');
+    Route::get('/pos/orders/{order}/split-tenders', [\Modules\Business\Http\Controllers\PosController::class, 'splitTendersIndex'])->name('pos.orders.split-tenders.index');
+    Route::post('/pos/orders/{order}/split-tenders/legs', [\Modules\Business\Http\Controllers\PosController::class, 'splitTendersAddLeg'])->name('pos.orders.split-tenders.legs');
+    Route::post('/pos/orders/{order}/split-tenders/legs/{leg}/retry', [\Modules\Business\Http\Controllers\PosController::class, 'splitTendersRetryLeg'])->name('pos.orders.split-tenders.retry');
+    Route::post('/pos/orders/{order}/split-tenders/finalize', [\Modules\Business\Http\Controllers\PosController::class, 'splitTendersFinalize'])->name('pos.orders.split-tenders.finalize');
+    Route::get('/pos/orders/{order}/refunds', [\Modules\Business\Http\Controllers\PosController::class, 'orderRefundsIndex'])->name('pos.orders.refunds.index');
+    Route::post('/pos/orders/{order}/refunds', [\Modules\Business\Http\Controllers\PosController::class, 'orderRefundsStore'])->name('pos.orders.refunds.store');
+    Route::post('/pos/orders/{order}/refunds/{refund}/reconcile', [\Modules\Business\Http\Controllers\PosController::class, 'orderRefundsReconcile'])->name('pos.orders.refunds.reconcile');
+    Route::get('/pos/cash-shifts/{shift}/drawer-operations', [\Modules\Business\Http\Controllers\PosController::class, 'drawerOperationsIndex'])->name('pos.cash-shifts.drawer-operations.index');
+    Route::post('/pos/cash-shifts/{shift}/drawer-operations', [\Modules\Business\Http\Controllers\PosController::class, 'drawerOperationsStore'])->name('pos.cash-shifts.drawer-operations.store');
+    Route::get('/pos/cash-shifts/{shift}/z-report', [\Modules\Business\Http\Controllers\PosController::class, 'shiftZReportShow'])->name('pos.cash-shifts.z-report.show');
+    Route::post('/pos/cash-shifts/{shift}/z-report/lock', [\Modules\Business\Http\Controllers\PosController::class, 'shiftZReportLock'])->name('pos.cash-shifts.z-report.lock');
+    Route::get('/pos/orders/{order}/receipt', [\Modules\Business\Http\Controllers\PosController::class, 'orderReceiptShow'])->name('pos.orders.receipt.show');
+    Route::post('/pos/orders/{order}/receipts/reprint', [\Modules\Business\Http\Controllers\PosController::class, 'orderReceiptReprint'])->name('pos.orders.receipts.reprint');
+    Route::get('/pos/print-bridge/printers', [\Modules\Business\Http\Controllers\PosController::class, 'printBridgePrinters'])->name('pos.print-bridge.printers');
+    Route::put('/pos/print-bridge/printers/{assignment}', [\Modules\Business\Http\Controllers\PosController::class, 'printBridgeUpsertPrinter'])->name('pos.print-bridge.printers.upsert');
+    Route::post('/pos/print-bridge/jobs', [\Modules\Business\Http\Controllers\PosController::class, 'printBridgeDispatchJob'])->name('pos.print-bridge.jobs.store');
+    Route::post('/pos/print-bridge/jobs/{job}/retry', [\Modules\Business\Http\Controllers\PosController::class, 'printBridgeRetryJob'])->name('pos.print-bridge.jobs.retry');
+    Route::post('/pos/print-bridge/jobs/{job}/reconcile-unknown', [\Modules\Business\Http\Controllers\PosController::class, 'printBridgeReconcileUnknown'])->name('pos.print-bridge.jobs.reconcile-unknown');
+    Route::post('/pos/print-bridge/drawer-kick', [\Modules\Business\Http\Controllers\PosController::class, 'printBridgeDrawerKick'])->name('pos.print-bridge.drawer-kick');
+    Route::get('/pos/payments/reconciliation/runs', [\Modules\Business\Http\Controllers\PosController::class, 'reconciliationRunsIndex'])->name('pos.payments.reconciliation.runs');
+    Route::post('/pos/payments/reconciliation/verify', [\Modules\Business\Http\Controllers\PosController::class, 'reconciliationVerify'])->name('pos.payments.reconciliation.verify');
+    Route::get('/pos/orders/history', [\Modules\Business\Http\Controllers\PosController::class, 'orderHistory'])->name('pos.orders.history');
+    Route::get('/pos/orders/last-receipt', [\Modules\Business\Http\Controllers\PosController::class, 'lastReceipt'])->name('pos.orders.last-receipt');
+    Route::get('/kitchen/stations', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStationsIndex'])->name('kitchen.stations.index');
+    Route::post('/kitchen/stations', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStationsStore'])->name('kitchen.stations.store');
+    Route::put('/kitchen/stations/{station}', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStationsUpdate'])->name('kitchen.stations.update');
+    Route::post('/kitchen/stations/{station}/archive', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStationsArchive'])->name('kitchen.stations.archive');
+    Route::post('/kitchen/stations/dry-run-route', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStationsDryRunRoute'])->name('kitchen.stations.dry-run-route');
+    Route::get('/orders/{order}/kitchen-tasks', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenTasksIndex'])->name('orders.kitchen-tasks.index');
+    Route::post('/orders/{order}/kitchen-tasks/generate', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenTasksGenerate'])->name('orders.kitchen-tasks.generate');
+    Route::get('/kitchen/workflow', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenWorkflowIndex'])->name('kitchen.workflow.index');
+    Route::post('/kitchen/tasks/{task}/transition', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenTaskTransition'])->name('kitchen.tasks.transition');
+    Route::post('/kitchen/tasks/{task}/item-completion', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenTaskItemCompletion'])->name('kitchen.tasks.item-completion');
+    Route::post('/kitchen/tasks/{task}/recall', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenTaskRecall'])->name('kitchen.tasks.recall');
+    Route::get('/kitchen/kds', [\Modules\Business\Http\Controllers\PosController::class, 'kdsDisplay'])->name('kitchen.kds');
+    Route::get('/kitchen/kds/data', [\Modules\Business\Http\Controllers\PosController::class, 'kdsData'])->name('kitchen.kds.data');
+    Route::get('/kitchen/expediter', [\Modules\Business\Http\Controllers\PosController::class, 'expediterIndex'])->name('kitchen.expediter.index');
+    Route::post('/kitchen/expediter/orders/{order}/mark-ready', [\Modules\Business\Http\Controllers\PosController::class, 'expediterMarkReady'])->name('kitchen.expediter.mark-ready');
+    Route::get('/kitchen/queue/ordered', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenQueueOrdered'])->name('kitchen.queue.ordered');
+    Route::post('/kitchen/tasks/{task}/priority-override', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenTaskPriorityOverride'])->name('kitchen.tasks.priority-override');
+    Route::post('/kitchen/wait-time/estimate', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenWaitTimeEstimate'])->name('kitchen.wait-time.estimate');
+    Route::get('/kitchen/wait-time/history', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenWaitTimeHistory'])->name('kitchen.wait-time.history');
+    Route::get('/kitchen/calibration/summary', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenCalibrationSummary'])->name('kitchen.calibration.summary');
+    Route::post('/kitchen/calibration/observations', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenCalibrationObservation'])->name('kitchen.calibration.observations');
+    Route::post('/kitchen/calibration/proposals', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenCalibrationProposal'])->name('kitchen.calibration.proposals');
+    Route::post('/kitchen/calibration/proposals/{proposal}/approve', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenCalibrationApprove'])->name('kitchen.calibration.approve');
+    Route::get('/kitchen/eta-board', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenEtaBoard'])->name('kitchen.eta-board');
+    Route::post('/kitchen/orders/{order}/eta-notify', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenEtaNotify'])->name('kitchen.eta-notify');
+    Route::post('/kitchen/orders/{order}/flag-delay', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenFlagDelay'])->name('kitchen.flag-delay');
+    Route::get('/kitchen/stress/runs', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStressRuns'])->name('kitchen.stress.runs');
+    Route::post('/kitchen/stress/verify', [\Modules\Business\Http\Controllers\PosController::class, 'kitchenStressVerify'])->name('kitchen.stress.verify');
+
+    Route::get('/dine-in/floor', [\Modules\Business\Http\Controllers\PosController::class, 'dineInFloor'])->name('dine-in.floor');
+    Route::get('/dine-in/floor/state', [\Modules\Business\Http\Controllers\PosController::class, 'dineInFloorState'])->name('dine-in.floor.state');
+    Route::post('/dine-in/tables/{table}/seat', [\Modules\Business\Http\Controllers\PosController::class, 'dineInSeatTable'])->name('dine-in.tables.seat');
+    Route::post('/dine-in/tables/merge', [\Modules\Business\Http\Controllers\PosController::class, 'dineInMergeTables'])->name('dine-in.tables.merge');
+    Route::post('/dine-in/tables/{table}/transfer', [\Modules\Business\Http\Controllers\PosController::class, 'dineInTransferTable'])->name('dine-in.tables.transfer');
+    Route::post('/dine-in/tables/{table}/assign-server', [\Modules\Business\Http\Controllers\PosController::class, 'dineInAssignServer'])->name('dine-in.tables.assign-server');
+    Route::post('/dine-in/tables/{table}/status', [\Modules\Business\Http\Controllers\PosController::class, 'dineInUpdateTableStatus'])->name('dine-in.tables.status');
+
+    Route::get('/dine-in/reservations', [\Modules\Business\Http\Controllers\PosController::class, 'dineInReservations'])->name('dine-in.reservations');
+    Route::get('/dine-in/reservations/state', [\Modules\Business\Http\Controllers\PosController::class, 'dineInReservationsState'])->name('dine-in.reservations.state');
+    Route::post('/dine-in/reservations', [\Modules\Business\Http\Controllers\PosController::class, 'dineInCreateReservation'])->name('dine-in.reservations.create');
+    Route::post('/dine-in/reservations/{reservation}/seat', [\Modules\Business\Http\Controllers\PosController::class, 'dineInSeatReservation'])->name('dine-in.reservations.seat');
+    Route::post('/dine-in/reservations/{reservation}/cancel', [\Modules\Business\Http\Controllers\PosController::class, 'dineInCancelReservation'])->name('dine-in.reservations.cancel');
+    Route::post('/dine-in/reservations/{reservation}/no-show', [\Modules\Business\Http\Controllers\PosController::class, 'dineInNoShowReservation'])->name('dine-in.reservations.no-show');
+
+    Route::get('/dine-in/waitlist', [\Modules\Business\Http\Controllers\PosController::class, 'dineInWaitlist'])->name('dine-in.waitlist');
+    Route::get('/dine-in/waitlist/state', [\Modules\Business\Http\Controllers\PosController::class, 'dineInWaitlistState'])->name('dine-in.waitlist.state');
+    Route::post('/dine-in/waitlist', [\Modules\Business\Http\Controllers\PosController::class, 'dineInJoinWaitlist'])->name('dine-in.waitlist.join');
+    Route::post('/dine-in/waitlist/{entry}/notify', [\Modules\Business\Http\Controllers\PosController::class, 'dineInNotifyWaitlist'])->name('dine-in.waitlist.notify');
+    Route::post('/dine-in/waitlist/{entry}/seat', [\Modules\Business\Http\Controllers\PosController::class, 'dineInSeatWaitlist'])->name('dine-in.waitlist.seat');
+    Route::post('/dine-in/waitlist/{entry}/expire', [\Modules\Business\Http\Controllers\PosController::class, 'dineInExpireWaitlist'])->name('dine-in.waitlist.expire');
+    Route::post('/dine-in/waitlist/{entry}/cancel', [\Modules\Business\Http\Controllers\PosController::class, 'dineInCancelWaitlist'])->name('dine-in.waitlist.cancel');
+
+    Route::get('/takeaway/pickups', [\Modules\Business\Http\Controllers\PosController::class, 'takeawayPickups'])->name('takeaway.pickups');
+    Route::get('/takeaway/pickups/state', [\Modules\Business\Http\Controllers\PosController::class, 'takeawayPickupsState'])->name('takeaway.pickups.state');
+    Route::post('/takeaway/pickups', [\Modules\Business\Http\Controllers\PosController::class, 'takeawayBookPickup'])->name('takeaway.pickups.book');
+    Route::post('/takeaway/pickups/{pickup}/handoff', [\Modules\Business\Http\Controllers\PosController::class, 'takeawayHandoffPickup'])->name('takeaway.pickups.handoff');
+    Route::post('/takeaway/pickups/{pickup}/unclaimed', [\Modules\Business\Http\Controllers\PosController::class, 'takeawayUnclaimedPickup'])->name('takeaway.pickups.unclaimed');
+
+    Route::get('/delivery/zones', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryZones'])->name('delivery.zones');
+    Route::get('/delivery/zones/state', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryZonesState'])->name('delivery.zones.state');
+    Route::post('/delivery/zones', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryCreateZone'])->name('delivery.zones.create');
+    Route::put('/delivery/zones/{zone}', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryUpdateZone'])->name('delivery.zones.update');
+    Route::put('/delivery/settings', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryUpdateSettings'])->name('delivery.settings.update');
+    Route::post('/delivery/eligibility/dry-run', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryEligibilityDryRun'])->name('delivery.eligibility.dry-run');
+
+    Route::get('/delivery/dispatches', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryDispatches'])->name('delivery.dispatches');
+    Route::get('/delivery/dispatches/state', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryDispatchesState'])->name('delivery.dispatches.state');
+    Route::post('/delivery/dispatches', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryAssignDispatch'])->name('delivery.dispatches.assign');
+    Route::post('/delivery/dispatches/{dispatch}/pickup', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryPickupDispatch'])->name('delivery.dispatches.pickup');
+    Route::post('/delivery/dispatches/{dispatch}/deliver', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryDeliverDispatch'])->name('delivery.dispatches.deliver');
+    Route::post('/delivery/dispatches/{dispatch}/fail', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryFailDispatch'])->name('delivery.dispatches.fail');
+    Route::post('/delivery/dispatches/{dispatch}/reassign', [\Modules\Business\Http\Controllers\PosController::class, 'deliveryReassignDispatch'])->name('delivery.dispatches.reassign');
+
+    Route::get('/channels/isolation', [\Modules\Business\Http\Controllers\PosController::class, 'channelIsolationSuite'])->name('channels.isolation');
+    Route::get('/channels/isolation/runs', [\Modules\Business\Http\Controllers\PosController::class, 'channelIsolationRuns'])->name('channels.isolation.runs');
+    Route::post('/channels/isolation/verify', [\Modules\Business\Http\Controllers\PosController::class, 'channelIsolationVerify'])->name('channels.isolation.verify');
+
+    Route::get('/promotions/vouchers', [\Modules\Business\Http\Controllers\PosController::class, 'loyaltyVouchers'])->name('promotions.vouchers');
+    Route::get('/promotions/vouchers/state', [\Modules\Business\Http\Controllers\PosController::class, 'loyaltyVouchersState'])->name('promotions.vouchers.state');
+    Route::post('/promotions/vouchers', [\Modules\Business\Http\Controllers\PosController::class, 'createVoucher'])->name('promotions.vouchers.create');
+    Route::post('/promotions/vouchers/dry-run', [\Modules\Business\Http\Controllers\PosController::class, 'dryRunVoucher'])->name('promotions.vouchers.dry-run');
+    Route::post('/promotions/vouchers/{voucher}/redeem', [\Modules\Business\Http\Controllers\PosController::class, 'redeemVoucher'])->name('promotions.vouchers.redeem');
+    Route::post('/promotions/vouchers/{voucher}/revoke', [\Modules\Business\Http\Controllers\PosController::class, 'revokeVoucher'])->name('promotions.vouchers.revoke');
+
+    Route::get('/storefront/verification', [\Modules\Business\Http\Controllers\PosController::class, 'storefrontVerificationSuite'])->name('storefront.verification');
+    Route::get('/storefront/verification/runs', [\Modules\Business\Http\Controllers\PosController::class, 'storefrontVerificationRuns'])->name('storefront.verification.runs');
+    Route::post('/storefront/verification/verify', [\Modules\Business\Http\Controllers\PosController::class, 'storefrontVerificationVerify'])->name('storefront.verification.verify');
+
+    Route::get('/inventory/ledger', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryLedger'])->name('inventory.ledger');
+    Route::get('/inventory/ledger/state', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryLedgerState'])->name('inventory.ledger.state');
+    Route::post('/inventory/ingredients', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryCreateIngredient'])->name('inventory.ingredients.create');
+    Route::post('/inventory/ledger/entries', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryRecordEntry'])->name('inventory.ledger.entries');
+
+    Route::get('/inventory/recipes', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryRecipes'])->name('inventory.recipes');
+    Route::get('/inventory/recipes/state', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryRecipesState'])->name('inventory.recipes.state');
+    Route::post('/inventory/recipes', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryCreateRecipe'])->name('inventory.recipes.create');
+    Route::put('/inventory/recipes/{bom}', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryUpdateRecipe'])->name('inventory.recipes.update');
+    Route::post('/inventory/recipes/{bom}/dry-run', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryDryRunRecipe'])->name('inventory.recipes.dry-run');
+
+    Route::get('/inventory/purchase-orders', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryPurchaseOrders'])->name('inventory.po');
+    Route::get('/inventory/purchase-orders/state', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryPurchaseOrdersState'])->name('inventory.po.state');
+    Route::post('/inventory/purchase-orders', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryCreatePo'])->name('inventory.po.create');
+    Route::post('/inventory/purchase-orders/{po}/submit', [\Modules\Business\Http\Controllers\PosController::class, 'inventorySubmitPo'])->name('inventory.po.submit');
+    Route::post('/inventory/purchase-orders/{po}/approve', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryApprovePo'])->name('inventory.po.approve');
+    Route::post('/inventory/purchase-orders/{po}/cancel', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryCancelPo'])->name('inventory.po.cancel');
+
+    Route::get('/inventory/grns', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryGrns'])->name('inventory.grns');
+    Route::get('/inventory/grns/state', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryGrnsState'])->name('inventory.grns.state');
+    Route::post('/inventory/purchase-orders/{po}/receive', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryReceivePo'])->name('inventory.po.receive');
+
+    Route::post('/inventory/transfers', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryTransfer'])->name('inventory.transfers');
+    Route::post('/inventory/wastage', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryWastage'])->name('inventory.wastage');
+    Route::get('/inventory/stocktakes', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryStocktakes'])->name('inventory.stocktakes');
+    Route::get('/inventory/stocktakes/state', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryStocktakesState'])->name('inventory.stocktakes.state');
+    Route::post('/inventory/stocktakes', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryCreateStocktake'])->name('inventory.stocktakes.create');
+    Route::post('/inventory/stocktakes/{session}/submit', [\Modules\Business\Http\Controllers\PosController::class, 'inventorySubmitStocktake'])->name('inventory.stocktakes.submit');
+    Route::post('/inventory/stocktakes/{session}/approve-variance', [\Modules\Business\Http\Controllers\PosController::class, 'inventoryApproveVariance'])->name('inventory.stocktakes.approve');
+    Route::post('/pos/pricing-preview', [\Modules\Business\Http\Controllers\PosController::class, 'pricingPreview'])->name('pos.pricing-preview');
+    Route::post('/pos/cart/clear', [\Modules\Business\Http\Controllers\PosController::class, 'clearDraftCart'])->name('pos.cart.clear');
+    Route::post('/pos/cart/context', [\Modules\Business\Http\Controllers\PosController::class, 'saveOrderContext'])->name('pos.cart.context');
 });

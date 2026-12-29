@@ -8,7 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('restaurant_offline_promotion_policies', function (Blueprint $table) {
+        if (!Schema::hasTable('restaurant_offline_promotion_policies')) {
+            Schema::create('restaurant_offline_promotion_policies', function (Blueprint $table) {
             $table->id();
             $table->ulid('policy_uid')->unique();
             $table->string('business_id', 64)->index();
@@ -29,8 +30,10 @@ return new class extends Migration
             $table->timestamp('archived_at')->nullable();
             $table->timestamps();
         });
+        }
 
-        Schema::create('restaurant_promotion_quota_grants', function (Blueprint $table) {
+        if (!Schema::hasTable('restaurant_promotion_quota_grants')) {
+            Schema::create('restaurant_promotion_quota_grants', function (Blueprint $table) {
             $table->id();
             $table->ulid('grant_uid')->unique();
             $table->string('business_id', 64)->index();
@@ -47,13 +50,15 @@ return new class extends Migration
             $table->unsignedBigInteger('issued_budget_pence')->nullable();
             $table->unsignedBigInteger('consumed_budget_pence')->default(0);
             $table->timestamp('effective_from')->nullable();
-            $table->timestamp('expires_at');
+            $table->timestamp('expires_at')->nullable();
             $table->string('status', 32)->default('ACTIVE')->index();
             $table->unsignedInteger('version_number')->default(1);
             $table->timestamps();
         });
+        }
 
-        Schema::create('restaurant_promotion_quota_events', function (Blueprint $table) {
+        if (!Schema::hasTable('restaurant_promotion_quota_events')) {
+            Schema::create('restaurant_promotion_quota_events', function (Blueprint $table) {
             $table->id();
             $table->ulid('event_uid')->unique();
             $table->string('business_id', 64)->index();
@@ -71,6 +76,7 @@ return new class extends Migration
 
             $table->unique(['business_id', 'idempotency_key'], 'uniq_promo_quota_event_idempotency');
         });
+        }
     }
 
     public function down(): void
